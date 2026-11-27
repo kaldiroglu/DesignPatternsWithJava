@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem;
+package dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.copying;
 
 import dev.kaldiroglu.dp.behavioral.iterator.orgchart.domain.Employee;
 

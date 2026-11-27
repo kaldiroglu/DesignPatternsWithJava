@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem;
+package dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.callback;
 
 import dev.kaldiroglu.dp.behavioral.iterator.orgchart.domain.Employee;
 
@@ -6,16 +6,16 @@ import dev.kaldiroglu.dp.behavioral.iterator.orgchart.domain.Employee;
  * The small company that stage three and the change report run on, built from
  * {@link CallbackDepartment}s.
  */
-final class SampleCompany {
+public final class SampleCompany {
 
     private SampleCompany() {
     }
 
-    static CallbackDepartment build(String salesHead) {
+    public static CallbackDepartment build(String salesHead) {
         return build(salesHead, "Can", "Elif");
     }
 
-    static CallbackDepartment build(String salesHead, String exporter, String supporter) {
+    public static CallbackDepartment build(String salesHead, String exporter, String supporter) {
         CallbackDepartment sales = new CallbackDepartment("Sales")
                 .add(new Employee(salesHead, "head of sales"))
                 .add(new Employee("Ali", "sales"))

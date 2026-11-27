@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem;
+package dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.callback;
 
 /**
  * HR compares two charts. A callback walks one chart at a time, so the report copies both

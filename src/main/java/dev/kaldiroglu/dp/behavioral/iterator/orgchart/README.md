@@ -12,20 +12,21 @@ department", and the department should not show how it stores people.
 
 | Stage | Class | What it gets right | What it costs |
 |---|---|---|---|
-| one | `OpenDepartment` + `PayrollRun` | Simple | It gives out its internal lists. Every caller writes the same recursion and can change the lists. |
-| two | `CopyingDepartment` | One recursion; callers get a copy | It copies the whole department on every call, in one order only. |
-| three | `CallbackDepartment` | No copy; two orders | The department runs the walk. A caller cannot walk two departments side by side. |
+| one | `openLists.OpenDepartment` + `PayrollRun` | Simple | It gives out its internal lists. Every caller writes the same recursion and can change the lists. |
+| two | `copying.CopyingDepartment` | One recursion; callers get a copy | It copies the whole department on every call, in one order only. |
+| three | `callback.CallbackDepartment` | No copy; two orders | The department runs the walk. A caller cannot walk two departments side by side. |
 
 **Where stage three fails.** After a reorganization HR asks: "What changed?" The report
 must walk the old chart and the new chart together and stop at the first difference. With
-callbacks it cannot, so `problem.ChangeReport` copies both departments into lists first.
+callbacks it cannot, so `problem.callback.ChangeReport` copies both departments into lists first.
 GoF implementation issue 1 (who controls the iteration?) makes the same point: comparing
 two collections is easy with an external iterator and "practically impossible" with an
 internal one.
 
-Each stage has its own runnable class, so a run prints only what its slide shows:
-`StageOneMain`, `StageTwoMain`, `StageThreeMain` and `ChangeReportMain`. `SampleCompany`
-builds the company that the last two run on.
+Each stage has its own package under `problem`, with a runnable class that prints only what
+its slide shows: `openLists.Main`, `copying.Main`, `callback.Main` and
+`callback.ChangeReportMain`. `callback.SampleCompany` builds the company that the last two
+run on.
 
 ## The pattern — `solution`
 
@@ -46,10 +47,10 @@ cd ~/"Development/Java/Idea/Design Patterns/Design Patterns with Java"
 mvn -o -q compile
 
 # the three attempts, one stage at a time
-java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.StageOneMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.StageTwoMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.StageThreeMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.ChangeReportMain
+java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.openLists.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.copying.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.callback.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.problem.callback.ChangeReportMain
 
 # the pattern
 java -cp target/classes dev.kaldiroglu.dp.behavioral.iterator.orgchart.solution.TwoOrdersMain
