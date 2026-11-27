@@ -5,7 +5,7 @@ public record Food(String name, int price) implements Item {
 
     @Override
     public int tax() {
-        return price * 1 / 100;
+        return price / 100;
     }
 
     @Override

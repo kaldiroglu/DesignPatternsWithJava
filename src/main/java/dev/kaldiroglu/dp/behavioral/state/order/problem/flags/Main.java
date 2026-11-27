@@ -10,6 +10,8 @@ public final class Main {
         flags.pay();
         flags.ship("TR-1");
         flags.deliver();
+//        flags.pay(); // Problem
+//        flags.ship("TR-2"); // Problem
         System.out.println("Stage one, four flags:   " + flags.events());
     }
 }
