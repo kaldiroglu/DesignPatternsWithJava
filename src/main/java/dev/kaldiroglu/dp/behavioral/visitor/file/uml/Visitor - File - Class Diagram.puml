@@ -2,7 +2,7 @@
 skinparam classAttributeIconSize 0
 hide empty members
 title Files: checks in an operator, then in a visitor
-package problem2 {
+package problem {
   class FileOperator {
     + operate(List<File>)
   }
@@ -11,7 +11,7 @@ package problem2 {
     for each kind of file.
   end note
 }
-package pattern1 {
+package solution {
   abstract class File {
     + accept(Visitor) : boolean
   }

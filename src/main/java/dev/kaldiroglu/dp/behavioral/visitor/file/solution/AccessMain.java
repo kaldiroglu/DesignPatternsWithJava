@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.visitor.file.pattern1;
+package dev.kaldiroglu.dp.behavioral.visitor.file.solution;
 
 import java.util.List;
 

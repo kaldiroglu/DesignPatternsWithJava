@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.visitor.file.problem2;
+package dev.kaldiroglu.dp.behavioral.visitor.file.problem;
 
 import java.util.List;
 

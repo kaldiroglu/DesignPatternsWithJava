@@ -115,6 +115,23 @@ class ProblemTest {
     }
 
     @Test
+    @DisplayName("stage three: each branch calls a private method for one kind of item")
+    void eachBranchCallsAPrivateMethod() throws NoSuchMethodException {
+        for (var m : List.of(
+                TypeTestTax.class.getDeclaredMethod("taxOfBook", Book.class),
+                TypeTestTax.class.getDeclaredMethod("taxOfFood", Food.class),
+                TypeTestTax.class.getDeclaredMethod("taxOfElectronics", Electronics.class),
+                TypeTestTax.class.getDeclaredMethod("standardTax", Item.class))) {
+            assertTrue(java.lang.reflect.Modifier.isPrivate(m.getModifiers()), m.getName());
+        }
+        String code = codeOf(SOURCE + "TypeTestTax.java");
+        for (String call : List.of("return taxOfBook(book);", "return taxOfFood(food);",
+                "return taxOfElectronics(electronics);", "return standardTax(item);")) {
+            assertTrue(code.contains(call), call);
+        }
+    }
+
+    @Test
     @DisplayName("stage two's Main: held as its own type each item's tax is correct (103); held as an Item, 128")
     void stageTwoMainOutput() {
         assertEquals(List.of(

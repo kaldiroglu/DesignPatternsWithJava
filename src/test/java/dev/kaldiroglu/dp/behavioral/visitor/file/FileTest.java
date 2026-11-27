@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.behavioral.visitor.file;
 
 import dev.kaldiroglu.dp.behavioral.visitor.Printed;
-import dev.kaldiroglu.dp.behavioral.visitor.file.pattern1.*;
+import dev.kaldiroglu.dp.behavioral.visitor.file.solution.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -91,18 +91,18 @@ class FileTest {
     @Test
     @DisplayName("FileOperator tests the type and casts, and the visitor does not")
     void typeTestsAndCasts() {
-        String operator = codeOf(SOURCE + "problem2/FileOperator.java");
+        String operator = codeOf(SOURCE + "problem/FileOperator.java");
         assertTrue(operator.contains("instanceof XMLFile"));
         assertTrue(operator.contains("(TextFile) aFile"));
 
-        String visitor = codeOf(SOURCE + "pattern1/FileVisitor.java");
+        String visitor = codeOf(SOURCE + "solution/FileVisitor.java");
         assertFalse(visitor.contains("instanceof"));
     }
 
     @Test
     @DisplayName("FileOperator casts every file that is not XML to TextFile, so a third kind of file fails")
     void aThirdKindOfFileFails() {
-        var pdf = new dev.kaldiroglu.dp.behavioral.visitor.file.problem2.File("Report.pdf") {
+        var pdf = new dev.kaldiroglu.dp.behavioral.visitor.file.problem.File("Report.pdf") {
             @Override
             public void open() {
             }
@@ -115,7 +115,7 @@ class FileTest {
             public void close() {
             }
         };
-        var operator = new dev.kaldiroglu.dp.behavioral.visitor.file.problem2.FileOperator();
+        var operator = new dev.kaldiroglu.dp.behavioral.visitor.file.problem.FileOperator();
 
         // The else branch has no type test: it casts whatever is left to TextFile.
         assertThrows(ClassCastException.class, () -> operator.operate(List.of(pdf)));
@@ -125,17 +125,17 @@ class FileTest {
     @DisplayName("the visitor works from outside, so the file class gained a public getName")
     void theVisitorNeedsAGetter() {
         assertTrue(Arrays.stream(File.class.getMethods()).anyMatch(m -> m.getName().equals("getName")),
-                "pattern1: FileVisitor prints file.getName()");
-        assertTrue(Arrays.stream(dev.kaldiroglu.dp.behavioral.visitor.file.problem2.File.class.getMethods())
+                "solution: FileVisitor prints file.getName()");
+        assertTrue(Arrays.stream(dev.kaldiroglu.dp.behavioral.visitor.file.problem.File.class.getMethods())
                         .noneMatch(m -> m.getName().equals("getName")),
-                "problem2: the checks are inside the classes and read the field");
-        assertTrue(codeOf(SOURCE + "pattern1/FileVisitor.java").contains("file.getName()"));
+                "problem: the checks are inside the classes and read the field");
+        assertTrue(codeOf(SOURCE + "solution/FileVisitor.java").contains("file.getName()"));
     }
 
     @Test
     @DisplayName("the checks pass four times in five: both visit methods compare a random number with 0.80")
     void fourTimesInFive() {
-        String visitor = codeOf(SOURCE + "pattern1/FileVisitor.java");
+        String visitor = codeOf(SOURCE + "solution/FileVisitor.java");
         assertEquals(2, visitor.split("random < 0\\.80", -1).length - 1);
     }
 }

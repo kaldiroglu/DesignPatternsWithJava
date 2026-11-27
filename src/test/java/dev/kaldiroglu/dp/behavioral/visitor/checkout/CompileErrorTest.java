@@ -72,6 +72,27 @@ class CompileErrorTest {
     }
 
     @Test
+    @DisplayName("without accept, visitor.visit(item) with an Item does not compile: no visit takes an Item")
+    void withoutAcceptTheVisitDoesNotCompile() throws Exception {
+        String source = """
+                import dev.kaldiroglu.dp.behavioral.visitor.checkout.solution.*;
+                import java.util.List;
+                class WithoutAccept {
+                    int total(List<Item> cart, ItemVisitor<Integer> visitor) {
+                        int total = 0;
+                        for (Item item : cart) {
+                            total += visitor.visit(item);
+                        }
+                        return total;
+                    }
+                }
+                """;
+        List<String> errors = errorsOf("WithoutAccept", source);
+        assertEquals(1, errors.size(), errors.toString());
+        assertTrue(errors.get(0).startsWith("no suitable method found for visit(Item)"), errors.get(0));
+    }
+
+    @Test
     @DisplayName("a visitor without visit(GiftCard) does not compile, with the message on the slide")
     void aVisitorWithoutVisitGiftCard() throws Exception {
         String source = """
@@ -84,6 +105,42 @@ class CompileErrorTest {
                 """;
         assertEquals(List.of("OldTax is not abstract and does not override abstract method "
                 + "visit(GiftCard) in ItemVisitor"), errorsOf("OldTax", source));
+    }
+
+    @Test
+    @DisplayName("a new element's accept calls visitor.visit(this), so it does not compile until ItemVisitor has a visit for it")
+    void aNewElementNeedsItsVisit() throws Exception {
+        String source = """
+                import dev.kaldiroglu.dp.behavioral.visitor.checkout.solution.*;
+                record Voucher(String name, int price) implements Item {
+                    public <R> R accept(ItemVisitor<R> visitor) {
+                        return visitor.visit(this);
+                    }
+                }
+                """;
+        List<String> errors = errorsOf("Voucher", source);
+        assertEquals(1, errors.size(), errors.toString());
+        assertTrue(errors.get(0).startsWith("no suitable method found for visit(Voucher)"), errors.get(0));
+    }
+
+    @Test
+    @DisplayName("a default visit(GiftCard) in the visitor interface lets an older visitor compile again")
+    void aDefaultVisitHidesTheMissingCase() throws Exception {
+        String source = """
+                import dev.kaldiroglu.dp.behavioral.visitor.checkout.solution.*;
+                interface VisitorWithDefault<R> {
+                    R visit(Book book);
+                    R visit(Food food);
+                    R visit(Electronics electronics);
+                    default R visit(GiftCard giftCard) { return null; }
+                }
+                class OldTax implements VisitorWithDefault<Integer> {
+                    public Integer visit(Book book) { return 0; }
+                    public Integer visit(Food food) { return 0; }
+                    public Integer visit(Electronics electronics) { return 0; }
+                }
+                """;
+        assertEquals(List.of(), errorsOf("VisitorWithDefault", source));
     }
 
     @Test

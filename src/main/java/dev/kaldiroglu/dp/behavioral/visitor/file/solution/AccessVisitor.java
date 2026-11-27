@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.visitor.file.pattern1;
+package dev.kaldiroglu.dp.behavioral.visitor.file.solution;
 
 /** A second operation on the same files: anyone may read a text file, only an admin an XML file. */
 public class AccessVisitor implements Visitor {

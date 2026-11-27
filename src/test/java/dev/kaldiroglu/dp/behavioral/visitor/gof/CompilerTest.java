@@ -54,6 +54,17 @@ class CompilerTest {
     }
 
     @Test
+    @DisplayName("the type checker keeps its state: one checker run over the program twice reports the error twice")
+    void theCheckerKeepsItsState() {
+        TypeCheckingVisitor checker = new TypeCheckingVisitor();
+        program().forEach(statement -> statement.accept(checker));
+        program().forEach(statement -> statement.accept(checker));
+
+        assertEquals(List.of("w is used before it is assigned", "w is used before it is assigned"),
+                checker.errors());
+    }
+
+    @Test
     @DisplayName("the code generator handles the children first, and the code ends LOAD w, LOAD x, ADD, STORE z")
     void codeGeneration() {
         CodeGeneratingVisitor generator = new CodeGeneratingVisitor();

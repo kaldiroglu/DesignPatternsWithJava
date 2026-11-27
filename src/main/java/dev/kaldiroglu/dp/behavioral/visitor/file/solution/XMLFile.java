@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.visitor.file.pattern1;
+package dev.kaldiroglu.dp.behavioral.visitor.file.solution;
 
 public class XMLFile extends File {
 

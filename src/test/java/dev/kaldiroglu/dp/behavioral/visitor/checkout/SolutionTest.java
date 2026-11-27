@@ -144,18 +144,19 @@ class SolutionTest {
     }
 
     @Test
-    @DisplayName("Main prints 128, 103, 123 and 60, then 103 and 50 for visitors and 103 for the switch")
+    @DisplayName("the Element may declare what every item has: Item declares name, price and accept, and no job")
+    void theElementDeclaresDataAndAccept() {
+        assertEquals(List.of("accept", "name", "price"),
+                Arrays.stream(Item.class.getDeclaredMethods()).map(Method::getName).sorted().toList());
+    }
+
+    @Test
+    @DisplayName("Main prints tax 103 and shipping 50 for a cart with a gift card, then the receipt")
     void mainOutput() {
         List<String> lines = Printed.by(() -> Main.main(new String[0]));
 
         assertEquals(List.of(
-                "Three items, correct tax 103",
-                "  overloads:  tax 128",
-                "  type tests: tax 103",
-                "A gift card is added, correct tax 103, correct shipping 50",
-                "  type tests: tax 123, shipping 60",
-                "  visitors:   tax 103, shipping 50",
-                "  switch:     tax 103",
+                "Visitors: tax 103, shipping 50",
                 "Receipt",
                 "  Book        Novel 40",
                 "  Food        Coffee 100",
