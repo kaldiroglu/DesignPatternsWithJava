@@ -1,6 +1,8 @@
 package dev.kaldiroglu.dp.behavioral.state.order;
 
-import dev.kaldiroglu.dp.behavioral.state.order.problem.*;
+import dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates.*;
+import dev.kaldiroglu.dp.behavioral.state.order.problem.flags.*;
+import dev.kaldiroglu.dp.behavioral.state.order.problem.switching.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -79,7 +81,7 @@ class ProblemTest {
     @Test
     @DisplayName("stage two's switches have no default, so a missing status does not compile")
     void switchesHaveNoDefault() {
-        String code = codeOf(SOURCE + "SwitchingOrder.java");
+        String code = codeOf(SOURCE + "switching/SwitchingOrder.java");
 
         assertEquals(4, code.split("switch \\(status\\)", -1).length - 1,
                 "pay, ship, deliver and cancel each switch on the status");
@@ -197,23 +199,23 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageOneMain prints the flags order paid, shipped and delivered")
+    @DisplayName("stage one's Main prints the flags order paid, shipped and delivered")
     void stageOneMainOutput() {
         assertEquals(List.of("Stage one, four flags:   [paid, shipped TR-1, delivered]"),
-                Printed.by(() -> StageOneMain.main(new String[0])));
+                Printed.by(() -> dev.kaldiroglu.dp.behavioral.state.order.problem.flags.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageTwoMain prints that the switch refuses to cancel a shipped order")
+    @DisplayName("stage two's Main prints that the switch refuses to cancel a shipped order")
     void stageTwoMainOutput() {
         assertEquals(List.of("Stage two, one switch:   cannot cancel a shipped order"),
-                Printed.by(() -> StageTwoMain.main(new String[0])));
+                Printed.by(() -> dev.kaldiroglu.dp.behavioral.state.order.problem.switching.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageThreeMain prints the first shipment back at the warehouse, then a second shipment with attempts 4 to 8")
+    @DisplayName("stage three's Main prints the first shipment back at the warehouse, then a second shipment with attempts 4 to 8")
     void stageThreeMainOutput() {
-        List<String> lines = Printed.by(() -> StageThreeMain.main(new String[0]));
+        List<String> lines = Printed.by(() -> dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates.Main.main(new String[0]));
 
         assertEquals(List.of(
                 "Stage three, first shipment:  [paid, shipped TR-1, delivery attempt 1 failed, "

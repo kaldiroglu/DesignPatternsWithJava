@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.state.order.problem;
+package dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates;
 
 /**
  * The problem with stage three: the parcel is shipped again and fails five times. The count

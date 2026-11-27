@@ -1,9 +1,9 @@
-package dev.kaldiroglu.dp.behavioral.state.order.problem;
+package dev.kaldiroglu.dp.behavioral.state.order.problem.switching;
 
 /**
  * Stage two: one status and a switch. A shipped order refuses to be cancelled.
  */
-public final class StageTwoMain {
+public final class Main {
 
     public static void main(String[] args) {
         SwitchingOrder switching = new SwitchingOrder();

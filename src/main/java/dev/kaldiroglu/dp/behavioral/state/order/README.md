@@ -12,9 +12,9 @@ three failures the parcel goes back to the warehouse and can be shipped again.
 
 | Stage | Classes | What it gets right | What it costs |
 |---|---|---|---|
-| one | `FlagOrder` | Simple | Four flags make sixteen combinations; five are real |
-| two | `SwitchingOrder`, `Status` | Exactly one status; switches without `default` | Each status's rules are spread over every method |
-| three | `EnumOrder`, `OrderStatus` | Each status's rules in one constant | A constant cannot hold one order's data |
+| one | `flags.FlagOrder` | Simple | Four flags make sixteen combinations; five are real |
+| two | `switching`: `SwitchingOrder`, `Status` | Exactly one status; switches without `default` | Each status's rules are spread over every method |
+| three | `enumStates`: `EnumOrder`, `OrderStatus` | Each status's rules in one constant | A constant cannot hold one order's data |
 
 **Where stage three fails.** The failed-attempt count has to live in the order. Shipping
 again does not reset it, so the second shipment's first failure is attempt 4. The check is
@@ -24,12 +24,12 @@ Each slide has its own runnable class, so a run prints only what that slide show
 
 | Class | Slide | What it prints |
 |---|---|---|
-| `StageOneMain` | stage one | A flags order paid, shipped and delivered |
-| `StageTwoMain` | stage two | The switch refuses to cancel a shipped order |
-| `StageThreeMain` | stage three | Three failures, and the parcel back at the warehouse |
-| `SecondShipmentMain` | the problem with stage three | The second shipment's failures counted as 4, 5 and 6 |
+| `flags.Main` | stage one | A flags order paid, shipped and delivered |
+| `switching.Main` | stage two | The switch refuses to cancel a shipped order |
+| `enumStates.Main` | stage three | Three failures, and the parcel back at the warehouse |
+| `enumStates.SecondShipmentMain` | the problem with stage three | The second shipment's failures counted as 4, 5 and 6 |
 
-`SampleOrder` builds the order after its first shipment, which the last two classes share.
+`enumStates.SampleOrder` builds the order after its first shipment, which the last two classes share.
 
 ## The pattern — `solution`
 
@@ -62,10 +62,10 @@ cd ~/"Development/Java/Idea/Design Patterns/Design Patterns with Java"
 mvn -o -q compile
 
 # the three attempts, one slide at a time
-java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.StageOneMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.StageTwoMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.StageThreeMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.SecondShipmentMain
+java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.flags.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.switching.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates.SecondShipmentMain
 
 # the pattern
 java -cp target/classes dev.kaldiroglu.dp.behavioral.state.order.solution.RefusedRequestMain

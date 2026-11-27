@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.state.order.problem;
+package dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates;
 
 /**
  * The first shipment of stage three: paid, shipped as TR-1, and three failed delivery

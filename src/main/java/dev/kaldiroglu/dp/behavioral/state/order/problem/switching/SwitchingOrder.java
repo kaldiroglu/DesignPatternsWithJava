@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.state.order.problem;
+package dev.kaldiroglu.dp.behavioral.state.order.problem.switching;
 
 import java.util.ArrayList;
 import java.util.List;

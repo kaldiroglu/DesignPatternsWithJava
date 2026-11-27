@@ -1,6 +1,6 @@
 package dev.kaldiroglu.dp.behavioral.state.order.solution;
 
-import dev.kaldiroglu.dp.behavioral.state.order.problem.EnumOrder;
+import dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates.EnumOrder;
 
 /**
  * Ships an order, fails three deliveries, ships it again and fails once more — first with

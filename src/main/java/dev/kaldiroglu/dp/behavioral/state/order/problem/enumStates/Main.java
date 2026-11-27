@@ -1,11 +1,11 @@
-package dev.kaldiroglu.dp.behavioral.state.order.problem;
+package dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates;
 
 /**
  * Stage three: enum constants. After three failed deliveries the parcel goes back to the
  * warehouse. Then it is shipped again and fails five times. The count was not reset, so
  * the failures are attempts 4 to 8, and the parcel never goes back.
  */
-public final class StageThreeMain {
+public final class Main {
     public static void main(String[] args) {
         EnumOrder order = SampleOrder.backFromTheFirstShipment();
         System.out.println("Stage three, first shipment:  " + order.events() + " -> " + order.status());

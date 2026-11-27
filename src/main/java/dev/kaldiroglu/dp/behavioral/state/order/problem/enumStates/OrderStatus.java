@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.state.order.problem;
+package dev.kaldiroglu.dp.behavioral.state.order.problem.enumStates;
 
 /**
  * Stage three: <b>each status is an enum constant with its own behavior.</b>

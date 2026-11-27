@@ -1,8 +1,8 @@
 package dev.kaldiroglu.dp.behavioral.state.order;
 
 import dev.kaldiroglu.dp.behavioral.state.Printed;
-import dev.kaldiroglu.dp.behavioral.state.order.problem.Status;
-import dev.kaldiroglu.dp.behavioral.state.order.problem.SwitchingOrder;
+import dev.kaldiroglu.dp.behavioral.state.order.problem.switching.Status;
+import dev.kaldiroglu.dp.behavioral.state.order.problem.switching.SwitchingOrder;
 import dev.kaldiroglu.dp.behavioral.state.order.solution.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -134,7 +134,7 @@ class StateMachineTest {
     @Test
     @DisplayName("in the switch, each method is one column: one event, with a case for every state")
     void eachMethodIsOneColumn() {
-        String code = codeOf(PROBLEM + "SwitchingOrder.java");
+        String code = codeOf(PROBLEM + "switching/SwitchingOrder.java");
         Matcher method = Pattern.compile(
                 "public void (\\w+)\\([^)]*\\) \\{\\s*status = switch \\(status\\) \\{(.*?)\\};",
                 Pattern.DOTALL).matcher(code);
