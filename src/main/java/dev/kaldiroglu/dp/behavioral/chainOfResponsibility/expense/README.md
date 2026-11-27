@@ -13,23 +13,24 @@ and Deniz is the CFO (200,000).
 
 | Stage | Class | What it gets right | What it costs |
 |---|---|---|---|
-| one | `ApprovalService` | Correct | Every name, limit and rule in one method |
-| two | `TeamLead`, `Manager`, `Director`, `Cfo` | Each rule is with its approver | Each approver creates the next one by class; the order is fixed in code |
-| three | `LimitTable` | No names in code; a level is one more row | It chooses by amount alone |
+| one | `oneMethod.ApprovalService` | Correct | Every name, limit and rule in one method |
+| two | `approverChain`: `TeamLead`, `Manager`, `Director`, `Cfo` | Each rule is with its approver | Each approver creates the next one by class; the order is fixed in code |
+| three | `limitTable.LimitTable` | No names in code; a level is one more row | It chooses by amount alone |
 
 **Where stage three fails.** Burak spends 5,000 on a conference, and the table sends it to
 Burak, who approves his own expense. Cem's 30,000 goes to Cem. Stages one and two send them
 to Cem and Deniz.
 
-**Repairing stage three in the table.** `SkippingLimitTable` moves to the next higher limit
+**Repairing stage three in the table.** `skippingTable.SkippingLimitTable` moves to the next higher limit
 when the approver it finds is the submitter. Its answers are right, but one method
 still decides for every approver: the approvers are only names, so a rule for one of them
 puts that name back in the method. The loop walks the rows in order of limit, as a chain
 walks its links, but no approver decides anything.
 
-Each stage has its own runnable class, so a run prints only what its slide shows:
-`StageOneMain`, `StageTwoMain`, `StageThreeMain` and `SkippingTableMain`. `StageThreeMain`
-marks the two expenses approved by the person who spent them. `SampleExpenses` holds the six expenses.
+Each stage has its own package under `problem`, with a `Main` that prints only what its slide
+shows: `oneMethod.Main`, `approverChain.Main`, `limitTable.Main` and `skippingTable.Main`.
+`limitTable.Main` marks the two expenses approved by the person who spent them.
+`common.SampleExpenses` holds the six expenses, and `common.Expense` is the expense they share.
 
 ## The pattern — `solution`
 
@@ -59,7 +60,7 @@ method, `tryToHandle`, and no handler has a field for another handler.
 | `ListChainMain` | Client | Sends the six expenses through the list; the answers are the same as the chain's |
 
 Each handler still decides by its own rule. That is the difference from
-`problem.SkippingLimitTable`, whose loop walks names and makes every decision itself.
+`problem.skippingTable.SkippingLimitTable`, whose loop walks names and makes every decision itself.
 
 ## Diagrams
 
@@ -75,10 +76,10 @@ cd ~/"Development/Java/Idea/Design Patterns/Design Patterns with Java"
 mvn -o -q compile
 
 # the three attempts, one stage at a time
-java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.StageOneMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.StageTwoMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.StageThreeMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.SkippingTableMain
+java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.oneMethod.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.approverChain.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.limitTable.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.skippingTable.Main
 
 # the pattern
 java -cp target/classes dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.solution.SixExpensesMain

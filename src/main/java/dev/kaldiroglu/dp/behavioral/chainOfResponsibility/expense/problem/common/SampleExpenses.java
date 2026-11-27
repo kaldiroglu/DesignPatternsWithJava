@@ -1,14 +1,14 @@
-package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
+package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common;
 
 import java.util.List;
 
 /** The six expenses that every stage runs on. */
-final class SampleExpenses {
+public final class SampleExpenses {
 
     private SampleExpenses() {
     }
 
-    static List<Expense> all() {
+    public static List<Expense> all() {
         return List.of(
                 new Expense("Emre", 800, "books"),
                 new Expense("Emre", 5_000, "a laptop"),
@@ -18,7 +18,7 @@ final class SampleExpenses {
                 new Expense("Emre", 500_000, "a new office"));
     }
 
-    static String header(Expense expense) {
+    public static String header(Expense expense) {
         return expense.submitter() + ", " + expense.amount() + ", " + expense.purpose();
     }
 }

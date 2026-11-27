@@ -1,5 +1,11 @@
 package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
 
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.approverChain.TeamLead;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.limitTable.LimitTable;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.oneMethod.ApprovalService;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.skippingTable.SkippingLimitTable;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -51,7 +57,7 @@ class ProblemTest {
     @Test
     @DisplayName("stage one writes every approver's name in one method")
     void stageOneNamesEveryone() {
-        String code = codeOf(SOURCE + "ApprovalService.java");
+        String code = codeOf(SOURCE + "oneMethod/ApprovalService.java");
         for (String name : List.of("Elif", "Burak", "Cem", "Deniz")) {
             assertEquals(2, countOf(code, name), name + " is in the condition and in the answer");
         }
@@ -60,7 +66,7 @@ class ProblemTest {
     @Test
     @DisplayName("stage one repeats the own-expense rule in every one of its four branches")
     void stageOneRepeatsTheRuleInEveryBranch() {
-        String code = codeOf(SOURCE + "ApprovalService.java");
+        String code = codeOf(SOURCE + "oneMethod/ApprovalService.java");
         assertEquals(4, countOf(code, "return \"approved by "), "four branches");
         assertEquals(4, countOf(code, "!submitter.equals("), "the rule in each branch");
     }
@@ -76,23 +82,23 @@ class ProblemTest {
     @DisplayName("stage two copies the own-expense rule into each of its four classes")
     void stageTwoCopiesTheRuleIntoEveryClass() {
         for (String cls : List.of("TeamLead", "Manager", "Director", "Cfo")) {
-            assertEquals(1, countOf(codeOf(SOURCE + cls + ".java"), "!expense.submitter().equals("), cls);
+            assertEquals(1, countOf(codeOf(SOURCE + "approverChain/" + cls + ".java"), "!expense.submitter().equals("), cls);
         }
     }
 
     @Test
     @DisplayName("in stage two each approver creates the next one by class, so the order is fixed in code")
     void stageTwoFixesTheOrder() {
-        assertEquals(1, countOf(codeOf(SOURCE + "TeamLead.java"), "new Manager()"));
-        assertEquals(1, countOf(codeOf(SOURCE + "Manager.java"), "new Director()"));
-        assertEquals(1, countOf(codeOf(SOURCE + "Director.java"), "new Cfo()"));
-        assertEquals(0, countOf(codeOf(SOURCE + "Cfo.java"), "new "));
+        assertEquals(1, countOf(codeOf(SOURCE + "approverChain/TeamLead.java"), "new Manager()"));
+        assertEquals(1, countOf(codeOf(SOURCE + "approverChain/Manager.java"), "new Director()"));
+        assertEquals(1, countOf(codeOf(SOURCE + "approverChain/Director.java"), "new Cfo()"));
+        assertEquals(0, countOf(codeOf(SOURCE + "approverChain/Cfo.java"), "new "));
     }
 
     @Test
     @DisplayName("stage three has no names in its code: the names are rows added at startup")
     void stageThreeHasNoNames() {
-        String code = codeOf(SOURCE + "LimitTable.java");
+        String code = codeOf(SOURCE + "limitTable/LimitTable.java");
         for (String name : List.of("Elif", "Burak", "Cem", "Deniz")) {
             assertEquals(0, countOf(code, name), name);
         }
@@ -132,7 +138,7 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageOneMain prints stage one's answer for each of the six expenses")
+    @DisplayName("stage one's Main prints stage one's answer for each of the six expenses")
     void stageOneMainOutput() {
         assertEquals(List.of(
                 "Emre, 800, books", "  stage one:   approved by Elif",
@@ -141,11 +147,11 @@ class ProblemTest {
                 "Emre, 30000, a server", "  stage one:   approved by Cem",
                 "Cem, 30000, a training course", "  stage one:   approved by Deniz",
                 "Emre, 500000, a new office", "  stage one:   no one may approve it"),
-                by(() -> StageOneMain.main(new String[0])));
+                by(() -> dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.oneMethod.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageTwoMain prints stage two's answer for each of the six expenses")
+    @DisplayName("stage two's Main prints stage two's answer for each of the six expenses")
     void stageTwoMainOutput() {
         assertEquals(List.of(
                 "Emre, 800, books", "  stage two:   approved by Elif",
@@ -154,7 +160,7 @@ class ProblemTest {
                 "Emre, 30000, a server", "  stage two:   approved by Cem",
                 "Cem, 30000, a training course", "  stage two:   approved by Deniz",
                 "Emre, 500000, a new office", "  stage two:   no one may approve it"),
-                by(() -> StageTwoMain.main(new String[0])));
+                by(() -> dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.approverChain.Main.main(new String[0])));
     }
 
     @Test
@@ -168,7 +174,7 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageThreeMain marks the two expenses approved by the person who spent them")
+    @DisplayName("stage three's Main marks the two expenses approved by the person who spent them")
     void stageThreeMainOutput() {
         assertEquals(List.of(
                 "Emre, 800, books", "  stage three: approved by Elif",
@@ -177,7 +183,7 @@ class ProblemTest {
                 "Emre, 30000, a server", "  stage three: approved by Cem",
                 "Cem, 30000, a training course", "  stage three: approved by Cem  <- his own expense",
                 "Emre, 500000, a new office", "  stage three: no one may approve it"),
-                by(() -> StageThreeMain.main(new String[0])));
+                by(() -> dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.limitTable.Main.main(new String[0])));
     }
 
     private static SkippingLimitTable skippingTable() {
@@ -203,7 +209,7 @@ class ProblemTest {
     @Test
     @DisplayName("the skipping table applies the submitter rule itself, in a loop over the rows")
     void skippingTableHoldsTheRuleInALoop() {
-        String code = codeOf(SOURCE + "SkippingLimitTable.java");
+        String code = codeOf(SOURCE + "skippingTable/SkippingLimitTable.java");
         assertEquals(1, countOf(code, "while ("));
         assertEquals(1, countOf(code, "submitter()"));
         assertEquals(1, countOf(code, "higherEntry"));
@@ -213,7 +219,7 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("SkippingTableMain prints the rule's answer for each of the six expenses")
+    @DisplayName("the skipping table's Main prints the rule's answer for each of the six expenses")
     void skippingTableMainOutput() {
         assertEquals(List.of(
                 "Emre, 800, books", "  skipping table: approved by Elif",
@@ -222,6 +228,6 @@ class ProblemTest {
                 "Emre, 30000, a server", "  skipping table: approved by Cem",
                 "Cem, 30000, a training course", "  skipping table: approved by Deniz",
                 "Emre, 500000, a new office", "  skipping table: no one may approve it"),
-                by(() -> SkippingTableMain.main(new String[0])));
+                by(() -> dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.skippingTable.Main.main(new String[0])));
     }
 }

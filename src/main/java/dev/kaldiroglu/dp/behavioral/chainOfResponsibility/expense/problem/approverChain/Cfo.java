@@ -1,4 +1,6 @@
-package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
+package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.approverChain;
+
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense;
 
 /** Stage two: the CFO, the last in the line. */
 public final class Cfo {

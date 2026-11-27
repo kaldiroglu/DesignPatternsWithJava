@@ -1,8 +1,8 @@
 package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.solution;
 
-import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.ApprovalService;
-import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.LimitTable;
-import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.TeamLead;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.oneMethod.ApprovalService;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.limitTable.LimitTable;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.approverChain.TeamLead;
 
 /**
  * Runs the same six expenses through the three stages and through the chain.
@@ -22,7 +22,7 @@ public final class SixExpensesMain {
         for (String[] claim : SampleChain.claims()) {
             String submitter = claim[0];
             int amount = Integer.parseInt(claim[1]);
-            dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.Expense before = new dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.Expense(submitter, amount, claim[2]);
+            dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense before = new dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense(submitter, amount, claim[2]);
             Expense after = new Expense(submitter, amount, claim[2]);
             System.out.println(submitter + ", " + amount + ", " + claim[2]);
             System.out.println("  stage one:   " + service.approve(before));

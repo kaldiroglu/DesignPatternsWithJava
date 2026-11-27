@@ -1,7 +1,10 @@
-package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
+package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.approverChain;
+
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.SampleExpenses;
 
 /** Stage two: each approver decides, and creates the next one by class. */
-public final class StageTwoMain {
+public final class Main {
 
     public static void main(String[] args) {
         TeamLead lead = new TeamLead();

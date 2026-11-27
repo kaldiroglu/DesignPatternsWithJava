@@ -1,7 +1,10 @@
-package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
+package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.oneMethod;
+
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.SampleExpenses;
 
 /** Stage one: one method decides who approves each of the six expenses. */
-public final class StageOneMain {
+public final class Main {
 
     public static void main(String[] args) {
         ApprovalService service = new ApprovalService();

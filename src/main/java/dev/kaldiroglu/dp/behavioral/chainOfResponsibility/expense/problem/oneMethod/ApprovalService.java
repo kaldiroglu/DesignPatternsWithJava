@@ -1,4 +1,6 @@
-package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
+package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.oneMethod;
+
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense;
 
 /**
  * Stage one: one method decides who approves.

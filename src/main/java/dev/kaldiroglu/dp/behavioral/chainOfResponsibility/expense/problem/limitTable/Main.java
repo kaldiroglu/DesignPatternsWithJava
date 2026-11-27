@@ -1,10 +1,13 @@
-package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
+package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.limitTable;
+
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.SampleExpenses;
 
 /**
  * Stage three: a table of limits chooses by amount alone, so Burak approves his own 5,000
  * and Cem his own 30,000.
  */
-public final class StageThreeMain {
+public final class Main {
 
     public static void main(String[] args) {
         LimitTable table = new LimitTable()

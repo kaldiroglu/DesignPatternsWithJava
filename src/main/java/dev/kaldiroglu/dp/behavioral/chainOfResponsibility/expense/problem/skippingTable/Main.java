@@ -1,10 +1,13 @@
-package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem;
+package dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.skippingTable;
+
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.Expense;
+import dev.kaldiroglu.dp.behavioral.chainOfResponsibility.expense.problem.common.SampleExpenses;
 
 /**
  * Stage three repaired in the table: Burak's 5,000 goes to Cem, and Cem's 30,000 goes to
  * Deniz, as the rule says.
  */
-public final class SkippingTableMain {
+public final class Main {
 
     public static void main(String[] args) {
         SkippingLimitTable table = new SkippingLimitTable()
