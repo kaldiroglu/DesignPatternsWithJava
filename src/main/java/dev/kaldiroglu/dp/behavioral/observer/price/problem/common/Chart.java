@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.common;
 
 import java.util.ArrayList;
 import java.util.Collections;

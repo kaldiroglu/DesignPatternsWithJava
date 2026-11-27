@@ -1,4 +1,9 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly;
+
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Chart;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceAlert;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceFeed;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Ticker;
 
 /**
  * Stage three meets a fast spike. The screens poll ten times a second and act only on a

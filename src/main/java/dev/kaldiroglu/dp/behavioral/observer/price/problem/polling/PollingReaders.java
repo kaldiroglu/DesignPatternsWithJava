@@ -1,4 +1,9 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.polling;
+
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Chart;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceAlert;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceFeed;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Ticker;
 
 /**
  * Stage two: <b>the readers poll the feed.</b>

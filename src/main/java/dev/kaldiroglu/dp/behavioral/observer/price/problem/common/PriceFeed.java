@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.common;
 
 /**
  * Stages two and three: <b>a feed that knows nobody.</b>

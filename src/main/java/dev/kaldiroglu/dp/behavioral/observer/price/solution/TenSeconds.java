@@ -1,6 +1,6 @@
 package dev.kaldiroglu.dp.behavioral.observer.price.solution;
 
-import dev.kaldiroglu.dp.behavioral.observer.price.problem.ChangeOnlyReaders;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly.ChangeOnlyReaders;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,10 +16,10 @@ final class TenSeconds {
 
     /** Stage three's readers poll ten times a second: 100 polls in ten seconds. */
     static String polling() {
-        var feed = new dev.kaldiroglu.dp.behavioral.observer.price.problem.PriceFeed(100);
-        var chart = new dev.kaldiroglu.dp.behavioral.observer.price.problem.Chart();
-        var ticker = new dev.kaldiroglu.dp.behavioral.observer.price.problem.Ticker();
-        var alert = new dev.kaldiroglu.dp.behavioral.observer.price.problem.PriceAlert(105);
+        var feed = new dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceFeed(100);
+        var chart = new dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Chart();
+        var ticker = new dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Ticker();
+        var alert = new dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceAlert(105);
         var readers = new ChangeOnlyReaders(feed, chart, ticker, alert);
         int readsBefore = feed.reads();
         for (int tenth = 1; tenth <= 100; tenth++) {

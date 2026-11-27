@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.common;
 
 /**
  * A reader of the price: fires once when the price reaches its limit.

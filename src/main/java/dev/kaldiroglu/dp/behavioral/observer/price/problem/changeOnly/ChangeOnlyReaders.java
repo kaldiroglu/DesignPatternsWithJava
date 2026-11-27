@@ -1,4 +1,9 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly;
+
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Chart;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceAlert;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceFeed;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Ticker;
 
 /**
  * Stage three: <b>the readers poll more often, and act only when the price changed.</b>

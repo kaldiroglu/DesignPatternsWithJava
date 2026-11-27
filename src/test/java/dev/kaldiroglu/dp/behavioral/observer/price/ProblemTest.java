@@ -1,7 +1,10 @@
 package dev.kaldiroglu.dp.behavioral.observer.price;
 
 import dev.kaldiroglu.dp.behavioral.observer.Printed;
-import dev.kaldiroglu.dp.behavioral.observer.price.problem.*;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly.*;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.*;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.direct.*;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.polling.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -123,9 +126,9 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageOneMain prints the screens after each price, and the alert fires on 106")
+    @DisplayName("stage one's Main prints the screens after each price, and the alert fires on 106")
     void stageOneMainOutput() {
-        List<String> lines = Printed.by(() -> StageOneMain.main(new String[0]));
+        List<String> lines = Printed.by(() -> dev.kaldiroglu.dp.behavioral.observer.price.problem.direct.Main.main(new String[0]));
 
         assertEquals(20, lines.size(), "four prices, five lines each");
         assertEquals("alert fired: false", lines.get(3), "102 is under the limit");
@@ -135,24 +138,24 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageTwoMain: the thread polls three times, and each screen shows what it got")
+    @DisplayName("stage two's Main: the thread polls three times, and each screen shows what it got")
     void stageTwoMainOutput() {
         String header = "Stage two, the screens poll every second:";
         assertEquals(List.of(
                 header, "chart [100]", "ticker shows 100", "alert fired: false", "",
                 header, "chart [100, 100]", "ticker shows 100", "alert fired: false", "",
                 header, "chart [100, 100, 102]", "ticker shows 102", "alert fired: false", ""),
-                Printed.by(() -> interruptible(StageTwoMain::main)));
+                Printed.by(() -> interruptible(dev.kaldiroglu.dp.behavioral.observer.price.problem.polling.Main::main)));
     }
 
     @Test
-    @DisplayName("StageThreeMain: the thread polls ten times a second, and only the changes reach the chart")
+    @DisplayName("stage three's Main: the thread polls ten times a second, and only the changes reach the chart")
     void stageThreeMainOutput() {
         String header = "Stage three, the screens poll ten times a second:";
         assertEquals(List.of(
                 header, "chart [102]", "ticker shows 102", "alert fired: false", "",
                 header, "chart [102, 103]", "ticker shows 103", "alert fired: false", ""),
-                Printed.by(() -> interruptible(StageThreeMain::main)));
+                Printed.by(() -> interruptible(dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly.Main::main)));
     }
 
     @Test

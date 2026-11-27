@@ -11,9 +11,12 @@ ticker and an alert that must fire whenever the price reaches 105.
 
 | Stage | Class | What it gets right | What it costs |
 |---|---|---|---|
-| one | `DirectPriceFeed` | No change is missed | The feed knows every reader by class |
-| two | `PollingReaders` | The feed knows nobody | Readers are late, and most reads find nothing |
-| three | `ChangeOnlyReaders` | Polls often, works only on a change | A change undone between two polls is never seen |
+| one | `direct.DirectPriceFeed` | No change is missed | The feed knows every reader by class |
+| two | `polling.PollingReaders` | The feed knows nobody | Readers are late, and most reads find nothing |
+| three | `changeOnly.ChangeOnlyReaders` | Polls often, works only on a change | A change undone between two polls is never seen |
+
+The screens (`Chart`, `Ticker`, `PriceAlert`) and the `PriceFeed` of stages two and three are
+in `problem.common`.
 
 **Where stage three fails.** In ten seconds of polling, ten times a second, the readers make
 100 reads. The price goes 100 → 102 → 106 → 100 → 103, and the step to 106 and back happens
@@ -23,10 +26,10 @@ Each slide has its own runnable class, so a run prints only what that slide show
 
 | Class | Slide | What it prints |
 |---|---|---|
-| `StageOneMain` | stage one | The screens after each of four prices; the alert fires on 106 |
-| `StageTwoMain` | stage two | The reader thread polls three times in 2.5 seconds: every screen after each poll, the same price twice, then the change |
-| `StageThreeMain` | stage three | The reader thread polls ten times a second: every screen after each of two changes, and only the changes reach the chart |
-| `FastSpikeMain` | the problem with stage three | Every screen after each change it saw: three changes, no alert, then 100 reads |
+| `direct.Main` | stage one | The screens after each of four prices; the alert fires on 106 |
+| `polling.Main` | stage two | The reader thread polls three times in 2.5 seconds: every screen after each poll, the same price twice, then the change |
+| `changeOnly.Main` | stage three | The reader thread polls ten times a second: every screen after each of two changes, and only the changes reach the chart |
+| `changeOnly.FastSpikeMain` | the problem with stage three | Every screen after each change it saw: three changes, no alert, then 100 reads |
 
 ## The pattern — `solution`
 
@@ -49,10 +52,10 @@ cd ~/"Development/Java/Idea/Design Patterns/Design Patterns with Java"
 mvn -o -q compile
 
 # the three attempts, one slide at a time
-java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.StageOneMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.StageTwoMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.StageThreeMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.FastSpikeMain
+java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.direct.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.polling.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly.FastSpikeMain
 
 # the pattern
 java -cp target/classes dev.kaldiroglu.dp.behavioral.observer.price.solution.ListenersMain

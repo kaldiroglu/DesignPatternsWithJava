@@ -1,11 +1,16 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.changeOnly;
+
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Chart;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceAlert;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceFeed;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Ticker;
 
 /**
  * Stage three: the screens ask the feed ten times a second and act only on a change.
  * {@link ChangeOnlyReaders} is a thread, so this class only starts it, changes the price
  * twice, and stops it. Only the two changes reach the chart.
  */
-public final class StageThreeMain {
+public final class Main {
 
     public static void main(String[] args) throws InterruptedException {
         PriceFeed feed = new PriceFeed(100);

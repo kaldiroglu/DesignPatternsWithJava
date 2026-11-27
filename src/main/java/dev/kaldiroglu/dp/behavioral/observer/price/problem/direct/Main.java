@@ -1,4 +1,8 @@
-package dev.kaldiroglu.dp.behavioral.observer.price.problem;
+package dev.kaldiroglu.dp.behavioral.observer.price.problem.direct;
+
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Chart;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.PriceAlert;
+import dev.kaldiroglu.dp.behavioral.observer.price.problem.common.Ticker;
 
 import java.util.List;
 
@@ -6,7 +10,7 @@ import java.util.List;
  * Stage one: the feed calls every screen. Every price is seen, and the feed knows every
  * screen by class.
  */
-public final class StageOneMain {
+public final class Main {
 
     public static void main(String[] args) {
         Chart chart = new Chart();
