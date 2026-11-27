@@ -1,9 +1,9 @@
-package dev.kaldiroglu.dp.behavioral.command.account.problem;
+package dev.kaldiroglu.dp.behavioral.command.account.problem.history;
 
 import dev.kaldiroglu.dp.behavioral.command.account.domain.Money;
 
 /** Stage two: the account keeps a history, so both steps can be undone. */
-public final class StageTwoMain {
+public final class Main {
 
     public static void main(String[] args) {
         HistoryAccount two = new HistoryAccount("Deniz", Money.of("1000.00"));

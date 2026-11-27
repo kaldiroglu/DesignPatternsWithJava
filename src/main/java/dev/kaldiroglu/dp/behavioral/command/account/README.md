@@ -18,9 +18,12 @@ can be undone.
 
 | Stage | Class | What it gets right | What it costs |
 |---|---|---|---|
-| one | `OneStepAccount` | One undo, in a few lines | One step only; two of its fields are bookkeeping |
-| two | `HistoryAccount` | Undo, redo and a journal | Eight public operations, three of them banking; each operation lives in three places |
-| three | `Teller` + `domain.Account` | The account is clean again | The teller branches on a `Kind` to undo and to redo |
+| one | `lastMove.OneStepAccount` | One undo, in a few lines | One step only; two of its fields are bookkeeping |
+| two | `history.HistoryAccount` | Undo, redo and a journal | Eight public operations, three of them banking; each operation lives in three places |
+| three | `teller.Teller` + `domain.Account` | The account is clean again | The teller branches on a `Kind` to undo and to redo |
+
+Each stage has its own package under `problem`. `Kind`, used by stages two and three, is in
+`problem.common`.
 
 **The reversal.** At stage three the bank adds transfers, and `Teller.transfer` reuses
 `withdraw` and `deposit` — exactly what a good developer should do. It records two
@@ -30,9 +33,9 @@ whole, because the request was never a thing it could hold.
 
 | Run | What it prints | Slide |
 |---|---|---|
-| `problem.StageOneMain` | Two undos leave 1500.00: the second undo did nothing | stage one |
-| `problem.StageTwoMain` | Both steps undone, and the journal | stage two |
-| `problem.TransferUndoMain` | One undo after a transfer: Deniz 700.00, Emre 0.00 | the problem with stage three |
+| `problem.lastMove.Main` | Two undos leave 1500.00: the second undo did nothing | stage one |
+| `problem.history.Main` | Both steps undone, and the journal | stage two |
+| `problem.teller.TransferUndoMain` | One undo after a transfer: Deniz 700.00, Emre 0.00 | the problem with stage three |
 
 ## The pattern — `solution`
 
@@ -79,9 +82,9 @@ cd "~/Development/Java/Idea/Design Patterns/Design Patterns with Java"
 mvn -o -q compile
 
 # the three attempts
-java -cp target/classes dev.kaldiroglu.dp.behavioral.command.account.problem.StageOneMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.command.account.problem.StageTwoMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.command.account.problem.TransferUndoMain
+java -cp target/classes dev.kaldiroglu.dp.behavioral.command.account.problem.lastMove.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.command.account.problem.history.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.command.account.problem.teller.TransferUndoMain
 
 # the pattern
 java -cp target/classes dev.kaldiroglu.dp.behavioral.command.account.solution.TransferMain

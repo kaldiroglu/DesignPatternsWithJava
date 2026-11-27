@@ -1,9 +1,9 @@
-package dev.kaldiroglu.dp.behavioral.command.account.problem;
+package dev.kaldiroglu.dp.behavioral.command.account.problem.lastMove;
 
 import dev.kaldiroglu.dp.behavioral.command.account.domain.Money;
 
 /** Stage one: the account remembers only its last move, so a second undo does nothing. */
-public final class StageOneMain {
+public final class Main {
 
     public static void main(String[] args) {
         OneStepAccount one = new OneStepAccount("Deniz", Money.of("1000.00"));

@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.command.account.problem;
+package dev.kaldiroglu.dp.behavioral.command.account.problem.teller;
 
 import dev.kaldiroglu.dp.behavioral.command.account.domain.Account;
 import dev.kaldiroglu.dp.behavioral.command.account.domain.Money;

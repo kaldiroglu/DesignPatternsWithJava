@@ -1,4 +1,6 @@
-package dev.kaldiroglu.dp.behavioral.command.account.problem;
+package dev.kaldiroglu.dp.behavioral.command.account.problem.history;
+
+import dev.kaldiroglu.dp.behavioral.command.account.problem.common.Kind;
 
 import dev.kaldiroglu.dp.behavioral.command.account.domain.InsufficientFundsException;
 import dev.kaldiroglu.dp.behavioral.command.account.domain.Money;

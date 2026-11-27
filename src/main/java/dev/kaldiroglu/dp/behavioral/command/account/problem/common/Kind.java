@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.command.account.problem;
+package dev.kaldiroglu.dp.behavioral.command.account.problem.common;
 
 /**
  * The operations a teller can perform, as names.

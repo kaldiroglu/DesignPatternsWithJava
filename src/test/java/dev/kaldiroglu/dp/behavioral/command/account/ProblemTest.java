@@ -2,10 +2,10 @@ package dev.kaldiroglu.dp.behavioral.command.account;
 
 import dev.kaldiroglu.dp.behavioral.command.account.domain.Account;
 import dev.kaldiroglu.dp.behavioral.command.account.domain.Money;
-import dev.kaldiroglu.dp.behavioral.command.account.problem.HistoryAccount;
-import dev.kaldiroglu.dp.behavioral.command.account.problem.Kind;
-import dev.kaldiroglu.dp.behavioral.command.account.problem.OneStepAccount;
-import dev.kaldiroglu.dp.behavioral.command.account.problem.Teller;
+import dev.kaldiroglu.dp.behavioral.command.account.problem.history.HistoryAccount;
+import dev.kaldiroglu.dp.behavioral.command.account.problem.common.Kind;
+import dev.kaldiroglu.dp.behavioral.command.account.problem.lastMove.OneStepAccount;
+import dev.kaldiroglu.dp.behavioral.command.account.problem.teller.Teller;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -18,9 +18,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import dev.kaldiroglu.dp.behavioral.command.account.problem.StageOneMain;
-import dev.kaldiroglu.dp.behavioral.command.account.problem.StageTwoMain;
-import dev.kaldiroglu.dp.behavioral.command.account.problem.TransferUndoMain;
+import dev.kaldiroglu.dp.behavioral.command.account.problem.teller.TransferUndoMain;
 
 import static dev.kaldiroglu.dp.behavioral.command.lender.Printed.by;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -134,7 +132,7 @@ class ProblemTest {
     @Test
     @DisplayName("stage two: every operation lives in three places")
     void everyOperationIsThreeEdits() throws Exception {
-        String code = codeOf(SOURCE + "HistoryAccount.java");
+        String code = codeOf(SOURCE + "history/HistoryAccount.java");
 
         assertEquals(2, countOf(code, "switch ("), "one switch to undo, one to redo");
         assertEquals(2 * Kind.values().length, countOf(code, "case "),
@@ -164,7 +162,7 @@ class ProblemTest {
     @Test
     @DisplayName("stage three: the switches have moved into the teller, and there are still two")
     void theSwitchesMoved() throws Exception {
-        String code = codeOf(SOURCE + "Teller.java");
+        String code = codeOf(SOURCE + "teller/Teller.java");
 
         assertEquals(2, countOf(code, "switch ("));
         assertEquals(2 * Kind.values().length, countOf(code, "case "));
@@ -200,7 +198,7 @@ class ProblemTest {
     @Test
     @DisplayName("the reversal: transfer adds no branch, which is exactly why it breaks")
     void theTransferReusesAndRecordsTwice() throws Exception {
-        String code = codeOf(SOURCE + "Teller.java");
+        String code = codeOf(SOURCE + "teller/Teller.java");
         String transfer = code.substring(code.indexOf("public void transfer"),
                 code.indexOf("public void undo"));
 
@@ -212,20 +210,20 @@ class ProblemTest {
     // ------------------------------------------------------------ the classes the slides run
 
     @Test
-    @DisplayName("StageOneMain, run on p12: the second undo does nothing")
+    @DisplayName("stage one's Main, run on p12: the second undo does nothing")
     void stageOneMainPrints() {
         assertEquals(List.of("Stage one: deposit 500, withdraw 200, undo twice. Balance: 1500.00"
                         + " (the second undo did nothing)"),
-                by(() -> StageOneMain.main(new String[0])));
+                by(() -> dev.kaldiroglu.dp.behavioral.command.account.problem.lastMove.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageTwoMain, run on p13: both steps undone, and the journal")
+    @DisplayName("stage two's Main, run on p13: both steps undone, and the journal")
     void stageTwoMainPrints() {
         assertEquals(List.of("Stage two: the same steps. Balance: 1000.00",
                         "Stage two journal: [deposit 500.00, withdraw 200.00, undo withdraw 200.00,"
                                 + " undo deposit 500.00]"),
-                by(() -> StageTwoMain.main(new String[0])));
+                by(() -> dev.kaldiroglu.dp.behavioral.command.account.problem.history.Main.main(new String[0])));
     }
 
     @Test
