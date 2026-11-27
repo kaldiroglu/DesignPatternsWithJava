@@ -75,4 +75,32 @@ class HealthVisitorTest {
         assertTrue(Arrays.stream(Visitor.class.getDeclaredMethods()).map(Method::getName)
                 .allMatch("visit"::equals));
     }
+
+    @Test
+    @DisplayName("with one visit for five classes, the visitor tests instanceof Manager and casts")
+    void theTypeTestComesBack() {
+        String code = Printed.codeOf(
+                "src/main/java/dev/kaldiroglu/dp/behavioral/visitor/factory/HealthVisitor.java");
+
+        assertEquals(1, code.split("instanceof Manager", -1).length - 1, "one type test");
+        assertEquals(1, code.split("\\(Manager\\) employee", -1).length - 1, "and one cast");
+    }
+
+    @Test
+    @DisplayName("getDepartment gives where a manager works; the department managed has no getter, and Employee has public setters")
+    void whatTheClassesShow() throws Exception {
+        Manager metin = new Manager(4, "Metin", 14, "Production", "Quality");
+        assertEquals("Production", metin.getDepartment(), "where the manager works");
+        assertTrue(Arrays.stream(Manager.class.getMethods())
+                        .noneMatch(m -> m.getName().toLowerCase().contains("managed")),
+                "no public method gives the department managed");
+        assertTrue(java.lang.reflect.Modifier.isProtected(
+                Manager.class.getDeclaredField("departmentManaged").getModifiers()));
+
+        for (String setter : List.of("setNo", "setName", "setYear", "setDepartment")) {
+            Method m = Arrays.stream(Employee.class.getDeclaredMethods())
+                    .filter(x -> x.getName().equals(setter)).findFirst().orElseThrow();
+            assertTrue(java.lang.reflect.Modifier.isPublic(m.getModifiers()), setter);
+        }
+    }
 }
