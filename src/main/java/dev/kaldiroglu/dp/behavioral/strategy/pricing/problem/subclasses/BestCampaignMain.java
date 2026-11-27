@@ -1,4 +1,6 @@
-package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem;
+package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.subclasses;
+
+import dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.common.SampleBasket;
 
 /**
  * Marketing asks for the best campaign. At stage three the till needs one checkout per

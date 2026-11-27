@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem;
+package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.enumSwitch;
 
 /**
  * Stage two, part one: the campaign codes become an enum.

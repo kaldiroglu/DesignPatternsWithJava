@@ -1,7 +1,9 @@
 package dev.kaldiroglu.dp.behavioral.strategy.pricing;
 
 import dev.kaldiroglu.dp.behavioral.strategy.pricing.domain.*;
-import dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.*;
+import dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.enumSwitch.*;
+import dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.strings.*;
+import dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.subclasses.*;
 import dev.kaldiroglu.dp.behavioral.command.lender.Printed;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -62,7 +64,7 @@ class ProblemTest {
     @Test
     @DisplayName("switch: five campaigns, one method, and the threshold written where it is used")
     void everyCampaignIsABranch() throws Exception {
-        String body = Files.readString(Path.of(SOURCE + "SwitchingCheckout.java"));
+        String body = Files.readString(Path.of(SOURCE + "strings/SwitchingCheckout.java"));
         body = body.substring(body.indexOf("public final class"));
 
         assertEquals(5, countOf(body, "case \""), "campaigns, each a branch in one method");
@@ -85,7 +87,7 @@ class ProblemTest {
     @Test
     @DisplayName("enum: a campaign is still two edits, in two files that only the compiler joins")
     void aCampaignIsTwoEdits() throws Exception {
-        String checkout = Files.readString(Path.of(SOURCE + "EnumCheckout.java"));
+        String checkout = Files.readString(Path.of(SOURCE + "enumSwitch/EnumCheckout.java"));
         String body = checkout.substring(checkout.indexOf("public final class"));
 
         // One case per constant, and the switch is exhaustive: no default, so adding a
@@ -143,7 +145,7 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageOneMain prints the four campaigns and the typo that fails at run time")
+    @DisplayName("stage one's Main prints the four campaigns and the typo that fails at run time")
     void stageOneMainPrintsTheStringSwitch() {
         assertEquals(List.of(
                 "Stage one, a switch on a string:",
@@ -152,25 +154,25 @@ class ProblemTest {
                 "  BLACKFRIDAY            list  1200.00   paid   720.00   saved   480.00",
                 "  BUY2GET1               list  1200.00   paid   800.00   saved   400.00",
                 "  A typo compiles and fails at run time: unknown campaign: BLACK_FRIDAY"),
-                Printed.by(() -> StageOneMain.main(new String[0])));
+                Printed.by(() -> dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.strings.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageTwoMain prints the student price from the enum switch")
+    @DisplayName("stage two's Main prints the student price from the enum switch")
     void stageTwoMainPrintsTheEnumSwitch() {
         assertEquals(List.of(
                 "Stage two, a switch on an enum:",
                 "  STUDENT                list  1200.00   paid   960.00   saved   240.00"),
-                Printed.by(() -> StageTwoMain.main(new String[0])));
+                Printed.by(() -> dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.enumSwitch.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageThreeMain prints the student price from its own checkout class")
+    @DisplayName("stage three's Main prints the student price from its own checkout class")
     void stageThreeMainPrintsOneCheckoutClass() {
         assertEquals(List.of(
                 "Stage three, a checkout class per campaign:",
                 "  STUDENT                list  1200.00   paid   960.00   saved   240.00"),
-                Printed.by(() -> StageThreeMain.main(new String[0])));
+                Printed.by(() -> dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.subclasses.Main.main(new String[0])));
     }
 
     @Test

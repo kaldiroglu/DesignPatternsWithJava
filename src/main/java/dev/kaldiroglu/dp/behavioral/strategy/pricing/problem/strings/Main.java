@@ -1,9 +1,11 @@
-package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem;
+package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.strings;
+
+import dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.common.SampleBasket;
 
 import dev.kaldiroglu.dp.behavioral.strategy.pricing.domain.Basket;
 
 /** Stage one: the campaign arrives as a string, and a typo fails only at run time. */
-public final class StageOneMain {
+public final class Main {
 
     public static void main(String[] args) {
         Basket basket = SampleBasket.build();

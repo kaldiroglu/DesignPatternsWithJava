@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem;
+package dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.subclasses;
 
 import dev.kaldiroglu.dp.behavioral.strategy.pricing.domain.Basket;
 import dev.kaldiroglu.dp.behavioral.strategy.pricing.domain.Receipt;

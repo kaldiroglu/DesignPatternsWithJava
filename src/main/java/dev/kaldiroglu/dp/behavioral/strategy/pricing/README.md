@@ -12,7 +12,7 @@ write code, and the receipt has to name the campaign that ran and say what it sa
 | Package | What is in it |
 |---|---|
 | `domain` | `Basket`, `Line`, `Customer`, `Money`, `Receipt`. Knows nothing about campaigns. |
-| `problem` | Three naive designs, in the order a careful team arrives at them. |
+| `problem` | Three naive designs, in the order a careful team arrives at them, one sub-package each: `strings`, `enumSwitch` and `subclasses`. `common` holds the sample basket they all price. |
 | `solution` | The pattern: `PricingRule`, four rules, `Checkout`, `CampaignBook`. |
 
 ## The three naive designs
@@ -62,10 +62,10 @@ Each class prints only what its slide shows, and the slide's source label names 
 
 | Package | Class | What it prints |
 |---|---|---|
-| `problem` | `StageOneMain` | Four campaigns priced by the string switch, then the typo `BLACK_FRIDAY` failing at run time |
-| `problem` | `StageTwoMain` | The student price from the enum switch |
-| `problem` | `StageThreeMain` | The student price from `StudentCheckout` |
-| `problem` | `BestCampaignMain` | The best campaign for Ceyda, and the three checkout classes the till names to find it |
+| `problem` | `strings.Main` | Four campaigns priced by the string switch, then the typo `BLACK_FRIDAY` failing at run time |
+| `problem` | `enumSwitch.Main` | The student price from the enum switch |
+| `problem` | `subclasses.Main` | The student price from `StudentCheckout` |
+| `problem` | `subclasses.BestCampaignMain` | The best campaign for Ceyda, and the three checkout classes the till names to find it |
 | `solution` | `QuoteAllMain` | One receipt for each of the five rules |
 | `solution` | `BestRuleMain` | The receipt of the rule `CampaignBook` chooses |
 | `solution` | `ChangeRuleMain` | The receipt after the same till is given another rule |
@@ -95,10 +95,10 @@ mvn -o -q test -Dtest='ProblemTest,SolutionTest'
 
 # the three attempts and the request, one slide at a time
 mvn -o -q compile
-java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.StageOneMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.StageTwoMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.StageThreeMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.BestCampaignMain
+java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.strings.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.enumSwitch.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.subclasses.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.problem.subclasses.BestCampaignMain
 
 # the pattern
 java -cp target/classes dev.kaldiroglu.dp.behavioral.strategy.pricing.solution.QuoteAllMain
