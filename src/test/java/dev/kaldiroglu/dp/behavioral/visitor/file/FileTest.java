@@ -100,6 +100,39 @@ class FileTest {
     }
 
     @Test
+    @DisplayName("FileOperator casts every file that is not XML to TextFile, so a third kind of file fails")
+    void aThirdKindOfFileFails() {
+        var pdf = new dev.kaldiroglu.dp.behavioral.visitor.file.problem2.File("Report.pdf") {
+            @Override
+            public void open() {
+            }
+
+            @Override
+            public void read() {
+            }
+
+            @Override
+            public void close() {
+            }
+        };
+        var operator = new dev.kaldiroglu.dp.behavioral.visitor.file.problem2.FileOperator();
+
+        // The else branch has no type test: it casts whatever is left to TextFile.
+        assertThrows(ClassCastException.class, () -> operator.operate(List.of(pdf)));
+    }
+
+    @Test
+    @DisplayName("the visitor works from outside, so the file class gained a public getName")
+    void theVisitorNeedsAGetter() {
+        assertTrue(Arrays.stream(File.class.getMethods()).anyMatch(m -> m.getName().equals("getName")),
+                "pattern1: FileVisitor prints file.getName()");
+        assertTrue(Arrays.stream(dev.kaldiroglu.dp.behavioral.visitor.file.problem2.File.class.getMethods())
+                        .noneMatch(m -> m.getName().equals("getName")),
+                "problem2: the checks are inside the classes and read the field");
+        assertTrue(codeOf(SOURCE + "pattern1/FileVisitor.java").contains("file.getName()"));
+    }
+
+    @Test
     @DisplayName("the checks pass four times in five: both visit methods compare a random number with 0.80")
     void fourTimesInFive() {
         String visitor = codeOf(SOURCE + "pattern1/FileVisitor.java");
