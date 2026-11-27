@@ -110,6 +110,29 @@ class CompilerTest {
     }
 
     @Test
+    @DisplayName("before the pattern, a new job changes the Node interface and all four node classes")
+    void aNewJobChangesFiveFiles() {
+        Class<?> node = dev.kaldiroglu.dp.behavioral.visitor.gof.problem.Node.class;
+        List<Class<?>> nodes = List.of(
+                dev.kaldiroglu.dp.behavioral.visitor.gof.problem.AssignmentNode.class,
+                dev.kaldiroglu.dp.behavioral.visitor.gof.problem.VariableRefNode.class,
+                dev.kaldiroglu.dp.behavioral.visitor.gof.problem.ConstantNode.class,
+                dev.kaldiroglu.dp.behavioral.visitor.gof.problem.AddNode.class);
+
+        // Each job is an abstract method of the interface, with no default body ...
+        assertTrue(node.isInterface());
+        for (Method job : node.getDeclaredMethods()) {
+            assertTrue(java.lang.reflect.Modifier.isAbstract(job.getModifiers()), job.getName());
+        }
+        // ... and every node class implements the interface itself, so a new job is a new
+        // method in the interface and in each of the four classes: five files.
+        for (Class<?> each : nodes) {
+            assertTrue(List.of(each.getInterfaces()).contains(node), each.getSimpleName());
+        }
+        assertEquals(5, 1 + nodes.size());
+    }
+
+    @Test
     @DisplayName("with the pattern, a node only accepts, and the visitor has one method per node class")
     void nodesOnlyAccept() {
         assertEquals(List.of("accept"),
