@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors;
 
 public class Employee {
 	protected int no;

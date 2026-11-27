@@ -63,31 +63,21 @@ skinparam sequence {
 hide empty members
 hide circle
 ' end shared style
-skinparam nodesep 40
-skinparam linetype polyline
-title stageTwo: HR calls a constructor on each class
-class Employee {
-  + work()
-  + calculateSalary() : double
-}
-class Manager {
-  + manage()
-}
-class Director {
-  + makeAStrategicPlan()
-}
+skinparam nodesep 50
+title stage three, typeName: HR passes a type name to one method with a switch
 class HR {
-  + addEmployee(no, name, year, department)
-  + addManager(no, name, year, department, teamSize)
-  + addDirector(no, name, year, department, teamSize, bonus)
+  + add(type, no, name, year, department)
 }
+class EmployeeCreator {
+  + {static} create(type, no, name, year, department) : Employee
+}
+class Employee
+class Manager
+class Director
 Employee <|-- Manager
 Manager <|-- Director
-HR .[norank].> Employee : new
-HR .[norank].> Manager : new
-HR .[norank].> Director : new
-note bottom of HR
-  HR calls new on each concrete class.
-  A new type means a new method here.
-end note
+HR .[norank].> EmployeeCreator
+EmployeeCreator .[norank].> Employee : new
+EmployeeCreator .[norank].> Manager : new
+EmployeeCreator .[norank].> Director : new
 @enduml

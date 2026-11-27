@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageOne;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.setters;
 
 /**
  * A class that represents the payroll office in a company.

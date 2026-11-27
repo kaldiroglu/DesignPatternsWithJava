@@ -1,6 +1,6 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageThree;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.typeName;
 
-import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Employee;
+import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Employee;
 
 /** Mehmet manages 12 people, but add has no parameter for a team size. */
 public class TeamSizeMain {

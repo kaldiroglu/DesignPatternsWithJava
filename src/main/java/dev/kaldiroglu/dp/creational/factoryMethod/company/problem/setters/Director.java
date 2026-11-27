@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageOne;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.setters;
 
 public class Director extends Manager {
     protected double bonus;

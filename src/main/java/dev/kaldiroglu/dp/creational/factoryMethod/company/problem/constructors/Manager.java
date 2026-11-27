@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors;
 
 public class Manager extends Employee{
 	protected int teamSize;

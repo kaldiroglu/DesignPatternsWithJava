@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageOne;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.setters;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,7 +1,7 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageThree;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.typeName;
 
-import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Employee;
-import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.PayrollOffice;
+import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Employee;
+import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.PayrollOffice;
 
 public class Main {
 

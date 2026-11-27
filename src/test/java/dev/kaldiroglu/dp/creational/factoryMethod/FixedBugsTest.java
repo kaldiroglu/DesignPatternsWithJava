@@ -131,8 +131,8 @@ class FixedBugsTest {
 
     @Test
     void stageTwoKeepsTheSalaryItPays() {
-        var manager = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Manager(1, "Ali", 12, "Sales", 8);
-        var director = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Director(2, "Cem", 6, "Sales", 40, 5000);
+        var manager = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Manager(1, "Ali", 12, "Sales", 8);
+        var director = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Director(2, "Cem", 6, "Sales", 40, 5000);
         assertEquals(manager.calculateSalary(), manager.getSalary());
         assertEquals(director.calculateSalary(), director.getSalary());
     }

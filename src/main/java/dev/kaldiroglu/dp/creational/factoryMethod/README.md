@@ -18,9 +18,9 @@ and each stage in `company.solution` is a variation of them.
 
 | Package | What it shows | Run |
 |---|---|---|
-| `company.problem.stageOne` | `HR` calls `new` with no arguments, then setters; `addDirector` forgets `setDepartment` | `Main` |
-| `company.problem.stageTwo` | `HR` calls a constructor on each class | `Main` |
-| `company.problem.stageThree` | `HR` passes a type name to one method with a `switch`; every manager gets a team of 8 | `Main`, `TeamSizeMain` |
+| `company.problem.setters` | `HR` calls `new` with no arguments, then setters; `addDirector` forgets `setDepartment` | `Main` |
+| `company.problem.constructors` | `HR` calls a constructor on each class | `Main` |
+| `company.problem.typeName` | `HR` passes a type name to one method with a `switch`; every manager gets a team of 8 | `Main`, `TeamSizeMain` |
 | `company.solution.fm1` | One `Factory` interface; each factory creates one product and has no parameters | `Main` |
 | `company.solution.fm2` | `create(String name)`: one parameter for every type | `Main` |
 | `company.solution.fm3` | Three interfaces, because each type needs different data | `Main` |

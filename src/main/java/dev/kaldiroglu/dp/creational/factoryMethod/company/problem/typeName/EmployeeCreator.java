@@ -1,8 +1,8 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageThree;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.typeName;
 
-import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Director;
-import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Employee;
-import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Manager;
+import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Director;
+import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Employee;
+import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Manager;
 
 /**
  * One method creates every kind of employee, and a switch chooses the class. Its signature

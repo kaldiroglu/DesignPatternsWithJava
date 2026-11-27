@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageOne;
+package dev.kaldiroglu.dp.creational.factoryMethod.company.problem.setters;
 
 /** An employee created empty and then filled in with setters. */
 public class Employee {

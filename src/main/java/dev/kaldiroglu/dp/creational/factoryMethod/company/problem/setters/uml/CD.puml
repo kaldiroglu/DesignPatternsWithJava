@@ -64,7 +64,7 @@ hide empty members
 hide circle
 ' end shared style
 skinparam nodesep 50
-title stageOne: HR creates each person empty and calls a setter for each field
+title stage one, setters: HR creates each person empty and calls a setter for each field
 class Employee {
   + setNo(no)
   + setName(name)

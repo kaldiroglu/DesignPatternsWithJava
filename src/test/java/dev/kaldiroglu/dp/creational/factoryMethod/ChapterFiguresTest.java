@@ -28,7 +28,7 @@ import javax.tools.ToolProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.HR;
+import dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.HR;
 import dev.kaldiroglu.dp.creational.factoryMethod.company.solution.fm1.Factory;
 import dev.kaldiroglu.dp.creational.factoryMethod.company.solution.fm5.EmployeeEnum;
 
@@ -63,10 +63,10 @@ class ChapterFiguresTest {
     @Test
     void hrInStageTwoCallsNewOnEachConcreteClass() throws Exception {
         Set<String> created = Pattern.compile("new (\\w+)\\(")
-                .matcher(sourceOf("company/problem/stageTwo/HR.java"))
+                .matcher(sourceOf("company/problem/constructors/HR.java"))
                 .results().map(m -> m.group(1)).collect(Collectors.toSet());
         var products = concreteSubtypes(
-                dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Employee.class);
+                dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Employee.class);
         assertEquals(simpleNames(products), created);
         assertEquals(3, products.size());
         assertEquals(3, Arrays.stream(HR.class.getDeclaredMethods())
@@ -197,7 +197,7 @@ class ChapterFiguresTest {
 
     @Test
     void stageOneDirectorHasNoDepartment() {
-        var hr = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageOne.HR();
+        var hr = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.setters.HR();
         hr.addDirector(7, "Ahmet", 19, "Production", 40, 5000);
         assertEquals(null, hr.getEmployees().get(0).getDepartment());
     }
@@ -205,23 +205,23 @@ class ChapterFiguresTest {
     @Test
     void stageThreeHrCallsNoConstructor() throws Exception {
         assertEquals(0, Pattern.compile("new (Employee|Manager|Director)\\(")
-                .matcher(sourceOf("company/problem/stageThree/HR.java")).results().count());
+                .matcher(sourceOf("company/problem/typeName/HR.java")).results().count());
         assertEquals(3, Pattern.compile("case \"\\w+\" ->")
-                .matcher(sourceOf("company/problem/stageThree/EmployeeCreator.java")).results().count());
+                .matcher(sourceOf("company/problem/typeName/EmployeeCreator.java")).results().count());
     }
 
     @Test
     void stageThreeGivesEveryManagerTheSameTeamSize() {
-        var hr = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageThree.HR();
+        var hr = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.typeName.HR();
         hr.add("Manager", 4, "Mehmet", 14, "Production");
         hr.add("Manager", 5, "Sami", 2, "Marketing");
         for (var employee : hr.getEmployees())
-            assertEquals(8, ((dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageTwo.Manager) employee).getTeamSize());
+            assertEquals(8, ((dev.kaldiroglu.dp.creational.factoryMethod.company.problem.constructors.Manager) employee).getTeamSize());
     }
 
     @Test
     void stageThreeRejectsAnUnknownTypeOnlyAtRunTime() {
-        var hr = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.stageThree.HR();
+        var hr = new dev.kaldiroglu.dp.creational.factoryMethod.company.problem.typeName.HR();
         var e = org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
                 () -> hr.add("Intern", 8, "Deniz", 1, "Sales"));
         assertEquals("Invalid type: Intern", e.getMessage());
