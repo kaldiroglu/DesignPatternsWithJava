@@ -156,6 +156,31 @@ class ProblemTest {
         assertEquals(6, kinds + channels, "m + n, next door in solution.classic");
     }
 
+    /**
+     * Design 3 keeps the nine pair classes and adds one abstract base class per channel, so it
+     * writes more classes than design 2, not fewer. The axes are counted from the bridge
+     * package; the shape of design 3 is read from its one base class and one subclass.
+     */
+    @Test
+    @DisplayName("inherit the channel: a base class per channel plus a class per pair, twelve against nine")
+    void inheritanceAddsABaseClassPerChannel() throws Exception {
+        long kinds = countIn(Notification.class.getPackageName(), Notification.class);
+        long channels = countIn(NotificationChannel.class.getPackageName(),
+                NotificationChannel.class);
+
+        // The base class is the channel, and it is abstract: one per channel.
+        Class<?> base = dev.kaldiroglu.dp.structural.bridge.notifications.problem.EmailSender.class;
+        assertTrue(java.lang.reflect.Modifier.isAbstract(base.getModifiers()));
+        // A subclass is one kind bound to that channel, and it cannot extend a second base,
+        // so every kind needs its own subclass under every channel's base.
+        assertEquals(base, EmailBoundUrgentNotification.class.getSuperclass());
+
+        long design2 = kinds * channels;
+        long design3 = channels + kinds * channels;
+        assertEquals(9, design2, "design 2: a class per pair");
+        assertEquals(12, design3, "design 3: three base classes and the nine pairs");
+    }
+
     /** Concrete implementations of {@code root} declared in {@code packageName}. */
     private static long countIn(String packageName, Class<?> root) throws Exception {
         List<URL> roots = java.util.Collections.list(ProblemTest.class.getClassLoader()

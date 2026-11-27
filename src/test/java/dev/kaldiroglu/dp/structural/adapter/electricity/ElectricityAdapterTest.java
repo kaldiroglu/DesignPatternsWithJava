@@ -73,6 +73,26 @@ class ElectricityAdapterTest {
         assertTrue(name.length() > 40, "and it is not a name anybody enjoys typing");
     }
 
+    @Test
+    @DisplayName("attempt 2 pairs one appliance class with one foreign standard, so the classes multiply")
+    void attemptTwoIsOneClassPerPair() {
+        Class<?> attempt2 = dev.kaldiroglu.dp.structural.adapter.electricity.problem2
+                .TurkishHomeApplianceCompatibleWithUSPowerSource.class;
+
+        // One appliance: the class extends exactly one appliance class.
+        assertEquals(TurkishHomeAppliance.class, attempt2.getSuperclass());
+
+        // One foreign standard: the class declares exactly one power-source field, the US one.
+        var sources = Arrays.stream(attempt2.getDeclaredFields())
+                .map(java.lang.reflect.Field::getType)
+                .filter(t -> t.getSimpleName().endsWith("PowerSource"))
+                .toList();
+        assertEquals(java.util.List.of(USPowerSource.class), sources);
+
+        // So the UK, or a second appliance class, is another class of this kind:
+        // one for each pair of an appliance class and a standard.
+    }
+
     // ------------------------------------------------------------------ the adapter
 
     @Test
