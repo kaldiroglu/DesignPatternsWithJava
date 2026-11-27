@@ -1,4 +1,7 @@
-package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem;
+package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests;
+
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.GiftCard;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Item;
 
 import java.util.List;
 

@@ -2,7 +2,7 @@
 skinparam classAttributeIconSize 0
 hide empty members
 title Tax for every kind of item: three attempts
-package "stage one" {
+package "stage one · methods" {
   interface "methods.Item" as MI {
     + tax() : int
     + shippingCost() : int
@@ -13,7 +13,7 @@ package "stage one" {
     A new operation edits every item class.
   end note
 }
-package "stage two" {
+package "stage two · overloads" {
   class OverloadedTax {
     + taxOf(Book) : int
     + taxOf(Food) : int
@@ -25,7 +25,7 @@ package "stage two" {
     Every item goes to taxOf(Item).
   end note
 }
-package "stage three" {
+package "stage three · typeTests" {
   class TypeTestTax {
     + taxOf(Item) : int
   }

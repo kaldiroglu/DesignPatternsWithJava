@@ -51,7 +51,7 @@ class CompileErrorTest {
     @DisplayName("stage two: without taxOf(Item), the loop over a List<Item> does not compile")
     void stageTwoWithoutTaxOfItem() throws Exception {
         String source = """
-                import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.*;
+                import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.*;
                 import java.util.List;
                 class TaxWithoutItem {
                     int taxOf(Book book) { return 0; }

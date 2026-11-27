@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem;
+package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common;
 
 /** The shop's own tax rates, in percent, and shipping costs. */
 public final class Rates {

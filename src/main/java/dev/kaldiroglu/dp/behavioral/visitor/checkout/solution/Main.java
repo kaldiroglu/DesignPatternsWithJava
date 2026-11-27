@@ -1,8 +1,8 @@
 package dev.kaldiroglu.dp.behavioral.visitor.checkout.solution;
 
-import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.OverloadedTax;
-import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.TypeTestShipping;
-import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.TypeTestTax;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.overloads.OverloadedTax;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests.TypeTestShipping;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests.TypeTestTax;
 import dev.kaldiroglu.dp.behavioral.visitor.checkout.modern.Tax;
 
 import java.util.List;
@@ -15,12 +15,12 @@ import java.util.List;
 public final class Main {
 
     public static void main(String[] args) {
-        List<dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.Item> three = List.of(
-                new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.Book("Novel", 40),
-                new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.Food("Coffee", 100),
-                new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.Electronics("Headphones", 500));
-        List<dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.Item> four = new java.util.ArrayList<>(three);
-        four.add(new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.GiftCard("Gift card", 100));
+        List<dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Item> three = List.of(
+                new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Book("Novel", 40),
+                new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Food("Coffee", 100),
+                new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Electronics("Headphones", 500));
+        List<dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Item> four = new java.util.ArrayList<>(three);
+        four.add(new dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.GiftCard("Gift card", 100));
 
         System.out.println("Three items, correct tax 103");
         System.out.println("  overloads:  tax " + new OverloadedTax().total(three));

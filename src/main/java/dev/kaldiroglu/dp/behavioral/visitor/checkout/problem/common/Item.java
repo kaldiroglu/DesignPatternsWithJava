@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem;
+package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common;
 
 /**
  * An item the shop sells, as the catalog team writes it: data only.

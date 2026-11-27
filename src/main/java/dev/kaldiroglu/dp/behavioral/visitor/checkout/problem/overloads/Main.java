@@ -1,4 +1,9 @@
-package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem;
+package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.overloads;
+
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Book;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Electronics;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Food;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Item;
 
 import java.util.List;
 
@@ -8,7 +13,7 @@ import java.util.List;
  * as {@code Item}s, as the cart holds them, so {@code taxOf(Item)} is called for every item and
  * every item is taxed at the standard rate.
  */
-public final class StageTwoMain {
+public final class Main {
 
     public static void main(String[] args) {
         OverloadedTax tax = new OverloadedTax();

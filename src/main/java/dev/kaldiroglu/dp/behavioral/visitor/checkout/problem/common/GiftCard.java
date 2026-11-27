@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem;
+package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common;
 
 /**
  * Added by the catalog team after checkout was written. A gift card carries no tax — the

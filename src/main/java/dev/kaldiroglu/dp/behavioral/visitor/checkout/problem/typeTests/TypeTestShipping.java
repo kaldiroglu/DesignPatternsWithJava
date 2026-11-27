@@ -1,4 +1,10 @@
-package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem;
+package dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests;
+
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Book;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Electronics;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Food;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Item;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.Rates;
 
 import java.util.List;
 

@@ -1,6 +1,10 @@
 package dev.kaldiroglu.dp.behavioral.visitor.checkout;
 
-import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.*;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.common.*;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.overloads.OverloadedTax;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests.GiftCardMain;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests.TypeTestShipping;
+import dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests.TypeTestTax;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ProblemTest {
 
     private static final String SOURCE =
-            "src/main/java/dev/kaldiroglu/dp/behavioral/visitor/checkout/problem/";
+            "src/main/java/dev/kaldiroglu/dp/behavioral/visitor/checkout/problem/typeTests/";
 
     /** A book for 40, food for 100 and electronics for 500. */
     static List<Item> threeItems() {
@@ -111,7 +115,7 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageTwoMain: held as its own type each item's tax is correct (103); held as an Item, 128")
+    @DisplayName("stage two's Main: held as its own type each item's tax is correct (103); held as an Item, 128")
     void stageTwoMainOutput() {
         assertEquals(List.of(
                 "Each item held as its own type, so taxOf(Book), taxOf(Food) and taxOf(Electronics) are called:",
@@ -124,14 +128,16 @@ class ProblemTest {
                 "  Coffee     100  tax  20",
                 "  Headphones 500  tax 100",
                 "  total tax 128"),
-                dev.kaldiroglu.dp.behavioral.visitor.Printed.by(() -> StageTwoMain.main(new String[0])));
+                dev.kaldiroglu.dp.behavioral.visitor.Printed.by(() ->
+                        dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.overloads.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageThreeMain prints tax 103 and shipping 50 for three items")
+    @DisplayName("stage three's Main prints tax 103 and shipping 50 for three items")
     void stageThreeMainOutput() {
         assertEquals(List.of("Stage three, type tests: tax 103, shipping 50"),
-                dev.kaldiroglu.dp.behavioral.visitor.Printed.by(() -> StageThreeMain.main(new String[0])));
+                dev.kaldiroglu.dp.behavioral.visitor.Printed.by(() ->
+                        dev.kaldiroglu.dp.behavioral.visitor.checkout.problem.typeTests.Main.main(new String[0])));
     }
 
     @Test
