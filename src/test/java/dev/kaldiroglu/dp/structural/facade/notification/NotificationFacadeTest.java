@@ -52,6 +52,43 @@ class NotificationFacadeTest {
     }
 
     @Test
+    @DisplayName("without the facade the client applies the do-not-disturb and 160-character rules itself")
+    void theClientAppliesTheRulesItself() {
+        var channels = new java.util.ArrayList<String>();
+        var logger = new dev.kaldiroglu.dp.structural.facade.notification.problem.NotificationLogger("/tmp/notify.log") {
+            @Override
+            public void record(String userId, String channel, boolean success) {
+                channels.add(channel);
+            }
+        };
+        var sms = new dev.kaldiroglu.dp.structural.facade.notification.problem.SMSService("sid", "token", "+900000000");
+        var client = new dev.kaldiroglu.dp.structural.facade.notification.problem.Client(
+                new dev.kaldiroglu.dp.structural.facade.notification.problem.EmailService("smtp.example.com", 587, "user", "pass"),
+                sms,
+                new dev.kaldiroglu.dp.structural.facade.notification.problem.SlackService("https://hooks.example.com/x"),
+                new dev.kaldiroglu.dp.structural.facade.notification.problem.PushNotificationService("/tmp/firebase.json"),
+                logger);
+
+        // The services apply no rule: the SMS service sends a 161-character body.
+        assertTrue(sms.send("+905550000", "x".repeat(161)));
+
+        // Do-not-disturb: the client itself leaves Slack out.
+        client.confirmOrder("u-1", null, null, "#ops", null, false, "ORD-1");
+        assertEquals(java.util.List.of("slack"), channels);
+        channels.clear();
+        client.confirmOrder("u-1", null, null, "#ops", null, true, "ORD-1");
+        assertEquals(java.util.List.of(), channels);
+
+        // 160 characters: the body is "Your order #<id> has been confirmed.", 32 characters
+        // plus the id, so an id of 128 gives 160 and an id of 129 gives 161.
+        client.confirmOrder("u-1", null, "+905550000", null, null, false, "x".repeat(128));
+        assertEquals(java.util.List.of("sms"), channels);
+        channels.clear();
+        client.confirmOrder("u-1", null, "+905550000", null, null, false, "x".repeat(129));
+        assertEquals(java.util.List.of(), channels);
+    }
+
+    @Test
     @DisplayName("and with it, one")
     void theFacadeIsTheOnlyDependency() {
         long fields = java.util.Arrays.stream(dev.kaldiroglu.dp.structural.facade.notification.solution1.Client.class.getDeclaredFields())
