@@ -1,16 +1,18 @@
-package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem;
+package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.copies;
+
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport;
 
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.AuditLog;
 
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.DENIZ;
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.MERT;
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.REPORT;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.DENIZ;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.MERT;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.REPORT;
 
 /**
  * Stage one: each format has its own copy of the algorithm. Both of Deniz's exports are
  * audited; Mert, who may not export, is refused in both copies and nothing is audited.
  */
-public final class StageOneMain {
+public final class Main {
 
     public static void main(String[] args) {
         AuditLog audit = new AuditLog();

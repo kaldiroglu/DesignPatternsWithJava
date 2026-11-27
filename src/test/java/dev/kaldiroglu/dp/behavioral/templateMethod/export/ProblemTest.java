@@ -7,15 +7,13 @@ import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.ExportNotAllowe
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.Report;
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.Sale;
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.User;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.CsvExport;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.Format;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.MarkdownExport;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.MissingAuditMain;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.StandaloneCsvExport;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.StageOneMain;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.StageTwoMain;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.StandaloneHtmlExport;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SwitchingExporter;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.baseClass.CsvExport;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.switching.Format;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.baseClass.MarkdownExport;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.baseClass.MissingAuditMain;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.copies.StandaloneCsvExport;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.copies.StandaloneHtmlExport;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.switching.SwitchingExporter;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -76,7 +74,7 @@ class ProblemTest {
     @DisplayName("stage one: the permission check and the audit line are written again in every copy")
     void stageOneCopiesTheSharedSteps() throws Exception {
         for (String file : List.of("StandaloneCsvExport.java", "StandaloneHtmlExport.java")) {
-            String code = codeOf(SOURCE + "problem/" + file);
+            String code = codeOf(SOURCE + "problem/copies/" + file);
             assertEquals(1, countOf(code, "user.mayExport()"), file);
             assertEquals(1, countOf(code, "audit.record("), file);
         }
@@ -98,7 +96,7 @@ class ProblemTest {
     @Test
     @DisplayName("stage two: every format is a branch in this class, in three switches")
     void stageTwoHasThreeSwitches() throws Exception {
-        String code = codeOf(SOURCE + "problem/SwitchingExporter.java");
+        String code = codeOf(SOURCE + "problem/switching/SwitchingExporter.java");
 
         assertEquals(3, countOf(code, "switch (format)"));
         assertEquals(3 * Format.values().length, countOf(code, "case "),
@@ -133,8 +131,8 @@ class ProblemTest {
     @Test
     @DisplayName("stage three: MarkdownExport never calls recordAudit, and CsvExport does")
     void markdownExportNeverCallsRecordAudit() throws Exception {
-        assertEquals(0, countOf(codeOf(SOURCE + "problem/MarkdownExport.java"), "recordAudit("));
-        assertEquals(1, countOf(codeOf(SOURCE + "problem/CsvExport.java"), "recordAudit("));
+        assertEquals(0, countOf(codeOf(SOURCE + "problem/baseClass/MarkdownExport.java"), "recordAudit("));
+        assertEquals(1, countOf(codeOf(SOURCE + "problem/baseClass/CsvExport.java"), "recordAudit("));
     }
 
     @Test
@@ -155,25 +153,25 @@ class ProblemTest {
     }
 
     @Test
-    @DisplayName("StageOneMain refuses Mert in both copies and prints an audit log with Deniz's two exports")
+    @DisplayName("stage one's Main refuses Mert in both copies and prints an audit log with Deniz's two exports")
     void stageOneMainPrintsTwoAuditLines() {
         assertEquals(List.of(
                         "Stage one, Mert asks for a CSV file: Mert may not export reports",
                         "Stage one, Mert asks for an HTML file: Mert may not export reports",
                         "Stage one, a copy per format, audit log: [Deniz exported sales-october.csv "
                         + "(2 rows), Deniz exported sales-october.html (2 rows)]"),
-                Printed.by(() -> StageOneMain.main(new String[0])));
+                Printed.by(() -> dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.copies.Main.main(new String[0])));
     }
 
     @Test
-    @DisplayName("StageTwoMain refuses Mert and prints an audit log with Deniz's two exports")
+    @DisplayName("stage two's Main refuses Mert and prints an audit log with Deniz's two exports")
     void stageTwoMainPrintsTwoAuditLines() {
         assertEquals(List.of(
                         "Stage two, Mert asks for a CSV file: Mert may not export reports",
                         "Stage two, Mert asks for an HTML file: Mert may not export reports",
                         "Stage two, one class with a switch, audit log: [Deniz exported "
                         + "sales-october.csv (2 rows), Deniz exported sales-october.html (2 rows)]"),
-                Printed.by(() -> StageTwoMain.main(new String[0])));
+                Printed.by(() -> dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.switching.Main.main(new String[0])));
     }
 
     @Test

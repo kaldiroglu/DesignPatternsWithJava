@@ -1,8 +1,8 @@
 package dev.kaldiroglu.dp.behavioral.templateMethod.export.solution;
 
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.AuditLog;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.CsvExport;
-import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.MarkdownExport;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.baseClass.CsvExport;
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.baseClass.MarkdownExport;
 
 import static dev.kaldiroglu.dp.behavioral.templateMethod.export.solution.SampleReport.DENIZ;
 import static dev.kaldiroglu.dp.behavioral.templateMethod.export.solution.SampleReport.REPORT;

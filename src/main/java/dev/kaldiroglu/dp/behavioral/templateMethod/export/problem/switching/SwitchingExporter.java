@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem;
+package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.switching;
 
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.AuditLog;
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.Export;

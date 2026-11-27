@@ -1,16 +1,18 @@
-package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem;
+package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.switching;
+
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport;
 
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.AuditLog;
 
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.DENIZ;
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.MERT;
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.REPORT;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.DENIZ;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.MERT;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.REPORT;
 
 /**
  * Stage two: one class switches on the format. Both of Deniz's exports are audited; Mert,
  * who may not export, is refused and nothing is audited.
  */
-public final class StageTwoMain {
+public final class Main {
 
     public static void main(String[] args) {
         AuditLog audit = new AuditLog();

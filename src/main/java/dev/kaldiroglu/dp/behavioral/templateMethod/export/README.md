@@ -12,9 +12,9 @@ write an audit record last; the auditors depend on it.
 
 | Stage | Classes | What it gets right | What it costs |
 |---|---|---|---|
-| one | `StandaloneCsvExport`, `StandaloneHtmlExport` | Simple | Each format copies the whole algorithm |
-| two | `SwitchingExporter`, `Format` | The algorithm is written once | Every format is a branch in this one class |
-| three | `ExportSupport`, `CsvExport`, `MarkdownExport` | Shared steps, and any team can add a format | Each subclass writes the order of the steps |
+| one | `copies`: `StandaloneCsvExport`, `StandaloneHtmlExport` | Simple | Each format copies the whole algorithm |
+| two | `switching`: `SwitchingExporter`, `Format` | The algorithm is written once | Every format is a branch in this one class |
+| three | `baseClass`: `ExportSupport`, `CsvExport`, `MarkdownExport` | Shared steps, and any team can add a format | Each subclass writes the order of the steps |
 
 **Where stage three fails.** `MarkdownExport` was written later and never calls
 `recordAudit`. It compiles and makes a correct file, and its exports are missing from the
@@ -22,11 +22,11 @@ audit log. The steps were shared; the algorithm was not.
 
 | Run this | Slide | What it prints |
 |---|---|---|
-| `StageOneMain` | stage one | Mert, who may not export, is refused by both copies; then the audit log after Deniz's CSV and HTML exports: two lines |
-| `StageTwoMain` | stage two | Mert is refused for CSV and HTML; then the same two audit lines, from the switching exporter |
-| `MissingAuditMain` | the problem with stage three | The Markdown file; Mert refused by `MarkdownExport`, which checks permission but never audits; then an audit log with the CSV export only |
+| `copies.Main` | stage one | Mert, who may not export, is refused by both copies; then the audit log after Deniz's CSV and HTML exports: two lines |
+| `switching.Main` | stage two | Mert is refused for CSV and HTML; then the same two audit lines, from the switching exporter |
+| `baseClass.MissingAuditMain` | the problem with stage three | The Markdown file; Mert refused by `MarkdownExport`, which checks permission but never audits; then an audit log with the CSV export only |
 
-`SampleReport` holds the report and two users: Deniz may export it, Mert may not. Every stage
+`common.SampleReport` holds the report and two users: Deniz may export it, Mert may not. Every stage
 checks permission correctly, so Mert is always refused and never audited; only the audit step
 is forgotten, in stage three.
 
@@ -46,9 +46,9 @@ cd ~/"Development/Java/Idea/Design Patterns/Design Patterns with Java"
 mvn -o -q compile
 
 # the three attempts, one slide at a time
-java -cp target/classes dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.StageOneMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.StageTwoMain
-java -cp target/classes dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.MissingAuditMain
+java -cp target/classes dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.copies.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.switching.Main
+java -cp target/classes dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.baseClass.MissingAuditMain
 
 # the pattern
 java -cp target/classes dev.kaldiroglu.dp.behavioral.templateMethod.export.solution.ThreeExportsMain

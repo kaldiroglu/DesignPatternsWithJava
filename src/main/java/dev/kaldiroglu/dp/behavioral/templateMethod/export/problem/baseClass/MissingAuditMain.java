@@ -1,10 +1,12 @@
-package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem;
+package dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.baseClass;
+
+import dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport;
 
 import dev.kaldiroglu.dp.behavioral.templateMethod.export.domain.AuditLog;
 
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.DENIZ;
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.MERT;
-import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.SampleReport.REPORT;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.DENIZ;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.MERT;
+import static dev.kaldiroglu.dp.behavioral.templateMethod.export.problem.common.SampleReport.REPORT;
 
 /**
  * Stage three with the new Markdown format. The Markdown file is correct, but the audit log
