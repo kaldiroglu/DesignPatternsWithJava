@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.adapter.electricity.pluggable.electricity.delegateObject;
 
 /**
- * <b>Pluggable adapter via a delegate object</b> &ndash; GoF technique (b), p. 143. One adapter
+ * <b>Pluggable adapter via a delegate object</b> &ndash; GoF technique (b), p. 144. One adapter
  * class serves any adaptee: swap the {@link PowerDelivery} delegate to re-target, no subclassing.
  */
 public final class DelegatingPowerAdapter implements TurkishPowerSource {

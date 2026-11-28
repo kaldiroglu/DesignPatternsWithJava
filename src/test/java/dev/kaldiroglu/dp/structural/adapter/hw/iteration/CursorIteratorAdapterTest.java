@@ -3,6 +3,8 @@ package dev.kaldiroglu.dp.structural.adapter.hw.iteration;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -66,5 +68,23 @@ class CursorIteratorAdapterTest {
         assertTrue(Iterator.class.isAssignableFrom(CursorIteratorAdapter.class));
         assertFalse(Iterator.class.isAssignableFrom(ArrayCursor.class),
                 "which the adaptee is not");
+    }
+
+    @Test
+    @DisplayName("the run cites GoF consequence 1 by its name and page")
+    void theRunCitesConsequenceOne() {
+        PrintStream original = System.out;
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(buffer, true));
+        try {
+            Main.main(new String[0]);
+        } finally {
+            System.setOut(original);
+        }
+        List<String> lines = buffer.toString().lines().toList();
+        assertEquals(List.of(
+                "GoF consequence 1 (how much adapting does Adapter do?), p. 142: the amount",
+                "of work an adapter does depends on how similar the Target interface is",
+                "to the Adaptee's."), lines.subList(lines.size() - 3, lines.size()));
     }
 }

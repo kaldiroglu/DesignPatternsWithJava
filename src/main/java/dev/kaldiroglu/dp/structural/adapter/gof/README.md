@@ -9,7 +9,7 @@ Created: 2026-06-25
 
 **Project:** GoF Adapter pattern — `Shape` / `TextView` / `TextShape` example
 **Source:** *Design Patterns: Elements of Reusable Object-Oriented Software* (Gamma, Helm,
-Johnson, Vlissides) — Adapter pattern, p. 139; Motivation and Sample Code, p. 146–147.
+Johnson, Vlissides) — Adapter pattern, p. 139; Motivation, pp. 139–140; Sample Code, pp. 146–148.
 **Created:** 2026-06-25
 **Languages:** Java, C#, Python — one faithful, runnable implementation each.
 
@@ -49,9 +49,8 @@ Supporting cast (so the example is realistic, straight from GoF p. 146):
 `Manipulator` / `TextManipulator` / `LineManipulator` (what `createManipulator()` returns),
 `LineShape` (a *native* `Shape`, not adapted), and the value objects `Point` and `BoundingBox`.
 
-A full class diagram (both adapter forms, with notes) is in
-[`UML/adapter-class-diagram.md`](./UML/adapter-class-diagram.md) — **PlantUML** format, with a
-render-ready [`UML/adapter-class-diagram.puml`](./UML/adapter-class-diagram.puml) alongside it.
+A full class diagram (both adapter forms, with notes) is in [`CD4.puml`](./CD4.puml), in
+**PlantUML** format.
 
 ---
 

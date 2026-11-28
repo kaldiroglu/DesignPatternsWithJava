@@ -46,6 +46,6 @@ described — see `classAdapterIsAlsoTheAdaptee` in each test.
 ## Run it with
 
 ```bash
-mvn -o test -Dtest='ElectricityAdapterTest,DrawingEditorAdapterTest'    # 16 tests
+mvn -o test -Dtest='ElectricityAdapterTest,DrawingEditorAdapterTest'    # 19 tests
 python3 tools/make_package_diagrams.py
 ```

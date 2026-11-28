@@ -38,7 +38,8 @@ public class Main {
                 Two of the three methods mapped. The third had nothing to map onto,
                 and the honest answer is to throw rather than to do nothing quietly.
 
-                GoF, p. 141: how useful an adapter is depends on how much of the
-                target interface the adaptee can support.""");
+                GoF consequence 1 (how much adapting does Adapter do?), p. 142: the amount
+                of work an adapter does depends on how similar the Target interface is
+                to the Adaptee's.""");
     }
 }

@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.adapter.electricity.pluggable.electricity.parameterized;
 
 /**
- * <b>Pluggable adapter</b>, parameterized form &ndash; GoF technique (c), p. 143.
+ * <b>Pluggable adapter</b>, parameterized form &ndash; GoF technique (c), p. 145.
  *
  * <p>One adapter class adapts <i>any</i> foreign source to {@link TurkishPowerSource}. The narrow
  * interface is just "turn on" / "turn off", supplied as {@link Runnable} blocks. This replaces the

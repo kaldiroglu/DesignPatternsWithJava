@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.adapter.gof;
 
 /**
- * <b>Adaptee</b> participant (GoF p. 146).
+ * <b>Adaptee</b> participant (GoF p. 141 / Sample Code p. 146).
  *
  * <p>An existing, useful class for displaying and editing text. It is perfectly good code
  * &ndash; we do not want to change it &ndash; but its interface is <i>incompatible</i> with

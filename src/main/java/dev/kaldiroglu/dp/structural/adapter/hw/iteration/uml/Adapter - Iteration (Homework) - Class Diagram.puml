@@ -31,9 +31,9 @@ note right of CursorIteratorAdapter
 end note
 
 note as N1
-  GoF, p. 141: how useful an adapter is
-  depends on how much of the Target the
-  adaptee can support.
+  GoF consequence 1, p. 142: the work an
+  adapter does depends on how similar the
+  Target is to the Adaptee.
 
   The honest answer is to <b>throw</b>. The
   tempting one is to do nothing quietly,

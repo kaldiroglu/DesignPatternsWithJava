@@ -9,7 +9,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
 /**
- * <b>Pluggable adapter</b>, parameterized form &ndash; GoF technique (c), p. 143.
+ * <b>Pluggable adapter</b>, parameterized form &ndash; GoF technique (c), p. 145.
  *
  * <p>A single adapter class turns <i>any</i> object into a {@link Shape}: instead of writing a new
  * adapter subclass per adaptee, the adaptation for the <b>narrow interface</b>

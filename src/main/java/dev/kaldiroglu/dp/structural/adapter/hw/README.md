@@ -37,8 +37,8 @@ An in-house cursor from before `Iterator` existed. `hasMoreElements`/`nextElemen
 onto `hasNext`/`next`, and then `remove` has **nothing to map onto** — a `Cursor` has no notion
 of removal and no translation invents one.
 
-> GoF, p. 141: how useful an adapter is depends on how much of the Target interface the
-> adaptee can support.
+> GoF consequence 1 (how much adapting does Adapter do?), p. 142: the amount of work an
+> adapter does depends on how similar the Target interface is to the Adaptee's.
 
 The honest answer is to throw with a message that says why. The tempting one is to make
 `remove` do nothing, so callers get a collection they believe they have modified. Note also

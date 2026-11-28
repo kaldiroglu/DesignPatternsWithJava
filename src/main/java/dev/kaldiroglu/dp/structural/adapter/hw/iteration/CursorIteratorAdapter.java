@@ -11,8 +11,9 @@ import java.util.Objects;
  * {@code nextElement}. {@code remove} does not map onto anything: a {@link Cursor} has no
  * notion of removal, and no amount of translation invents one.
  * <p>
- * GoF are direct about this (p. 141): an adapter's usefulness is limited by how much of the
- * target interface the adaptee can actually support. Java's own answer is the same as the one
+ * GoF consequence 1 (how much adapting does Adapter do?), p. 142, says the amount of work an
+ * adapter does depends on how similar the Target interface is to the Adaptee's. Here the
+ * adaptee has nothing that matches removal. Java's own answer is the same as the one
  * taken here — {@link Iterator#remove()} has a default that throws, and
  * {@code UnsupportedOperationException} exists precisely for the case where a type must
  * declare a method it cannot honor.

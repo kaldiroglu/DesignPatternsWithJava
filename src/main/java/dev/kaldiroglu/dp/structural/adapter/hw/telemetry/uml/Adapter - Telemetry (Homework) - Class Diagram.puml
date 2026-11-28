@@ -33,7 +33,7 @@ PluggableSensorAdapter ..> KelvinThermometer : via a lambda
 note right of PluggableSensorAdapter
   <b>One</b> adapter class, any number of
   instruments — GoF technique (c),
-  p. 143.
+  p. 145.
 
   The obvious design is one adapter
   per adaptee, and a new class every

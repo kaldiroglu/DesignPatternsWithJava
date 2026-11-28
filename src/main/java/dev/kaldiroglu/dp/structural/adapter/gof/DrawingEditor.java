@@ -5,7 +5,7 @@ import dev.kaldiroglu.dp.structural.adapter.gof.classadapter.TextShape;
 import java.util.List;
 
 /**
- * <b>Client</b> participant (GoF p. 146).
+ * <b>Client</b> participant (GoF p. 141).
  *
  * <p>The drawing editor collaborates with everything through the {@link Shape} interface. It never
  * learns that some of those shapes are really {@link TextView}s underneath &ndash; that knowledge
