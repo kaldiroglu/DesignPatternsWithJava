@@ -4,6 +4,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumSet;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -110,6 +111,18 @@ class NotificationFacadeTest {
     }
 
     @Test
+    @DisplayName("the result lists the channels in the order the facade tries them")
+    void solutionOneResultOrder() {
+        var result = new dev.kaldiroglu.dp.structural.facade.notification.solution1.NotificationFacade(config1())
+                .notify(reachable1(), "Order confirmed", "Your order is on its way");
+
+        assertEquals("NotificationResult{email=true, sms=true, slack=true, push=true}",
+                result.toString());
+        assertEquals(List.of("email", "sms", "slack", "push"),
+                List.copyOf(result.getResults().keySet()));
+    }
+
+    @Test
     @DisplayName("the rules live in the facade, so no client can forget them")
     void theRulesLiveInOnePlace() {
         var facade = new dev.kaldiroglu.dp.structural.facade.notification.solution1.NotificationFacade(config1());
@@ -161,6 +174,18 @@ class NotificationFacadeTest {
         assertEquals(2, only.getResults().size());
         assertTrue(only.getResults().containsKey("email"));
         assertTrue(only.getResults().containsKey("slack"));
+    }
+
+    @Test
+    @DisplayName("solution 2 also lists the channels in the order the facade tries them")
+    void solutionTwoResultOrder() {
+        var facade = new dev.kaldiroglu.dp.structural.facade.notification.solution2.NotificationFacade(config2());
+        var result = facade.notify(reachable2(), "t", "b");
+
+        assertEquals("NotificationResult{email=true, sms=true, slack=true, push=true}",
+                result.toString());
+        assertEquals(List.of("email", "sms", "slack", "push"),
+                List.copyOf(result.getResults().keySet()));
     }
 
     @Test

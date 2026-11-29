@@ -32,8 +32,8 @@ note as N1
 
   They work in <b>one order</b>, and nothing in
   their interfaces says so. Get it wrong and
-  there is no error — just a file that is
-  quietly wrong.
+  there is no error: no class checks what
+  ran before it.
 
   That is the most valuable thing a facade
   can absorb: knowledge a client could not

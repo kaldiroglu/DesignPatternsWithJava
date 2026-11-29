@@ -22,12 +22,15 @@ pp. 185–193.
 
 ## The sentence worth keeping
 
-A facade is **a front door, not a wall**. GoF are explicit (p. 185): it "doesn't prevent
-applications from using subsystem classes if they need to." A class that hides a subsystem so
+A facade is **a front door, not a wall**. GoF consequence 3 (p. 188) says so: "It doesn't
+prevent applications from using subsystem classes if they need to." A class that hides a subsystem so
 thoroughly that no one can reach past it has stopped being a facade and become a bottleneck.
 
-Both halves are asserted: `theSubsystemStaysReachable` builds the parse tree by hand with a
-`RiscCodeGenerator`, and `oneCall` does the same work in one line.
+Both halves are asserted in `CompilerFacadeTest`. `oneCall` compiles the source in one call
+and checks the exact stack-machine code it gets. `theSubsystemStaysReachable` builds the parse
+tree by hand with a `RiscCodeGenerator` and checks the exact RISC code.
+`theFacadeExposesTheChoiceItself` passes each generator to the facade and gets the same two
+listings.
 
 ## How to tell it is really a facade
 
@@ -51,11 +54,13 @@ mvn -o test -Dtest='CompilerFacadeTest,NotificationFacadeTest,LoggingFacadeTest,
 java -cp target/classes dev.kaldiroglu.dp.structural.facade.gof.Client
 java -cp target/classes dev.kaldiroglu.dp.structural.facade.gof.RiscClient
 java -cp target/classes dev.kaldiroglu.dp.structural.facade.notification.problem.Client
+java -cp target/classes dev.kaldiroglu.dp.structural.facade.notification.solution1.Client
 java -cp target/classes dev.kaldiroglu.dp.structural.facade.notification.solution2.Client
 java -cp target/classes dev.kaldiroglu.dp.structural.facade.slf4j.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.facade.slf4j.RebindMain
 ```
 
-> The demo classes here are named `Client` rather than `Main`, unlike the rest of the
-> repository. That is deliberate: **Client** is a participant in this pattern, so the name
-> carries meaning.
+> The demo classes in `gof` and `notification` are named `Client` rather than `Main`. That
+> is deliberate: **Client** is a participant in this pattern, so the name carries meaning.
+> The demos in `slf4j` and `hw` are named `Main` (and `RebindMain`), as in the rest of the
+> repository; the homework commands are in `hw/README.md`.

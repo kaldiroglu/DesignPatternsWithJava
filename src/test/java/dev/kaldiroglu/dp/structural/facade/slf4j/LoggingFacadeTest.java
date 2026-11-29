@@ -73,9 +73,32 @@ class LoggingFacadeTest {
         RecordingLoggingEngine engine = new RecordingLoggingEngine(LogLevel.INFO);
         LoggerFactory.useEngine(engine);
 
-        LoggerFactory.getLogger("fmt").info("order {} for {}", "4417", "Bora");
+        Logger log = LoggerFactory.getLogger("fmt");
+        CountingArgument argument = new CountingArgument("4417");
 
+        log.debug("order {} for {}", argument, "Bora");   // DEBUG is off: nothing is built
+        assertEquals(0, argument.calls, "a disabled level never calls toString");
+        assertEquals(0, engine.events().size());
+
+        log.info("order {} for {}", argument, "Bora");    // INFO is on: formatted once
+        assertEquals(1, argument.calls);
         assertEquals("order 4417 for Bora", engine.events().getFirst().message());
+    }
+
+    /** An argument that counts how often the formatter turns it into text. */
+    private static final class CountingArgument {
+        private final String text;
+        private int calls;
+
+        CountingArgument(String text) {
+            this.text = text;
+        }
+
+        @Override
+        public String toString() {
+            calls++;
+            return text;
+        }
     }
 
     @Test
@@ -101,16 +124,21 @@ class LoggingFacadeTest {
     @Test
     @DisplayName("swapping the backend changes nothing in the calling code")
     void theBackendIsInterchangeable() {
-        Logger log = LoggerFactory.getLogger("swap");   // obtained before either binding
-
         RecordingLoggingEngine first = new RecordingLoggingEngine(LogLevel.INFO);
         LoggerFactory.useEngine(first);
+        Logger early = LoggerFactory.getLogger("swap");   // obtained while first is bound
         LoggerFactory.getLogger("swap").info("to the recorder");
         assertEquals(1, first.events().size());
 
         LoggerFactory.useEngine(new JulLoggingEngine());
         LoggerFactory.getLogger("swap").info("to java.util.logging");
         assertEquals(1, first.events().size(), "the old backend saw nothing more");
+
+        // getLogger hands the current engine to the logger it creates, so a logger made
+        // before the swap still writes to the engine it was made with.
+        early.info("from the early logger");
+        assertEquals(2, first.events().size());
+        assertEquals("from the early logger", first.events().getLast().message());
 
         assertTrue(Logger.class.isInterface(), "and the caller only ever named this");
     }

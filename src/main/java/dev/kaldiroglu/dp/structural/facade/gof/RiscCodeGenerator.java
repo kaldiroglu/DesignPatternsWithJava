@@ -4,13 +4,13 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 /**
- * Subsystem class (GoF, p. 185): generates code for a <b>RISC</b> (register)
- * machine. Values are held in registers rather than on a stack; each result is
- * placed in a freshly allocated register.
+ * Subsystem class (GoF, the compiler figure on p. 186, and Sample Code, p. 190):
+ * generates code for a <b>RISC</b> (register) machine. Values are held in registers
+ * rather than on a stack; each result is placed in a freshly allocated register.
  *
- * <p>This is the generator GoF's {@code Compiler::Compile} actually uses. Having
- * two interchangeable generators is exactly the kind of subsystem flexibility the
- * {@link Compiler} facade keeps out of the client's way.</p>
+ * <p>This is the generator GoF's {@code Compiler::Compile} actually uses (Sample Code,
+ * p. 191). Having two interchangeable generators is exactly the kind of subsystem
+ * flexibility the {@link Compiler} facade keeps out of the client's way.</p>
  */
 public class RiscCodeGenerator extends CodeGenerator {
 

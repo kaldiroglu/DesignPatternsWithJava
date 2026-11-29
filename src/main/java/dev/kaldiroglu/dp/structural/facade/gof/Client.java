@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.facade.gof;
 
 /**
- * Client (GoF, p. 185). It wants to compile source code and uses <em>only</em>
+ * Client (GoF, Collaborations, p. 187). It wants to compile source code and uses <em>only</em>
  * the {@link Compiler} facade — it never mentions {@code Scanner},
  * {@code Parser}, {@code CodeGenerator}, or any other subsystem class.
  */

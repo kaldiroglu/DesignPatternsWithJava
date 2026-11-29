@@ -18,7 +18,17 @@ public class ReportFacade {
     private final QueryEngine engine;
     private final PdfRenderer renderer;
 
-    public ReportFacade(QueryEngine engine, PdfRenderer renderer) {
+    /** The constructor callers use: the facade builds its own subsystem objects. */
+    public ReportFacade() {
+        this(new QueryEngine(), new PdfRenderer());
+    }
+
+    /**
+     * Package-private, so only code inside the subsystem's package (such as a test) can pass
+     * in its own engine and renderer. A public constructor with these parameters would make
+     * every caller name two subsystem types.
+     */
+    ReportFacade(QueryEngine engine, PdfRenderer renderer) {
         this.engine = engine;
         this.renderer = renderer;
     }

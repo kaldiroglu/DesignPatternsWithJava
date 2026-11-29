@@ -1,7 +1,8 @@
 package dev.kaldiroglu.dp.structural.facade.gof;
 
 /**
- * Subsystem class (GoF, p. 185): a lexical token produced by the {@link Scanner}.
+ * Subsystem class (GoF, the compiler figure on p. 186, and Sample Code, p. 189): a
+ * lexical token produced by the {@link Scanner}.
  *
  * <p>Part of the compiler subsystem that the {@link Compiler} facade hides from
  * ordinary clients.</p>

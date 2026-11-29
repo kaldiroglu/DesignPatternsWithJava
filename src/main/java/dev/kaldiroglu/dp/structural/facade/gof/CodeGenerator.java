@@ -1,7 +1,8 @@
 package dev.kaldiroglu.dp.structural.facade.gof;
 
 /**
- * Subsystem class (GoF, p. 185): abstract base for code generators. GoF lists
+ * Subsystem class (GoF, the compiler figure on p. 186, and Sample Code,
+ * p. 190): abstract base for code generators. GoF lists
  * {@code StackMachineCodeGenerator} and {@code RISCCodeGenerator} as subclasses;
  * both are provided here ({@link StackMachineCodeGenerator},
  * {@link RiscCodeGenerator}).

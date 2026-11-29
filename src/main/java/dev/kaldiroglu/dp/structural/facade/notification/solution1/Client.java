@@ -4,7 +4,7 @@ package dev.kaldiroglu.dp.structural.facade.notification.solution1;
  * AFTER the Facade solution — every client depends on ONE class,
  * calls ONE method, and gets a structured result back.
  *
- * Compare this file to before/Client.java. Same business outcome,
+ * Compare this file to problem/Client.java. Same business outcome,
  * but the notification logic moved from every client into the Facade.
  */
 public class Client {

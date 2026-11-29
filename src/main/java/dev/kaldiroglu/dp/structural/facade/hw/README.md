@@ -37,8 +37,12 @@ Two facades over one subsystem, producing byte-identical reports. Only one of th
 the signatures. Callers still build a `QueryPlan`, still hold a `ResultSetCursor`, and still
 have to know that `advance()` comes before `current()`.
 
+`ReportFacade` has a public no-argument constructor that builds its own `QueryEngine` and
+`PdfRenderer`; the constructor that takes them is package-private, for tests. So a caller names
+no subsystem type, not even to create the facade.
+
 `onlyOneIsAFacade` reflects over both classes and fails if a subsystem type appears in any
-signature. **A facade is judged by what its clients have to name, not by how many classes it
+public method or public constructor. **A facade is judged by what its clients have to name, not by how many classes it
 wraps.**
 
 ## 3 · `transcode`
@@ -46,7 +50,9 @@ wraps.**
 Demux, decode audio, decode video, scale, encode, mux. Six subsystem classes, each simple.
 
 The difficulty is that they work in exactly one order and **nothing in their interfaces says
-so** — get it wrong and there is no error, just a file that is quietly wrong. That is the most
+so**. Get it wrong and there is no error: no subsystem class checks what ran before it, so each
+one does its step in whatever order it is called. `aWrongOrderIsNotRefused` calls them in a
+wrong order, and nothing complains. That is the most
 valuable thing a facade can absorb: knowledge a client could not have discovered from the
 subsystem itself.
 

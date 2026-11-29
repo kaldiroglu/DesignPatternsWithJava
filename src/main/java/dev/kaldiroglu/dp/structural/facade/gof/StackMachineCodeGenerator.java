@@ -1,7 +1,8 @@
 package dev.kaldiroglu.dp.structural.facade.gof;
 
 /**
- * Subsystem class (GoF, p. 185): generates code for a simple <b>stack machine</b>.
+ * Subsystem class (GoF, the compiler figure on p. 186, and Sample Code, p. 190):
+ * generates code for a simple <b>stack machine</b>.
  * Operands live on an evaluation stack; instructions push, load, store, and
  * combine the top-of-stack values.
  */

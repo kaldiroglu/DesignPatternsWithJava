@@ -4,35 +4,45 @@
 
 For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev
 
-`CD.puml` is a PlantUML **class diagram** of the SLF4J-style logging
-facade in this example. The rendered image is not kept in this folder.
+`uml/Facade - Logging - Class Diagram.puml` is a PlantUML **class diagram** of the
+SLF4J-style logging facade in this example. It is rendered beside it as `.svg` and `.png`.
 
 ## What the diagram shows
 
 | GoF role | On the diagram | Real SLF4J counterpart |
 |----------|----------------|------------------------|
-| **Facade** | `Logger` «facade» (interface) + `FacadeLogger` (impl) | `org.slf4j.Logger` |
-| **Facade entry point / binding** | `LoggerFactory` «facade» | `org.slf4j.LoggerFactory` + the binding jar (`ServiceLoader`) |
-| **Subsystem** | `LoggingEngine` and its backends (`ConsoleLoggingEngine`, `RecordingLoggingEngine`, `JulLoggingEngine`), plus `MessageFormatter`, `LogEvent`, `LogLevel` | Logback / Log4j 2 / `java.util.logging` + `org.slf4j.helpers.MessageFormatter` |
-| **Client** | `Main`, `RebindMain` | your application |
+| **Facade** | `Logger` «Facade» (interface), with `info(message)`, `info(format, args...)` and `isInfoEnabled()` | `org.slf4j.Logger` |
+| **Facade implementation** | `FacadeLogger`, which realizes `Logger` | the logger class inside the binding |
+| **Facade entry point** | `LoggerFactory`, which creates `FacadeLogger`s | `org.slf4j.LoggerFactory` |
+| **Subsystem** | `LoggingEngine` «subsystem» and its backends `ConsoleLoggingEngine`, `JulLoggingEngine` and `RecordingLoggingEngine` | Logback / Log4j 2 / `java.util.logging` |
+| **Client** | `Application` | your application (`Main` and `RebindMain` here) |
+
+The diagram leaves out `MessageFormatter`, `LogEvent` and `LogLevel`, which are also part of
+the subsystem.
 
 ## How to read the relationships
 
-- `Main --> Logger` / `Main --> LoggerFactory`: the client depends **only** on the
-  facade — it never references a concrete backend.
+- `Application --> Logger`: the client depends only on the facade. It never names a
+  backend.
 - `Logger <|.. FacadeLogger`: the facade implementation realizes the facade interface.
-- `LoggerFactory o--> LoggingEngine`: the factory holds the **current binding** —
-  which backend all new loggers use.
-- `FacadeLogger o--> LoggingEngine`: the facade **delegates** every call to the
-  subsystem, guarding on `isEnabled(...)` before formatting.
-- `LoggingEngine <|.. ...Engine`: the subsystem is pluggable; swapping the backend
-  leaves the client untouched.
+- `LoggerFactory ..> FacadeLogger : creates`: the factory makes each logger and gives it
+  the engine that is bound at that moment.
+- `FacadeLogger o--> "1" LoggingEngine`: each logger holds one engine and delegates every
+  call to it, checking `isEnabled(...)` before it formats a message.
+- `LoggingEngine <|.. ...Engine`: the subsystem is pluggable; swapping the backend leaves
+  the client unchanged.
 
-The key teaching point (see the note in the diagram): the subsystem classes know
-nothing about the facade and remain usable on their own — a **transparent facade**.
+The three notes say:
+
+- application code names `Logger` and nothing else;
+- the backend is chosen once, at deployment, by somebody who is not the caller;
+- `isInfoEnabled()` is on the facade so the caller can skip work the subsystem would only
+  throw away.
 
 ## Re-render
 
 ```bash
-plantuml CD.puml     # produces Facade-SLF4J.png
+cd uml
+plantuml -tsvg "Facade - Logging - Class Diagram.puml"
+plantuml -tpng "Facade - Logging - Class Diagram.puml"
 ```

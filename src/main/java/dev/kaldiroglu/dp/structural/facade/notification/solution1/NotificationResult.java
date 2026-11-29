@@ -1,6 +1,7 @@
 package dev.kaldiroglu.dp.structural.facade.notification.solution1;
 
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
@@ -10,7 +11,9 @@ public class NotificationResult {
     private final Map<String, Boolean> results;
 
     public NotificationResult() {
-        this.results = new HashMap<>();
+        // Insertion order: the order the facade tries the channels (email, sms, slack,
+        // push), so toString always prints the same line.
+        this.results = new LinkedHashMap<>();
     }
 
     public void record(String channel, boolean success) {
@@ -22,7 +25,7 @@ public class NotificationResult {
     }
 
     public Map<String, Boolean> getResults() {
-        return Map.copyOf(results);
+        return Collections.unmodifiableMap(new LinkedHashMap<>(results));
     }
 
     @Override

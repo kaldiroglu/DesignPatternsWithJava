@@ -13,6 +13,7 @@ class Compiler <<Facade>> {
 
 package "compiler subsystem" {
   class Scanner
+  class Token
   class Parser
   class ProgramNodeBuilder
   class ProgramNode
@@ -27,7 +28,7 @@ CodeGenerator <|-- RiscCodeGenerator
 
 note right of Compiler
   Two public methods over
-  eight subsystem classes.
+  nine subsystem classes.
 end note
 
 note bottom of Scanner
@@ -38,9 +39,9 @@ note bottom of Scanner
 end note
 
 note as N1
-  GoF, p. 185: a facade "doesn't prevent
-  applications from using subsystem classes
-  if they need to."
+  GoF consequence 3, p. 188: a facade
+  "doesn't prevent applications from using
+  subsystem classes if they need to."
 
   A front door, <b>not a wall</b>.
 end note
@@ -50,4 +51,5 @@ Compiler .[norank].> Scanner
 Compiler .[norank].> Parser
 Compiler .[norank].> ProgramNodeBuilder
 Compiler .[norank].> CodeGenerator
+Scanner .[norank].> Token
 @enduml

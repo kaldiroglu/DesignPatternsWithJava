@@ -33,7 +33,7 @@ public class Client {
     /**
      * A typical business method: confirm an order and notify the user.
      * Every business method that wants to send a notification duplicates
-     * this 25-line block.
+     * this notification block.
      */
     public void confirmOrder(String userId, String userEmail, String userPhone,
                               String userSlack, String userDeviceToken,
@@ -41,7 +41,7 @@ public class Client {
         // -- business logic (save to DB, etc.) --
         System.out.println("Order " + orderId + " confirmed.");
 
-        // -- notification block: 4 channels × ~5 lines each = 20+ lines --
+        // -- notification block: one if per channel --
         String subject = "Order #" + orderId + " Confirmed";
         String body    = "Your order #" + orderId + " has been confirmed.";
 

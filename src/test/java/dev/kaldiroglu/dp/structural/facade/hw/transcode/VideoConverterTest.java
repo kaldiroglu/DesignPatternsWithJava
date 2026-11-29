@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -32,6 +33,25 @@ class VideoConverterTest {
         assertEquals("mux", steps.getLast());
         assertTrue(steps.indexOf("decodeVideo") < steps.indexOf("scale"), "decode before scale");
         assertTrue(steps.indexOf("scale") < steps.indexOf("encode"), "scale before encode");
+    }
+
+    @Test
+    @DisplayName("a wrong order is not refused: each class does its step whenever it is called")
+    void aWrongOrderIsNotRefused() {
+        Pipeline pipeline = new Pipeline();
+
+        // Mux first and demux last: the reverse of the order that works.
+        assertDoesNotThrow(() -> {
+            new Muxer(pipeline).mux();
+            new Encoder(pipeline).encode();
+            new Scaler(pipeline).scale();
+            new VideoDecoder(pipeline).decodeVideo();
+            new AudioDecoder(pipeline).decodeAudio();
+            new Demuxer(pipeline).demux();
+        });
+
+        assertEquals(List.of("mux", "encode", "scale", "decodeVideo", "decodeAudio", "demux"),
+                pipeline.steps());
     }
 
     @Test

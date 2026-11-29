@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.facade.gof;
 
 /**
- * <b>Facade</b> participant (GoF, p. 185).
+ * <b>Facade</b> participant (GoF, Participants, p. 187).
  *
  * <p>The compiler subsystem is made of many classes — {@link Scanner},
  * {@link Parser}, {@link ProgramNodeBuilder}, the {@link ProgramNode} tree,

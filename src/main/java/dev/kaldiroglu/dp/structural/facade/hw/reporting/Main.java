@@ -15,8 +15,7 @@ public class Main {
         byte[] viaLeaky = leaky.toPdf("orders — monthly", rows);
 
         // The real one.
-        byte[] viaFacade = new ReportFacade(new QueryEngine(), new PdfRenderer())
-                .monthlyReport("orders", "month = 7", 100);
+        byte[] viaFacade = new ReportFacade().monthlyReport("orders", "month = 7", 100);
 
         System.out.println("same bytes: " + java.util.Arrays.equals(viaLeaky, viaFacade));
         System.out.println("""

@@ -3,7 +3,9 @@ package dev.kaldiroglu.dp.structural.facade.hw.reporting;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,12 +16,26 @@ class ReportFacadeTest {
     private static final Set<Class<?>> SUBSYSTEM =
             Set.of(QueryPlan.class, ResultSetCursor.class, QueryEngine.class, PdfRenderer.class);
 
+    /** True if a public method or a public constructor names a subsystem type. */
     private static boolean leaksSubsystemTypes(Class<?> facade) {
         for (Method m : facade.getDeclaredMethods()) {
+            if (!Modifier.isPublic(m.getModifiers())) {
+                continue;
+            }
             if (SUBSYSTEM.contains(m.getReturnType())) {
                 return true;
             }
             for (Class<?> p : m.getParameterTypes()) {
+                if (SUBSYSTEM.contains(p)) {
+                    return true;
+                }
+            }
+        }
+        for (Constructor<?> c : facade.getDeclaredConstructors()) {
+            if (!Modifier.isPublic(c.getModifiers())) {
+                continue;
+            }
+            for (Class<?> p : c.getParameterTypes()) {
                 if (SUBSYSTEM.contains(p)) {
                     return true;
                 }
@@ -39,8 +55,7 @@ class ReportFacadeTest {
         }
         byte[] viaLeaky = leaky.toPdf("orders — monthly", rows);
 
-        byte[] viaFacade = new ReportFacade(new QueryEngine(), new PdfRenderer())
-                .monthlyReport("orders", "month = 7", 100);
+        byte[] viaFacade = new ReportFacade().monthlyReport("orders", "month = 7", 100);
 
         assertEquals(new String(viaLeaky), new String(viaFacade));
     }

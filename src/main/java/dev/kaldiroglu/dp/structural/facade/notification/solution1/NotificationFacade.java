@@ -33,11 +33,13 @@ public class NotificationFacade {
     }
 
     /**
-     * The single method every client calls.  One line replaces 20.
+     * The single method every client calls. One call replaces the notification block
+     * that every client in the problem version carries.
      *
      * @param user  the recipient — channels are chosen based on user profile
      * @param title subject line for email & push; SMS/Slack use body-only
-     * @param body  message content; a body over 160 characters fails on SMS, push truncated to 120
+     * @param body  message content; a body over 160 characters is not sent by SMS, and the
+     *              result records sms=false. Push sends the title and body as they are.
      * @return which channels succeeded or failed
      */
     public NotificationResult notify(User user, String title, String body) {
