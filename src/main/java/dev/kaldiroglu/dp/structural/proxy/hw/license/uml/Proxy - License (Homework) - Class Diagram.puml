@@ -1,4 +1,4 @@
-@startuml "Proxy - Licence (Homework) - Class Diagram"
+@startuml "Proxy - License (Homework) - Class Diagram"
 skinparam linetype polyline
 skinparam nodesep 40
 skinparam classAttributeIconSize 0
@@ -10,13 +10,13 @@ interface Application <<Subject>> {
   + close()
 }
 
-class LicenceProxy <<Proxy>> {
+class LicenseProxy <<Proxy>> {
   - user : String
   - real : Application
   + launch()
   + open(document)
   + close()
-  + hasLicence() : boolean
+  + hasLicense() : boolean
 }
 
 class VlsiDesigner <<RealSubject>> {
@@ -25,7 +25,7 @@ class VlsiDesigner <<RealSubject>> {
   + close()
 }
 
-class LicenceServer {
+class LicenseServer {
   - seats : int
   - holders : Set<String>
   - waiting : Deque<String>
@@ -35,10 +35,10 @@ class LicenceServer {
 
 class Main <<Client>>
 
-Application <|.. LicenceProxy
+Application <|.. LicenseProxy
 Application <|.. VlsiDesigner
 
-note bottom of LicenceProxy
+note bottom of LicenseProxy
   <b>Three kinds at once.</b>
   <b>Protection</b> — refuses when the seats are gone.
   <b>Virtual</b> — a refused student costs no object.
@@ -47,19 +47,19 @@ note bottom of LicenceProxy
 end note
 
 note bottom of VlsiDesigner
-  Holds no reference to LicenceServer.
+  Holds no reference to LicenseServer.
   The university can buy more seats
   without recompiling it.
 end note
 
 note top of Main
-  One LicenceProxy for each of five
+  One LicenseProxy for each of five
   students, sharing three seats.
 end note
 
-Main -right-> "5" LicenceProxy : "sessions"
-LicenceProxy -[norank]-> "0..1" VlsiDesigner : "built only once a seat is granted"
-LicenceProxy -[norank]-> LicenceServer : "asks"
-Application -[hidden]- LicenceProxy
+Main -right-> "5" LicenseProxy : "sessions"
+LicenseProxy -[norank]-> "0..1" VlsiDesigner : "built only once a seat is granted"
+LicenseProxy -[norank]-> LicenseServer : "asks"
+Application -[hidden]- LicenseProxy
 Application -[hidden]- VlsiDesigner
 @enduml

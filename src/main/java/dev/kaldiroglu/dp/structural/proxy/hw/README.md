@@ -47,7 +47,7 @@ is refused rather than silently overwriting the first.
 The lesson worth taking: `close()` on the proxy does not mean *close*. It means *I am
 finished with it*.
 
-## 4 · `licence`
+## 4 · `license`
 
 A university buys three seats of an expensive application. Five students want to work.
 A program has to find a free seat before it launches anything.
@@ -69,17 +69,17 @@ applications created — three refusals in a row still create nothing. Closing a
 promotes the head of the queue **in order**, and the promoted student's application is
 built only then.
 
-Note what `LicenceServer` is *not*: it is not the pattern. It is the resource being
-rationed. The pattern is `LicenceProxy`, standing in front of the application — and the
-student's code names `Application`, which mentions no licence anywhere.
+Note what `LicenseServer` is *not*: it is not the pattern. It is the resource being
+rationed. The pattern is `LicenseProxy`, standing in front of the application — and the
+student's code names `Application`, which mentions no license anywhere.
 
 ## Run it with
 
 ```bash
-mvn -o test -Dtest='CachingProxyTest,RemoteProxyTest,SmartReferenceTest,LicenceProxyTest'    # 30 tests
+mvn -o test -Dtest='CachingProxyTest,RemoteProxyTest,SmartReferenceTest,LicenseProxyTest'    # 30 tests
 
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.pricing.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.remote.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.vault.Main
-java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.licence.Main
+java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.license.Main
 ```

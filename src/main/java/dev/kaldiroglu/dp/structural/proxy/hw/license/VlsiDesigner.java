@@ -1,9 +1,9 @@
-package dev.kaldiroglu.dp.structural.proxy.hw.licence;
+package dev.kaldiroglu.dp.structural.proxy.hw.license;
 
 /**
  * <b>RealSubject</b> — the licensed application itself.
  *
- * <p>Knows nothing about licences, seats or queues, exactly as the Prime Minister knows
+ * <p>Knows nothing about licenses, seats or queues, exactly as the Prime Minister knows
  * nothing about the deputy screening her calls. That is what lets the university change
  * how many seats it buys without recompiling this.</p>
  *

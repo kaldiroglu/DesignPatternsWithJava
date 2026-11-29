@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.structural.proxy.hw.licence;
+package dev.kaldiroglu.dp.structural.proxy.hw.license;
 
 /**
  * <b>Proxy</b> — and, unusually, three of GoF's kinds at once. Worth naming all three,
@@ -19,14 +19,14 @@ package dev.kaldiroglu.dp.structural.proxy.hw.licence;
  * {@link Application}, and the same code runs whether the university bought three seats or
  * three hundred.</p>
  */
-public class LicenceProxy implements Application {
+public class LicenseProxy implements Application {
 
     private final String user;
-    private final LicenceServer server;
+    private final LicenseServer server;
 
     private Application real;     // created only once a seat has been granted
 
-    public LicenceProxy(String user, LicenceServer server) {
+    public LicenseProxy(String user, LicenseServer server) {
         this.user = user;
         this.server = server;
     }
@@ -35,7 +35,7 @@ public class LicenceProxy implements Application {
     public void launch() {
         if (!server.acquire(user)) {
             int position = server.queue().indexOf(user) + 1;
-            throw new NoLicenceAvailableException(
+            throw new NoLicenseAvailableException(
                     "all " + server.seats() + " seats for " + server.product()
                             + " are in use; " + user + " is number " + position
                             + " in the queue", position);
@@ -49,7 +49,7 @@ public class LicenceProxy implements Application {
     @Override
     public String open(String document) {
         if (real == null) {
-            throw new IllegalStateException(user + " has no licence; launch() first");
+            throw new IllegalStateException(user + " has no license; launch() first");
         }
         return real.open(document);
     }
@@ -66,13 +66,13 @@ public class LicenceProxy implements Application {
         real.close();
         String promoted = server.release(user);
         if (promoted != null) {
-            System.out.println("LicenceProxy: seat released by " + user
+            System.out.println("LicenseProxy: seat released by " + user
                     + " — " + promoted + " may now launch");
         }
     }
 
     /** Whether this student currently holds one of the university's seats. */
-    public boolean hasLicence() {
+    public boolean hasLicense() {
         return server.isHolding(user);
     }
 }

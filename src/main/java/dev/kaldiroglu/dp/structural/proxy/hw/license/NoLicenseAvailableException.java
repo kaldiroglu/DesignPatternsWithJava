@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.structural.proxy.hw.licence;
+package dev.kaldiroglu.dp.structural.proxy.hw.license;
 
 /**
  * Thrown when every seat is taken.
@@ -6,11 +6,11 @@ package dev.kaldiroglu.dp.structural.proxy.hw.licence;
  * <p>A refusal, made loudly. The alternative — returning a half-working application, or
  * blocking the caller forever — is the failure mode this exception exists to prevent.</p>
  */
-public class NoLicenceAvailableException extends RuntimeException {
+public class NoLicenseAvailableException extends RuntimeException {
 
     private final int position;
 
-    public NoLicenceAvailableException(String message, int position) {
+    public NoLicenseAvailableException(String message, int position) {
         super(message);
         this.position = position;
     }

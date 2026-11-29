@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.structural.proxy.hw.licence;
+package dev.kaldiroglu.dp.structural.proxy.hw.license;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -9,24 +9,24 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Homework 4 — the licence proxy.
+ * Homework 4 — the license proxy.
  * <p>
  * The one homework where a single proxy is three of GoF's kinds at once, and the tests are
  * arranged to show each of them separately: a refusal (protection), an object that was
  * never built (virtual), and a seat that comes back (smart reference).
  */
-class LicenceProxyTest {
+class LicenseProxyTest {
 
-    private LicenceServer server;
+    private LicenseServer server;
 
     @BeforeEach
     void setUp() {
         VlsiDesigner.resetLaunchCount();
-        server = new LicenceServer("VlsiDesigner", 3);
+        server = new LicenseServer("VlsiDesigner", 3);
     }
 
-    private LicenceProxy student(String name) {
-        return new LicenceProxy(name, server);
+    private LicenseProxy student(String name) {
+        return new LicenseProxy(name, server);
     }
 
     // ------------------------------------------------------------------ protection
@@ -38,8 +38,8 @@ class LicenceProxyTest {
         student("Bora").launch();
         student("Cem").launch();
 
-        NoLicenceAvailableException refused =
-                assertThrows(NoLicenceAvailableException.class, () -> student("Deniz").launch());
+        NoLicenseAvailableException refused =
+                assertThrows(NoLicenseAvailableException.class, () -> student("Deniz").launch());
 
         assertEquals(3, server.inUse());
         assertEquals(0, server.available());
@@ -54,9 +54,9 @@ class LicenceProxyTest {
         student("Bora").launch();
         student("Cem").launch();
 
-        LicenceProxy deniz = student("Deniz");
-        assertThrows(NoLicenceAvailableException.class, deniz::launch);
-        assertFalse(deniz.hasLicence());
+        LicenseProxy deniz = student("Deniz");
+        assertThrows(NoLicenseAvailableException.class, deniz::launch);
+        assertFalse(deniz.hasLicense());
         assertThrows(IllegalStateException.class, () -> deniz.open("adder.vhd"),
                 "and the application cannot be used behind the refusal's back");
     }
@@ -72,7 +72,7 @@ class LicenceProxyTest {
         assertEquals(3, VlsiDesigner.launchCount());
 
         for (String name : List.of("Deniz", "Ece", "Fatma")) {
-            assertThrows(NoLicenceAvailableException.class, () -> student(name).launch());
+            assertThrows(NoLicenseAvailableException.class, () -> student(name).launch());
         }
 
         assertEquals(3, VlsiDesigner.launchCount(),
@@ -82,7 +82,7 @@ class LicenceProxyTest {
     @Test
     @DisplayName("relaunching does not pay for start-up twice")
     void theRealApplicationIsCreatedOnce() {
-        LicenceProxy ayse = student("Ayse");
+        LicenseProxy ayse = student("Ayse");
 
         ayse.launch();
         ayse.close();
@@ -96,13 +96,13 @@ class LicenceProxyTest {
     @Test
     @DisplayName("closing gives the seat back and promotes whoever waited longest")
     void closingPromotesTheQueue() {
-        LicenceProxy ayse = student("Ayse");
+        LicenseProxy ayse = student("Ayse");
         ayse.launch();
         student("Bora").launch();
         student("Cem").launch();
 
-        assertThrows(NoLicenceAvailableException.class, () -> student("Deniz").launch());
-        assertThrows(NoLicenceAvailableException.class, () -> student("Ece").launch());
+        assertThrows(NoLicenseAvailableException.class, () -> student("Deniz").launch());
+        assertThrows(NoLicenseAvailableException.class, () -> student("Ece").launch());
         assertEquals(List.of("Deniz", "Ece"), server.queue());
 
         ayse.close();
@@ -116,13 +116,13 @@ class LicenceProxyTest {
     @Test
     @DisplayName("the promoted student can then launch, and only then is her app built")
     void thePromotedStudentGetsIn() {
-        LicenceProxy ayse = student("Ayse");
+        LicenseProxy ayse = student("Ayse");
         student("Bora").launch();
         student("Cem").launch();
         ayse.launch();
 
-        LicenceProxy deniz = student("Deniz");
-        assertThrows(NoLicenceAvailableException.class, deniz::launch);
+        LicenseProxy deniz = student("Deniz");
+        assertThrows(NoLicenseAvailableException.class, deniz::launch);
         assertEquals(3, VlsiDesigner.launchCount());
 
         ayse.close();
@@ -135,7 +135,7 @@ class LicenceProxyTest {
     @Test
     @DisplayName("asking twice does not consume two seats")
     void acquiringIsIdempotentPerStudent() {
-        LicenceProxy ayse = student("Ayse");
+        LicenseProxy ayse = student("Ayse");
 
         ayse.launch();
         ayse.launch();
@@ -166,25 +166,25 @@ class LicenceProxyTest {
     // ------------------------------------------------------------------ the solution
 
     @Test
-    @DisplayName("the student's code names Application, never the licence machinery")
+    @DisplayName("the student's code names Application, never the license machinery")
     void theClientHoldsTheSubject() {
         Application app = student("Ayse");      // <-- the whole point: this type
         app.launch();
 
         assertEquals("VlsiDesigner[Ayse] editing adder.vhd", app.open("adder.vhd"));
 
-        boolean subjectMentionsLicences = java.util.Arrays.stream(Application.class.getMethods())
-                .anyMatch(m -> m.getName().toLowerCase().contains("licence")
+        boolean subjectMentionsLicenses = java.util.Arrays.stream(Application.class.getMethods())
+                .anyMatch(m -> m.getName().toLowerCase().contains("license")
                         || m.getName().toLowerCase().contains("seat"));
-        assertFalse(subjectMentionsLicences,
+        assertFalse(subjectMentionsLicenses,
                 "nothing on the interface tells the caller a seat had to be found");
     }
 
     @Test
-    @DisplayName("the real application knows nothing about licences")
+    @DisplayName("the real application knows nothing about licenses")
     void theRealSubjectIsUnaware() {
         boolean knows = java.util.Arrays.stream(VlsiDesigner.class.getDeclaredFields())
-                .anyMatch(f -> f.getType() == LicenceServer.class);
+                .anyMatch(f -> f.getType() == LicenseServer.class);
 
         assertFalse(knows, "which is what lets the university change its seat count "
                 + "without recompiling the application");

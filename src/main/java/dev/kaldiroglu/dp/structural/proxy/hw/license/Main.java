@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.structural.proxy.hw.licence;
+package dev.kaldiroglu.dp.structural.proxy.hw.license;
 
 import java.util.Arrays;
 import java.util.List;
@@ -16,23 +16,23 @@ public class Main {
 
     public static void main(String[] args) {
         VlsiDesigner.resetLaunchCount();
-        LicenceServer server = new LicenceServer("VlsiDesigner", 3);
+        LicenseServer server = new LicenseServer("VlsiDesigner", 3);
 
         List<String> students = List.of("Ayse", "Bora", "Cem", "Deniz", "Ece");
-        LicenceProxy[] sessions = new LicenceProxy[students.size()];
+        LicenseProxy[] sessions = new LicenseProxy[students.size()];
 
         for (int i = 0; i < students.size(); i++) {
             String student = students.get(i);
-            sessions[i] = new LicenceProxy(student, server);
+            sessions[i] = new LicenseProxy(student, server);
             try {
                 sessions[i].launch();
                 System.out.println("  " + student + ": " + sessions[i].open("adder.vhd"));
-            } catch (NoLicenceAvailableException e) {
+            } catch (NoLicenseAvailableException e) {
                 System.out.println("  " + student + ": refused — " + e.getMessage());
             }
         }
 
-        long refused = Arrays.stream(sessions).filter(session -> !session.hasLicence()).count();
+        long refused = Arrays.stream(sessions).filter(session -> !session.hasLicense()).count();
 
         System.out.println();
         System.out.println("Seats                    : " + server.seats());
@@ -44,7 +44,7 @@ public class Main {
         System.out.println("Ayse closes her session:");
         sessions[0].close();
         System.out.println("  waiting now             : " + server.queue());
-        System.out.println("  Deniz holds a seat?     : " + sessions[3].hasLicence());
+        System.out.println("  Deniz holds a seat?     : " + sessions[3].hasLicense());
 
         System.out.println();
         sessions[3].launch();

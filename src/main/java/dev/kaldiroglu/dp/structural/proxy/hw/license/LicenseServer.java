@@ -1,4 +1,4 @@
-package dev.kaldiroglu.dp.structural.proxy.hw.licence;
+package dev.kaldiroglu.dp.structural.proxy.hw.license;
 
 import java.util.*;
 
@@ -11,17 +11,17 @@ import java.util.*;
  * closes theirs.</p>
  *
  * <p>Worth noticing what this class is <em>not</em>: it is not the solution. It is the
- * resource being rationed. The solution is {@link LicenceProxy}, which stands in front of
+ * resource being rationed. The solution is {@link LicenseProxy}, which stands in front of
  * the application and consults this.</p>
  */
-public class LicenceServer {
+public class LicenseServer {
 
     private final String product;
     private final int seats;
     private final Set<String> holders = new LinkedHashSet<>();
     private final Deque<String> waiting = new ArrayDeque<>();
 
-    public LicenceServer(String product, int seats) {
+    public LicenseServer(String product, int seats) {
         this.product = product;
         this.seats = seats;
     }
