@@ -1,6 +1,6 @@
 @startuml Flyweight
 skinparam classAttributeIconSize 0
-title Flyweight — Business example (Java)
+title Flyweight — the market data example
 
 class Instrument {
   - symbol : String
@@ -20,7 +20,8 @@ note right of Instrument : ConcreteFlyweight\nintrinsic shared state (immutable)
 
 class InstrumentRegistry {
   - cache : ConcurrentHashMap<String, Instrument>
-  + get(symbol : String, exchange : String, ... ) : Instrument
+  + define(symbol : String, exchange : String, ...) : Instrument
+  + get(symbol : String, exchange : String) : Instrument
   + size() : int
 }
 note right of InstrumentRegistry : FlyweightFactory\ninterns by (symbol, exchange)

@@ -189,6 +189,7 @@ class SlideRunsTest {
 
                 // Flyweight
                 run("flyweight.forest.problem.Main",
+                        "Distinct kinds       : 2",
                         "Textures loaded      : 10000",
                         "Texture bytes held   : 40,960,000"),
                 run("flyweight.gof.FontRangesMain",

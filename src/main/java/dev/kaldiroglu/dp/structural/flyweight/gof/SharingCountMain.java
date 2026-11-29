@@ -2,7 +2,7 @@ package dev.kaldiroglu.dp.structural.flyweight.gof;
 
 /**
  * Created by Claude Opus 4.8 on June 22nd 2026
- * Client demo (GoF, p. 204).
+ * Client demo.
  *
  * <p>Reports how many character objects were saved by sharing.</p>
  */

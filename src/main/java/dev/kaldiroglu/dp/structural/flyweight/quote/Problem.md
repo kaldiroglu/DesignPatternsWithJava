@@ -30,6 +30,6 @@ Hard parts experienced developers must respect:
 - **Equality and identity** — interning means `==` works for instrument comparison, which is faster but easy to misuse if anyone accidentally constructs an `Instrument` outside the registry.
 - **Bounded growth** — the registry must not be a memory leak; if instruments are listed/delisted continuously, you need eviction or a generation strategy.
 
-The demo plants 1,000,000 quotes across 4 instruments and shows that the registry holds exactly 4 `Instrument` objects.
+The demo ingests 100,000 quotes across 4 instruments and shows that the registry holds exactly 4 `Instrument` objects.
 
 See `solution/`.

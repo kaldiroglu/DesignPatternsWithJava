@@ -5,8 +5,8 @@ import java.util.Objects;
 /**
  * A simple value object describing a font.
  *
- * <p>In Lexi the font is part of the EXTRINSIC state held by a
- * {@link GlyphContext} (GoF, p. 202), never by the {@link CharacterGlyph} flyweight.
+ * <p>In GoF's document editor the font is part of the EXTRINSIC state held by a
+ * {@link GlyphContext} (GoF Sample Code, pp. 201–202), never by the {@link CharacterGlyph} flyweight.
  * That is why the same shared Character can be rendered in many different
  * fonts.</p>
  */

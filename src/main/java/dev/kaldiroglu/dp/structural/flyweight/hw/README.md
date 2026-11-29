@@ -39,9 +39,9 @@ pattern but to notice that it need not be objects at all. The varying state live
 parallel `double[]` arrays, so a million particles are not a million objects.
 
 This is the homework that shows the pattern's limit as clearly as its benefit. Flyweight
-removes the shared state; keeping the rest out of objects is the natural next step, and GoF
-hint at it (p. 199) when they note that extrinsic state is often "computed rather than
-stored".
+removes the shared state; keeping the rest out of objects is the natural next step. GoF's
+Consequences (p. 200) point the same way: the greatest savings come when "the extrinsic
+state can be computed rather than stored".
 
 **Settled by the tests:** 1,000,000 particles cost **4** type objects. Gravity reads mass
 from the shared type; a heavier particle falls faster with no per-particle copy of anything.

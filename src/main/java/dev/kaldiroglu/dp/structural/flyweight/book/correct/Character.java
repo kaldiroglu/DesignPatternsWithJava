@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.flyweight.book.correct;
 
 /**
- * <b>ConcreteFlyweight</b> (GoF, p. 198).
+ * <b>ConcreteFlyweight</b> (GoF Participants, p. 199).
  *
  * <p>Holds the intrinsic state of a character and nothing else: the letter itself, and
  * whether it is capitalized. Both are properties of the character <em>wherever it appears</em>,
@@ -16,7 +16,7 @@ package dev.kaldiroglu.dp.structural.flyweight.book.correct;
  *       the pooling.</li>
  * </ul>
  *
- * <p>This class used to carry {@code line} and {@code position} fields as well — labelled
+ * <p>This class used to carry {@code line} and {@code position} fields as well — labeled
  * "Extrinsic properties" in a comment and then stored anyway. Those describe where an
  * occurrence <em>sits</em>, not what it <em>is</em>, and storing them is what made the
  * earlier version unshareable: two occurrences of the same letter would have fought over

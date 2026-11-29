@@ -9,7 +9,7 @@ being explicit about.
 
 ## The claim that was here before
 
-The earlier README labelled `PooledConnection` as the *Flyweight* participant and
+The earlier README labeled `PooledConnection` as the *Flyweight* participant and
 `ConnectionPool` as the *FlyweightFactory*. Both labels are wrong, and the code shows why.
 
 ## Why it is not Flyweight
@@ -39,8 +39,8 @@ Object Pool — not a GoF pattern. It appears in Grand's *Patterns in Java* and 
 "Resource Pool" elsewhere. In production you meet it as HikariCP, Tomcat JDBC, C3P0,
 Apache Commons Pool, and every thread pool you have used.
 
-`PooledConnection` is a **Proxy** as well, in the smart-reference sense GoF describe on
-p. 208: `close()` means *I am finished with it*, not *close the socket*.
+`PooledConnection` is a **Proxy** as well, in the smart-reference sense GoF describe in Proxy's Applicability
+(p. 209): `close()` means *I am finished with it*, not *close the socket*.
 
 ## What to take from it
 

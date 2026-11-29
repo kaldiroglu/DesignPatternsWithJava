@@ -1,6 +1,6 @@
 @startuml Flyweight
 skinparam classAttributeIconSize 0
-title Flyweight — Simpler example (Java)
+title Flyweight — the forest example
 
 class TreeType {
   - name : String
@@ -10,13 +10,17 @@ class TreeType {
   + draw(x : int, y : int) : void
   + getName() : String
   + getColor() : String
+  + textureBytes() : int
 }
 note right of TreeType : Flyweight / ConcreteFlyweight\nIntrinsic state: name, color, texture (shared)
 
 class TreeFactory {
   - types : Map<String, TreeType>
-  + getType(name : String, color : String, texture : byte[]) : TreeType
+  - loader : TextureLoader
+  + getType(name : String, color : String) : TreeType
   + distinctTypes() : int
+  + requestCount() : int
+  + textureBytes() : long
 }
 note right of TreeFactory : FlyweightFactory\n(caches & shares TreeType)
 
@@ -32,16 +36,25 @@ note bottom of Tree : Context\nExtrinsic state: x, y (per-tree)
 class Forest {
   - trees : List<Tree>
   - factory : TreeFactory
-  + plant(x : int, y : int, name : String, color : String, texture : byte[]) : void
+  + plant(x : int, y : int, name : String, color : String) : void
   + render() : void
   + size() : int
   + distinctTypes() : int
+  + textureBytes() : long
 }
 note bottom of Forest : Client
+
+class TextureLoader {
+  - size : int
+  + load(kind : String) : byte[]
+  + loadCount() : int
+}
+note right of TextureLoader : loads one texture per kind\nand counts the loads
 
 TreeFactory o--> "0..*" TreeType : caches
 Tree o--> TreeType : shared type
 Forest *--> "0..*" Tree : trees
 Forest *--> TreeFactory : factory
+TreeFactory --> TextureLoader : loader
 
 @enduml

@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.flyweight.gof;
 
 /**
- * ConcreteFlyweight (GoF, p. 201).
+ * ConcreteFlyweight (GoF Participants, p. 199; Sample Code {@code Character}, p. 201).
  *
  * <p>GoF names this participant {@code Character}; we call it
  * {@code CharacterGlyph} to avoid clashing with {@link Character}.</p>

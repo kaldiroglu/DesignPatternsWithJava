@@ -20,7 +20,10 @@ public final class TreeType {
         this.texture = texture.clone();   // loaded once, for every tree of this kind
     }
 
-    /** Extrinsic state arrives as arguments. GoF, p. 198: "acts on extrinsic state". */
+    /**
+     * Extrinsic state arrives as arguments. GoF's Flyweight participant (p. 198) declares
+     * "an interface through which flyweights can receive and act on extrinsic state".
+     */
     public void draw(int x, int y) {
         System.out.println("Drawing " + color + " " + name + " at (" + x + "," + y
                 + ") with " + texture.length + " texture bytes");

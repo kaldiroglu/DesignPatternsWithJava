@@ -4,7 +4,7 @@ package dev.kaldiroglu.dp.structural.flyweight.forest.problem;
  * Stands in for whatever reads a texture off disk, and counts how often it happens.
  *
  * <p>The count is the whole argument of this example. "It uses less memory" is an adjective;
- * "twenty thousand loads became two" is a number a test can assert.</p>
+ * "ten thousand loads became two" is a number a test can assert.</p>
  */
 public final class TextureLoader {
 

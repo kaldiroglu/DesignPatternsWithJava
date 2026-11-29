@@ -103,6 +103,7 @@ class LogSourceTest {
         String printed = out.toString();
 
         assertTrue(printed.contains("Log lines emitted        : 30,000"), printed);
+        assertTrue(printed.contains("Call sites in the code   : 3"), printed);
         assertTrue(printed.contains("LogSource objects held   : 3"), printed);
     }
 }

@@ -8,7 +8,7 @@ import java.util.List;
 /**
  * Ingests ticks and keeps them.
  *
- * <p>Thirteen arguments, eight of which describe the instrument rather than the tick. Every
+ * <p>Twelve arguments, eight of which describe the instrument rather than the tick. Every
  * one of them is copied onto every event and then held for as long as the event is held.</p>
  */
 public class FeedHandler {

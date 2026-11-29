@@ -3,7 +3,10 @@ package dev.kaldiroglu.dp.structural.flyweight.pool;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-// ── The flyweight object — expensive to create ───────────────────────
+/**
+ * A pooled connection, not a flyweight. It is expensive to create, it is mutable, and only
+ * one caller holds it at a time.
+ */
 class PooledConnection implements AutoCloseable {
     private static final AtomicInteger SEQUENCE = new AtomicInteger(1);
     private final int id;

@@ -39,7 +39,25 @@ class ParticleSystemTest {
         assertEquals(100_000, system.count());
         assertEquals(100_000, factory.requestCount());
         assertEquals(4, factory.distinctTypes());
-        assertEquals(4L * SPRITE, (long) factory.distinctTypes() * SPRITE);
+        assertEquals(4, system.distinctKinds(), "four kinds, counted by name");
+        assertEquals(4L * SPRITE, system.spriteBytesHeld(), "four sprites held, not 100,000");
+    }
+
+    @Test
+    @DisplayName("Main prints the kinds and the sprite bytes it counts")
+    void mainPrintsTheCountedFigures() {
+        var out = new java.io.ByteArrayOutputStream();
+        var original = System.out;
+        System.setOut(new java.io.PrintStream(out));
+        try {
+            Main.main(new String[0]);
+        } finally {
+            System.setOut(original);
+        }
+        String printed = out.toString();
+
+        assertTrue(printed.contains("Kinds of particle        : 4"), printed);
+        assertTrue(printed.contains("Sprite bytes held        : 65,536"), printed);
     }
 
     @Test

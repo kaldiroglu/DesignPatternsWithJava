@@ -25,11 +25,10 @@ public class Main {
         }
 
         System.out.printf("Particles simulated      : %,d%n", system.count());
-        System.out.println("Kinds of particle        : 4");
+        System.out.println("Kinds of particle        : " + system.distinctKinds());
         System.out.println("Requests to the factory  : " + factory.requestCount());
         System.out.println("ParticleType objects     : " + factory.distinctTypes());
-        System.out.printf("Sprite bytes held        : %,d%n",
-                (long) factory.distinctTypes() * SPRITE_BYTES);
+        System.out.printf("Sprite bytes held        : %,d%n", system.spriteBytesHeld());
         System.out.printf("Bytes if each particle owned one: %,d%n",
                 (long) PARTICLES * SPRITE_BYTES);
         System.out.println();

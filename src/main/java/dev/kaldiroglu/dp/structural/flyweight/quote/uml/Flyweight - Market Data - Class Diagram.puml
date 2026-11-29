@@ -1,7 +1,7 @@
 @startuml "Flyweight - Market Data - Class Diagram"
 skinparam classAttributeIconSize 0
 hide empty members
-title Flyweight — a million ticks, four instruments
+title Flyweight — 100,000 ticks, four instruments
 
 
 package "quote.problem" {
@@ -39,14 +39,14 @@ package "quote.solution" {
 }
 
 note bottom of PQ
-  <b>13 fields</b>, eight of them describing
+  <b>13 fields.</b> Eight of them describe
   the instrument rather than the tick.
-  10,000 ticks -> 10,000 symbol objects.
+  100,000 ticks -> 100,000 symbol objects.
 end note
 
 note bottom of SQ
-  <b>6 fields.</b> 10,000 ticks -> <b>1</b>
-  symbol object.
+  <b>6 fields.</b> 100,000 ticks -> 4
+  symbol objects.
 end note
 
 note right of InstrumentRegistry

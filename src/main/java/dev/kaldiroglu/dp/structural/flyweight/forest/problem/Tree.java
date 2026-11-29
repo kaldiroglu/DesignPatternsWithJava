@@ -34,6 +34,14 @@ public class Tree {
                 + ") with " + texture.length + " texture bytes");
     }
 
+    public String name() {
+        return name;
+    }
+
+    public String color() {
+        return color;
+    }
+
     /** Bytes retained by this one tree. */
     public int textureBytes() {
         return texture.length;

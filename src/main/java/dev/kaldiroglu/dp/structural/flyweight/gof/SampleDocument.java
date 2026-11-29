@@ -2,7 +2,8 @@ package dev.kaldiroglu.dp.structural.flyweight.gof;
 
 /**
  * Created by Claude Opus 4.8 on June 22nd 2026
- * The small two-line document both runnable classes use (GoF, p. 204).
+ * The small two-line document both runnable classes use. The two lines are written for
+ * this example; GoF's Sample Code has no such document.
  *
  * <p>It is built out of shared {@link CharacterGlyph} flyweights, and it counts the
  * characters typed so that a run can compare that count with the objects allocated.</p>

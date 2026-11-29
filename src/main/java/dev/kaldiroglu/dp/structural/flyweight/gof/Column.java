@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * UnsharedConcreteFlyweight (GoF, p. 198).
+ * UnsharedConcreteFlyweight (GoF Participants, p. 199).
  *
  * <p>A {@code Column} stacks child glyphs (typically {@link Row}s) top-to-bottom.
  * Like {@link Row} it owns its children and is therefore not shared.</p>

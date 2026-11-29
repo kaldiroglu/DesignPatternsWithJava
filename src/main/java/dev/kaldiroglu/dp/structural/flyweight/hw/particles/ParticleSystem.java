@@ -1,7 +1,11 @@
 package dev.kaldiroglu.dp.structural.flyweight.hw.particles;
 
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * The extrinsic state of every particle, in parallel arrays.
@@ -64,6 +68,28 @@ public class ParticleSystem {
             }
         }
         return expired;
+    }
+
+    /** Kinds of particle in the system: distinct type names, counted by value. */
+    public int distinctKinds() {
+        Set<String> names = new HashSet<>();
+        for (int i = 0; i < count; i++) {
+            names.add(types.get(i).name());
+        }
+        return names.size();
+    }
+
+    /** Sprite bytes held by the type objects the particles point at, each object once. */
+    public long spriteBytesHeld() {
+        Map<ParticleType, Boolean> held = new IdentityHashMap<>();
+        for (int i = 0; i < count; i++) {
+            held.put(types.get(i), Boolean.TRUE);
+        }
+        long total = 0;
+        for (ParticleType type : held.keySet()) {
+            total += type.spriteBytes();
+        }
+        return total;
     }
 
     public String render(int index) {

@@ -4,11 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Holds the EXTRINSIC state of the flyweights (GoF, p. 202).
+ * Holds the EXTRINSIC state of the flyweights (GoF Sample Code, pp. 201–202).
  *
  * <p>In the book this maps each glyph's position to its font using a compact
- * <em>BTree</em>. Here we use the simpler substitute the authors mention: a
- * plain {@code index -> Font} map. The client keeps this object and passes it
+ * <em>BTree</em> (p. 202). This example uses a plain {@code index -> Font} map
+ * instead, which is simpler to read; GoF do not suggest it. The client keeps this object and passes it
  * into {@link Glyph#draw}, so the shared {@link CharacterGlyph} flyweights never have
  * to store a font themselves.</p>
  */

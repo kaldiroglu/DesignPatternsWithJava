@@ -16,9 +16,9 @@ import static org.junit.jupiter.api.Assertions.*;
  * The point of this class.
  * <p>
  * Both versions of the book example are in the repository, and this class tests both. The
- * first four tests pin the defects in {@code book.wrong} so they cannot be quietly fixed
+ * first five tests pin the defects in {@code book.wrong} so they cannot be quietly fixed
  * in the wrong place; the rest hold {@code book.correct} to what the solution actually
- * promises — as a count, not as an adjective.
+ * promises — as a count, not as an adjective — and check each of the five changes there.
  */
 class BookFlyweightTest {
 
@@ -75,6 +75,22 @@ class BookFlyweightTest {
         assertEquals(4, line.getChars().size(), "a line built for 3 holds 4");
     }
 
+    @Test
+    @DisplayName("the original addEndOfLine appends to a line that has just refused a character")
+    void originalEndOfLineWalksAroundTheCheck() {
+        var factory = new dev.kaldiroglu.dp.structural.flyweight.book.wrong.BookFactory();
+        var line = factory.createLine(3);
+
+        for (int i = 0; i < 4; i++) {
+            line.add(factory.createCharacter('x', false));
+        }
+        assertFalse(line.add(factory.createCharacter('y', false)), "the line is full");
+
+        line.addEndOfLine();
+
+        assertEquals(5, line.getChars().size(), "and the end of line went in anyway");
+    }
+
     // ------------------------------------------------------------------ the solution
 
     @Test
@@ -117,6 +133,41 @@ class BookFlyweightTest {
         assertFalse(line.add(factory.createCharacter('d', false)), "the fourth is refused");
         assertEquals(3, line.length());
         assertTrue(line.isFull());
+    }
+
+    @Test
+    @DisplayName("the corrected character holds only its letter and its case")
+    void solutionCharacterHoldsNoExtrinsicState() {
+        var fields = java.util.Arrays.stream(
+                        dev.kaldiroglu.dp.structural.flyweight.book.correct.Character.class
+                                .getDeclaredFields())
+                .filter(f -> !f.isSynthetic())
+                .map(java.lang.reflect.Field::getName)
+                .sorted()
+                .toList();
+
+        assertEquals(java.util.List.of("upperCase", "value"), fields,
+                "no line and no position: those belong to the occurrence, not the letter");
+    }
+
+    @Test
+    @DisplayName("the corrected line has one way in, and it checks the capacity")
+    void solutionLineHasNoPathAroundTheCheck() {
+        CharacterFactory factory = new CharacterFactory();
+        Line line = factory.createLine(1);
+        line.add(factory.createCharacter('a', false));
+
+        var characterTakers = java.util.Arrays.stream(Line.class.getMethods())
+                .filter(m -> java.util.Arrays.asList(m.getParameterTypes())
+                        .contains(dev.kaldiroglu.dp.structural.flyweight.book.correct.Character.class))
+                .map(java.lang.reflect.Method::getName)
+                .toList();
+
+        assertEquals(java.util.List.of("add"), characterTakers, "no addEndOfLine beside add");
+        assertThrows(UnsupportedOperationException.class,
+                () -> line.getChars().add(factory.createCharacter('b', false)),
+                "and the list it hands out cannot be written to");
+        assertEquals(1, line.length());
     }
 
     @Test

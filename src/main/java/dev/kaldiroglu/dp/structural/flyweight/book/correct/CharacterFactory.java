@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * <b>FlyweightFactory</b> (GoF, p. 198).
+ * <b>FlyweightFactory</b> (GoF Participants, p. 199).
  *
  * <p>"Creates and manages flyweight objects... ensures that flyweights are shared properly.
  * When a client requests a flyweight, the FlyweightFactory object supplies an existing

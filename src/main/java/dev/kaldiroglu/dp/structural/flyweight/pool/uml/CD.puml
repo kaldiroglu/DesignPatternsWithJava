@@ -1,27 +1,27 @@
 @startuml Flyweight
 ' =============================================================================
-' FLYWEIGHT — Class diagrams for Java, Python, and C# implementations
+' NOT FLYWEIGHT — an object pool, kept as the counter-example
 ' =============================================================================
 
-title Flyweight Pattern — Sharing Expensive Objects\n
+title Not Flyweight — an Object Pool\n
 
-' ── JAVA: Connection Pool Flyweight ──────────────────────────────────
-package "Java — HikariCP-style Connection Pool" #LightYellow {
+package "Connection pool" #LightYellow {
 
-  class ConnectionPool <<flyweight factory>> {
+  class ConnectionPool <<object pool>> {
     - available: BlockingQueue<PooledConnection>
     + ConnectionPool(size)
     + borrow(timeoutMs): PooledConnection
     + release(conn): void
     + availableCount(): int
+    + createdCount(): int
   }
 
-  class PooledConnection <<flyweight>> {
-    - id: int  \n  «intrinsic»
+  class PooledConnection <<pooled object>> {
+    - id: int
     - inUse: boolean
-    «intrinsic» pool config (URL, creds, size)
-    «extrinsic» current transaction, statement, result set
     --
+    + markInUse(): void
+    + markFree(): boolean
     + query(sql): String
     + close(): void
   }
@@ -29,9 +29,10 @@ package "Java — HikariCP-style Connection Pool" #LightYellow {
   ConnectionPool --> PooledConnection : manages 1..*
 
   note right of PooledConnection
-    Intrinsic: shared, immutable — URL, credentials, pool size.
-    Extrinsic: per-use, transient — transaction, statement handle.
-    Ten requests compete for 3 pre-established connections.
+    One caller holds it at a time, it is mutable,
+    and it must be given back. A flyweight is held
+    by every caller at once and is never given back.
+    Ten requests compete for 3 connections.
   end note
 }
 

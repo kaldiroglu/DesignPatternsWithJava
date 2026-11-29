@@ -44,8 +44,8 @@ note bottom of CharacterGlyph
   and nothing about where it is
   or how it looks.
 
-  61 characters of text
-  cost <b>17</b> objects.
+  63 characters of text
+  cost 16 objects.
 end note
 
 note bottom of GlyphContext

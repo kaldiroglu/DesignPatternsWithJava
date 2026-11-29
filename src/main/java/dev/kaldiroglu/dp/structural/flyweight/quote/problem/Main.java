@@ -33,8 +33,11 @@ public class Main {
             distinctSymbolObjects.put(q.symbol(), Boolean.TRUE);
         }
 
+        // Counted by value: equal symbols are one instrument, however many objects carry them.
+        long instruments = feed.quotes().stream().map(Quote::symbol).distinct().count();
+
         System.out.printf("Quotes ingested                     : %,d%n", feed.total());
-        System.out.println("Instruments in the universe         : 4");
+        System.out.println("Instruments in the universe         : " + instruments);
         System.out.printf("Distinct symbol objects retained    : %,d%n",
                 distinctSymbolObjects.size());
         System.out.printf("Strings decoded off the wire        : %,d%n", Wire.decodeCount());

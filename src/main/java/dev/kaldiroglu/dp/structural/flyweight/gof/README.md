@@ -1,4 +1,4 @@
-# Flyweight Pattern (Structural) — GoF "Lexi" Example
+# Flyweight Pattern (Structural) — GoF's Document Editor Example
 
 *For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev*
 
@@ -6,7 +6,7 @@
 **Created:** 2026-06-22
 **Source:** Gamma, Helm, Johnson, Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*, **Flyweight, pp. 195–206**.
 
-This module reproduces GoF's motivating example for Flyweight — the **Lexi** document editor — in **Java**, **C#**, and **Python**. The three implementations are deliberately kept structurally identical so the same diagram and the same explanation apply to all of them.
+This package reproduces GoF's motivating example for Flyweight: a document editor that uses an object for every character (Motivation, pp. 195–197; Sample Code, pp. 201–205). The Flyweight chapter calls it a document editor, not Lexi. Lexi is the case study in chapter 2, which leaves Flyweight "as an exercise for the reader" (p. 39).
 
 ---
 
@@ -29,7 +29,7 @@ Because a `CharacterGlyph`'s only stored state is its code, one `CharacterGlyph(
 
 ---
 
-## Structure → Participants (p. 198)
+## Structure → Participants (pp. 198–199)
 
 | GoF participant | This example |
 |-----------------|--------------|
@@ -37,17 +37,17 @@ Because a `CharacterGlyph`'s only stored state is its code, one `CharacterGlyph(
 | **ConcreteFlyweight** | `CharacterGlyph` — GoF's *Character* (intrinsic state = char code, shared) |
 | **UnsharedConcreteFlyweight** | `Row`, `Column` (own their children, not shared) |
 | **FlyweightFactory** | `GlyphFactory` (pools and shares `CharacterGlyph`s) |
-| **Client** | the demo (`FontRangesMain` / `Program` / `demo.py`) + `GlyphContext` holding extrinsic state |
+| **Client** | `FontRangesMain` and `SharingCountMain`, with `GlyphContext` holding the extrinsic state |
 
-> **Note on fidelity:** GoF stores the per-position font in a compact **BTree** (p. 202). As is common when teaching the pattern, we substitute a plain `index → Font` map inside `GlyphContext`. Everything else mirrors the book's structure.
+> **Note on fidelity:** GoF store the per-position font in a compact **BTree** (p. 202). This package uses a plain `index → Font` map inside `GlyphContext` instead, because it is simpler to read; GoF do not suggest it. Everything else follows the book's structure.
 >
-> **Naming:** GoF's *Character* participant is named `CharacterGlyph` here so it doesn't clash with the built-in character types of Java (`java.lang.Character`), C# (`System.Char`), and Python. The method names (`createCharacter`, …) keep the domain word "character".
+> **Naming:** GoF's *Character* participant is named `CharacterGlyph` here so it does not clash with `java.lang.Character`. The method names (`createCharacter`, …) keep the domain word "character".
 
 ---
 
 ## UML Class Diagram
 
-Rendered sources live in [`uml/flyweight.puml`](uml/flyweight.puml) (PlantUML, for Keynote) and [`uml/flyweight.mmd`](uml/flyweight.mmd) (Mermaid). The Mermaid version inline:
+The rendered diagram is [`uml/Flyweight - Glyphs - Class Diagram.png`](uml/Flyweight%20-%20Glyphs%20-%20Class%20Diagram.png), from the PlantUML source beside it. [`uml/flyweight.puml`](uml/flyweight.puml) (PlantUML) and [`uml/flyweight.mmd`](uml/flyweight.mmd) (Mermaid) are a fuller diagram with every member. The Mermaid version inline:
 
 ```mermaid
 classDiagram
@@ -107,54 +107,53 @@ classDiagram
 
 ## What the demo shows
 
-Each language builds the two-line document `flyweight` / `lightweight`, assigns line 1 to **Times** and line 2 to **Courier** (extrinsic state set on the `GlyphContext`), renders it, and prints the saving:
+`SampleDocument` builds the two-line document `flyweight is a nice solution` / `lightweight is also a nice solution`. `FontRangesMain` assigns line 1 to **Times** and line 2 to **Courier** (extrinsic state set on the `GlyphContext`), renders it, and prints the font of every character. `SharingCountMain` prints the saving:
 
 ```
-Character occurrences in document : 20
-Distinct Character flyweights     : 9
-Objects saved by sharing          : 11
+Character occurrences in document : 63
+Distinct Character flyweights     : 16
+Objects saved by sharing          : 47
 ```
 
-The teaching punchline: the letter **`t`** is drawn in *Times* on line 1 and *Courier* on line 2 — **from the same shared object**. The font is never inside the flyweight.
+The letter **`i`** is drawn in *Times* on line 1 and in *Courier* on line 2, from the same shared object. The font is never inside the flyweight.
 
 ---
 
 ## Project layout
 
 ```
-Flyweight/
-├── README.md            <- you are here (topic overview + UML)
-├── uml/
-│   ├── flyweight.puml   <- PlantUML source (render for Keynote)
-│   └── flyweight.mmd    <- Mermaid source
-├── java/                <- Maven project (dev.kaldiroglu.flyweight)
-├── csharp/              <- .NET solution (dev.kaldiroglu.Flyweight)
-└── python/              <- package dev/kaldiroglu/flyweight
+gof/
+├── README.md               <- you are here (topic overview + UML)
+├── Glyph.java              <- Flyweight
+├── CharacterGlyph.java     <- ConcreteFlyweight (GoF's Character)
+├── Row.java, Column.java   <- UnsharedConcreteFlyweight
+├── GlyphFactory.java       <- FlyweightFactory
+├── GlyphContext.java       <- the extrinsic state: the font of each position
+├── Font.java, Window.java  <- a font value and a drawing surface
+├── SampleDocument.java     <- the two-line document both runs use
+├── FontRangesMain.java     <- run: the font of every character
+├── SharingCountMain.java   <- run: characters against objects
+└── uml/
+    ├── Flyweight - Glyphs - Class Diagram.puml / .svg / .png
+    ├── flyweight.puml      <- PlantUML source, every member
+    └── flyweight.mmd       <- Mermaid source
 ```
 
-Each language folder is self-contained with its own `README.md` and `Test.md`.
+The tests are in `src/test/java/dev/kaldiroglu/dp/structural/flyweight/GlyphFlyweightTest.java`.
 
 ---
 
 ## Run it with
 
-**Java** (Maven):
-```bash
-cd java
-mvn test          # run the unit tests
-mvn exec:java     # run the demo
-```
+From the repository root:
 
-**C#** (.NET):
 ```bash
-cd csharp
-dotnet test                       # run the unit tests
-dotnet run --project src/Flyweight  # run the demo
-```
+mvn -q test -Dtest=GlyphFlyweightTest     # run the unit tests
 
-**Python** (pytest):
-```bash
-cd python
-python3 -m pytest                          # run the unit tests
-python3 -m dev.kaldiroglu.flyweight.demo   # run the demo
+mvn -q compile
+mvn -q exec:java -Dexec.mainClass=dev.kaldiroglu.dp.structural.flyweight.gof.FontRangesMain
+mvn -q exec:java -Dexec.mainClass=dev.kaldiroglu.dp.structural.flyweight.gof.SharingCountMain
+
+# or, after compiling, without Maven
+java -cp target/classes dev.kaldiroglu.dp.structural.flyweight.gof.SharingCountMain
 ```

@@ -7,7 +7,7 @@ import java.util.List;
  * The drawing surface (a stand-in for the on-screen window).
  *
  * <p>It tracks a simple {@code (x, y)} cursor as the extrinsic <em>position</em>
- * is realised during drawing, and records every rendered character together
+ * is realized during drawing, and records every rendered character together
  * with the font that was active at that point.</p>
  */
 public class Window {

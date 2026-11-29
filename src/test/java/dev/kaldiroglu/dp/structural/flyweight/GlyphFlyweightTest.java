@@ -109,6 +109,11 @@ class GlyphFlyweightTest {
         assertEquals(new Font("Times"), first.font());
         assertEquals(new Font("Courier"), second.font());
         assertEquals(63, window.rendered().size(), "every occurrence was drawn");
+
+        Glyph iOnLineOne = built.document().child(0).child(first.x());
+        Glyph iOnLineTwo = built.document().child(1).child(second.x());
+        assertSame(iOnLineOne, iOnLineTwo, "the 'i' in Times and the 'i' in Courier are one object");
+        assertEquals('i', ((CharacterGlyph) iOnLineOne).charcode());
     }
 
     @Test

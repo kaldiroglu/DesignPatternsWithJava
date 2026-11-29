@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * UnsharedConcreteFlyweight (GoF, p. 198).
+ * UnsharedConcreteFlyweight (GoF Participants, p. 199).
  *
  * <p>A {@code Row} groups child glyphs laid out left-to-right. Rows are NOT
  * shared: each one owns its list of children, so it carries state that cannot

@@ -3,8 +3,11 @@ package dev.kaldiroglu.dp.structural.flyweight.hw.log;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.HashSet;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Thirty thousand log lines from three call sites. */
 public class Main {
@@ -25,12 +28,16 @@ public class Main {
         }
 
         Map<LogSource, Boolean> distinctObjects = new IdentityHashMap<>();
+        Set<List<String>> callSites = new HashSet<>();
         for (LogEvent event : logger.events()) {
-            distinctObjects.put(event.source(), Boolean.TRUE);
+            LogSource source = event.source();
+            distinctObjects.put(source, Boolean.TRUE);
+            callSites.add(List.of(source.logger(), source.className(), source.methodName(),
+                    source.fileName()));
         }
 
         System.out.printf("Log lines emitted        : %,d%n", logger.eventCount());
-        System.out.println("Call sites in the code   : 3");
+        System.out.println("Call sites in the code   : " + callSites.size());
         System.out.println("LogSource objects held   : " + distinctObjects.size());
         System.out.println();
         System.out.println("First line: " + logger.events().get(0).render());

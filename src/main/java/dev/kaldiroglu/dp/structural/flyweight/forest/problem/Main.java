@@ -4,7 +4,7 @@ package dev.kaldiroglu.dp.structural.flyweight.forest.problem;
  * Plants a forest the obvious way and reports what it cost.
  *
  * <p>The numbers are deliberately smaller than a real game's. Ten thousand trees each holding
- * a megabyte would be twenty gigabytes, which does not fit in a demo — and an example that
+ * a megabyte would be about ten gigabytes, which does not fit in a demo — and an example that
  * cannot be run is an example nobody checks.</p>
  */
 public class Main {
@@ -25,7 +25,7 @@ public class Main {
         }
 
         System.out.println("Trees planted        : " + forest.size());
-        System.out.println("Distinct kinds       : 2");
+        System.out.println("Distinct kinds       : " + forest.distinctKinds());
         System.out.println("Textures loaded      : " + TextureLoader.loadCount());
         System.out.printf ("Texture bytes held   : %,d%n", forest.textureBytes());
         System.out.println();

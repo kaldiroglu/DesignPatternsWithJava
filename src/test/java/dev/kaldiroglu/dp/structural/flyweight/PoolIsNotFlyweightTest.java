@@ -116,6 +116,23 @@ class PoolIsNotFlyweightTest {
         assertNotSame(borrow(pool, 100), borrow(pool, 100), "and never to two callers at once");
     }
 
+    @Test
+    @DisplayName("the run counts the connections the pool created: three for ten requests")
+    void theRunCountsTheConnectionsCreated() throws Exception {
+        var out = new java.io.ByteArrayOutputStream();
+        var original = System.out;
+        System.setOut(new java.io.PrintStream(out, true));
+        try {
+            dev.kaldiroglu.dp.structural.flyweight.pool.Main.main(new String[0]);
+        } finally {
+            System.setOut(original);
+        }
+        String printed = out.toString();
+
+        assertTrue(printed.contains("Requests served      : 10"), printed);
+        assertTrue(printed.contains("Connections created  : 3"), printed);
+    }
+
     // ------------------------------------------------------------------ reflection helpers
     // ConnectionPool and PooledConnection are package-private, so the test reaches them the
     // only way it can without moving the demo's classes into the public API for its sake.

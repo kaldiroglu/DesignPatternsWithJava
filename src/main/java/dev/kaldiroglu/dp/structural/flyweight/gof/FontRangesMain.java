@@ -2,7 +2,8 @@ package dev.kaldiroglu.dp.structural.flyweight.gof;
 
 /**
  * Created by Claude Opus 4.8 on June 22nd 2026
- * Client demo (GoF, p. 204).
+ * Client demo. It sets fonts on a {@link GlyphContext} by range, as GoF's client code does
+ * with {@code SetFont} in the Sample Code (pp. 203–204).
  *
  * <p>Assigns fonts per position range via a {@link GlyphContext} (extrinsic state), renders
  * the document, and prints the font of every character.</p>

@@ -1,8 +1,8 @@
 @startuml Flyweight
 skinparam linetype polyline
-' GoF Flyweight - "Lexi" document editor example (Design Patterns, pp. 195-206)
+' GoF Flyweight - document editor example (Design Patterns, pp. 195-206)
 ' Simplified font mapping (plain index->Font) replaces the book's BTree (p. 202).
-' GoF's "Character" participant is named CharacteærGlyph here to avoid clashing
+' GoF's "Character" participant is named CharacterGlyph here to avoid clashing
 ' with the built-in character types of Java / C# / Python.
 
 title Flyweight (Structural) - GoF Example, pp. 195-206
@@ -26,7 +26,7 @@ class CharacterGlyph {
   + draw(w : Window, c : GlyphContext)
 }
 note bottom of CharacterGlyph
-  **ConcreteFlyweight** (p. 201)
+  **ConcreteFlyweight** (p. 199)
   GoF: "Character"
   Intrinsic state = charcode (shareable)
 end note
@@ -40,7 +40,7 @@ class Column {
   + draw(w : Window, c : GlyphContext)
 }
 note bottom of Column
-  **UnsharedConcreteFlyweight** (p. 198)
+  **UnsharedConcreteFlyweight** (p. 199)
   Own children -> not shared
 end note
 
@@ -63,7 +63,7 @@ class GlyphFactory {
   + createColumn() : Column
 }
 note right of GlyphFactory
-  **FlyweightFactory** (p. 203)
+  **FlyweightFactory** (p. 199)
   Pools and shares CharacterGlyph flyweights.
 end note
 

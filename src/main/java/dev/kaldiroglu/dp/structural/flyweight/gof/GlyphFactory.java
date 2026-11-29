@@ -4,7 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * FlyweightFactory (GoF, p. 203).
+ * FlyweightFactory (GoF Participants, p. 199; Sample Code {@code GlyphFactory}, pp. 204–205).
  *
  * <p>Guarantees that {@link CharacterGlyph} flyweights are shared: a request for
  * a letter already in the pool returns the existing instance instead of
