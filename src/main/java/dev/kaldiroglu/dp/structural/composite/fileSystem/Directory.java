@@ -25,8 +25,9 @@ public class Directory extends StorageElement implements StorageContainer {
     /**
      * The cached total, and the number of times any directory has had to work one out.
      *
-     * <p>GoF's implementation issue 7: "the Composite class can cache traversal or search
-     * information about its children". Without it, {@code size()} walks the whole subtree on
+     * <p>GoF's implementation issue 7 (caching to improve performance, p. 169): "the
+     * Composite class can cache traversal or search information about its children".
+     * Without it, {@code size()} walks the whole subtree on
      * every call, and a report asking four questions walks it four times.</p>
      *
      * <p>The cache is what finally makes the {@code parent} reference load-bearing. A change

@@ -17,18 +17,18 @@ import java.util.List;
  * parts or at other assemblies, so the recursion descends as far as the product
  * structure goes.</p>
  *
- * <p>Three implementation issues from GoF's "Implementation" section (pp. 167–170)
+ * <p>Three implementation issues from GoF's "Implementation" section (pp. 166–170)
  * show up here, and all three are driven by the same requirement — that the same
  * sub-assembly may be used in more than one place:</p>
  *
  * <ol>
- *   <li><b>Sharing components (p. 167).</b> Quantity lives on the {@link BomLine},
+ *   <li><b>Sharing components (issue 2, p. 166).</b> Quantity lives on the {@link BomLine},
  *       so one {@code Assembly} instance serves every parent that needs it. Two
  *       wheels on a bicycle are one object referenced twice, not two objects.</li>
- *   <li><b>Caching to improve performance (p. 169).</b> Roll-ups are memoized,
+ *   <li><b>Caching to improve performance (issue 7, p. 169).</b> Roll-ups are memoized,
  *       because a costing screen asks for the same total repeatedly and a deep
  *       product structure is expensive to walk.</li>
- *   <li><b>Explicit parent references (p. 167).</b> A cache must be invalidated
+ *   <li><b>Explicit parent references (issue 1, p. 166).</b> A cache must be invalidated
  *       when anything <em>below</em> it changes, which means a modified node has
  *       to reach its parents. Because components are shared, that reference is a
  *       <em>list</em> of parents, not a single one.</li>

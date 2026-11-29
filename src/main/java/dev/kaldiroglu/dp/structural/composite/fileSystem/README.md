@@ -42,8 +42,11 @@ thing and it will branch all day — which is why `open` is not on this interfac
 
 `Storage` also carries `rename`, `save`, `delete`, `copy` and `move`. Those act on one
 element and aggregate nothing; they are on the Component because every element needs them.
-Worth saying plainly: a Component interface grows, and GoF list *"can make your design overly
-general"* among this pattern's liabilities. Here you can see exactly which half is which.
+Here you can see exactly which half is which.
+
+One liability GoF list is visible here too (p. 166): Composite *"can make your design overly
+general"*. `Directory` accepts any `Storage`, so the types cannot restrict what a directory
+holds: *"you can't rely on the type system to enforce those constraints for you."*
 
 ## The one idea
 
@@ -70,7 +73,7 @@ reach for this pattern at all.
 root and every answer is still correct — a test asserts both halves, including that no
 concrete element type appears anywhere in its signatures.
 
-## Caching the total — GoF implementation issue 7
+## Caching the total — GoF implementation issue 7 (caching to improve performance)
 
 `Directory` caches its size and throws the cache away when anything changes:
 
@@ -92,11 +95,12 @@ This is also what makes the `parent` reference load-bearing rather than a conven
 
 ## Two decisions worth arguing about
 
-**Child management is on `StorageContainer`, not on `Storage`.** GoF's implementation issue 4,
-answered on the **safe** side: `add` does not exist on `File`, so giving a file children is a
+**Child management is on `StorageContainer`, not on `Storage`.** GoF's implementation issue 4
+(declaring the child management operations), answered on the **safe** side: `add` does not exist on `File`, so giving a file children is a
 compile error rather than a run-time one. The price is that code *building* a tree has to know
-it is holding a `Directory`. `composite.graphic` makes the same choice and `composite.bom`
-makes the transparent one, so both answers are in the repository.
+it is holding a `Directory`. `composite.graphic` and `composite.bom` make the same choice, and
+`composite.gof` and `composite.hw.surveyform` make the transparent one, so both answers are
+in the repository.
 
 **A link costs its own 64 bytes, not its target's.** Any other answer makes `size()` on a root
 double-count, because the target is already counted where it actually lives. A tree that lies
@@ -106,8 +110,8 @@ about its own size is worse than one that cannot be asked.
 
 `DirectoryIterator` walks the whole subtree depth-first rather than returning the immediate
 children — the only version worth having over a Composite: a nested directory is not one item,
-it is everything underneath it. GoF mention exactly this, and it is where Composite and
-Iterator meet.
+it is everything underneath it. GoF's Related Patterns section says so (p. 173): *"Iterator
+(257) can be used to traverse composites."*
 
 ## What the tests measure
 
@@ -118,7 +122,7 @@ added file costs exactly three recomputations.
 ## Run it with
 
 ```bash
-mvn -o test -Dtest=FileSystemCompositeTest        # 20 tests
+mvn -o test -Dtest=FileSystemCompositeTest        # 25 tests
 F=dev.kaldiroglu.dp.structural.composite.fileSystem
 java -cp target/classes $F.SixQuestionsMain   # the tree, and the six roll-ups
 java -cp target/classes $F.DiskReportMain     # the same questions asked of one file

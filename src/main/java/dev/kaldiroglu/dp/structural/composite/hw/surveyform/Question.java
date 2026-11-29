@@ -50,7 +50,8 @@ public final class Question implements FormElement {
     /**
      * Refuses, because a question has no children.
      * <p>
-     * GoF's answer to this, on p. 167: a default that fails is the price of declaring child
+     * GoF's answer to this, in implementation issue 4 (declaring the child management
+     * operations), p. 169: a default that fails is the price of declaring child
      * management on the Component, and the compensation is that the client never has to test
      * a type. Note that this refusal is a <em>run-time</em> failure — the call compiles.
      */

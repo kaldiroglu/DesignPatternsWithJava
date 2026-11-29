@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * GoF's third consequence (p. 166), as a runnable claim: <em>"Newly defined
  * Composite or Leaf subclasses work automatically with existing structures and
- * existing client code."</em>
+ * client code."</em>
  *
  * <p>{@link Service} is a new kind of Leaf — a subcontracted operation that costs
  * money, weighs nothing, and is not a part. Adding it required writing that one

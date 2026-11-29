@@ -9,8 +9,8 @@ import dev.kaldiroglu.dp.structural.composite.bom.domain.Money;
  * <p>Putting the quantity on the <em>edge</em> rather than the node is what lets
  * a single {@link Assembly} instance be shared by several parents — a bicycle
  * needs two identical wheels, not two wheel objects. GoF discusses this under
- * "Sharing components" (p. 167), and points at Flyweight (p. 195) as the solution
- * for pushing it further.</p>
+ * implementation issue 2, "Sharing components" (pp. 166–167), and points at Flyweight
+ * (p. 195) as the solution for pushing it further.</p>
  *
  * @param component the child component
  * @param quantity  how many of it are required, always at least one

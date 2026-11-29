@@ -20,8 +20,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * for the whole subtree, and each is asked again of a single leaf to show the client cannot
  * tell the difference.
  * <p>
- * The last group covers GoF implementation issue 8 — caching the total in the composite, and
- * invalidating upward when anything changes.
+ * The last group covers GoF implementation issue 7 (caching to improve performance) —
+ * caching the total in the composite, and invalidating upward when anything changes.
  */
 class FileSystemCompositeTest {
 
@@ -248,7 +248,7 @@ class FileSystemCompositeTest {
                 "the only type it holds is the Component");
     }
 
-    // ------------------------------------------------- caching, GoF implementation issue 8
+    // ------------------------------------------------- caching, GoF implementation issue 7
 
     @Test
     @DisplayName("a cached total is not recomputed while nothing changes")

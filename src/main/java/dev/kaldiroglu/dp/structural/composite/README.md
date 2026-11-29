@@ -8,7 +8,7 @@ Created: 2026-07-28
 *For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev*
 
 **Source:** *Design Patterns: Elements of Reusable Object-Oriented Software* — Composite,
-pp. 163–174.
+pp. 163–173.
 
 Five example packages, and the one design decision that separates them.
 
@@ -22,13 +22,13 @@ Five example packages, and the one design decision that separates them.
 
 ## The decision that runs through all of them
 
-GoF's implementation issue 4 (p. 167): does child management belong on the **Component**, or
+GoF's implementation issue 4 (declaring the child management operations, p. 167): does child management belong on the **Component**, or
 on the Composite alone?
 
 | | Packages | Gain | Bill |
 |---|---|---|---|
-| **Transparent** | `gof`, `bom`, `hw.surveyform` | Every element alike; no client tests a type | `add` on a leaf compiles, then throws |
-| **Safe** | `graphic`, `fileSystem` | Adding to a leaf will not compile | Tree-building code must know it holds a composite |
+| **Transparent** | `gof`, `hw.surveyform` | Every element alike; no client tests a type | `add` on a leaf compiles, then throws |
+| **Safe** | `bom`, `graphic`, `fileSystem` | Adding to a leaf will not compile | Tree-building code must know it holds a composite |
 
 GoF favor transparency and say so. They also say it is a trade. This repository contains both
 answers on purpose, so the trade can be shown rather than described.

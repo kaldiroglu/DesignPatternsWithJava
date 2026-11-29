@@ -85,7 +85,7 @@ class NaiveBomTest {
         assertEquals(Catalog.SPOKES_PER_WHEEL + 3, catalog.wheel1().parts().size());
 
         // The Composite version reaches the same totals from 13 line entries.
-        // See ComparisonTest.
+        // See DesignComparisonTest.
     }
 
     @Test

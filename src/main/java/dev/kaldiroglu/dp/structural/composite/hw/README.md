@@ -22,9 +22,9 @@ The roll-up is twenty minutes. The exercise is what follows it: one person repor
 managers makes the structure a **graph**, and every roll-up over it silently over-counts.
 
 ```
-headcount           7   <- the tree walk sees Cem twice
-distinctHeadcount   6   <- identity de-duplication gives the truth
-total cost    750,000   <- and his salary is paid twice
+headcount now          7  <- Cem counted twice
+distinct headcount     6  <- the true number
+total cost now         750000  <- and his salary paid twice
 ```
 
 Nothing throws. Nothing warns. This is the liability the pattern will actually hand them at
@@ -54,7 +54,7 @@ without complaint**, which is exactly the trade GoF describe and exactly what
 ## Run it with
 
 ```bash
-mvn -o test -Dtest='OrgChartTest,ExpressionTest,SurveyFormTest'    # 17 tests
+mvn -o test -Dtest='OrgChartTest,ExpressionTest,SurveyFormTest'    # 18 tests
 
 java -cp target/classes dev.kaldiroglu.dp.structural.composite.hw.orgchart.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.composite.hw.expression.Main

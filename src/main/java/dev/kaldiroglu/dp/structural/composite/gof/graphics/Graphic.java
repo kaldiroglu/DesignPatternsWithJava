@@ -10,8 +10,8 @@ import java.util.List;
  * containers of graphics ({@link Picture}) are {@code Graphic}s, so client code
  * can treat a single line and a whole drawing in exactly the same way.</p>
  *
- * <p><b>Design decision (GoF, "Declaring the child management operations",
- * p. 168):</b> the child operations {@code add}, {@code remove} and
+ * <p><b>Design decision (GoF implementation issue 4, "Declaring the child management
+ * operations", p. 167):</b> the child operations {@code add}, {@code remove} and
  * {@code getChild} are declared here, in the Component, rather than only in
  * {@link Picture}. That is the book's own choice, and it favors
  * <em>transparency</em> — clients never need to know whether they hold a leaf or
@@ -73,9 +73,10 @@ public abstract class Graphic {
     /**
      * Answers whether this graphic can contain children.
      *
-     * <p>GoF ("Maximizing the Component interface", p. 167) notes that a client
-     * sometimes genuinely needs to know. Offering this query is cheaper and
-     * safer than letting clients test the concrete type.</p>
+     * <p>GoF implementation issue 4 (declaring the child management operations)
+     * offers {@code GetComposite} for this on p. 168: a client sometimes needs to
+     * know. Offering this query is cheaper and safer than letting clients test
+     * the concrete type.</p>
      */
     public boolean isComposite() {
         return false;

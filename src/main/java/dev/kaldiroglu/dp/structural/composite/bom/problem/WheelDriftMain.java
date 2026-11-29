@@ -25,6 +25,14 @@ public class WheelDriftMain {
                 + ", wheel 2 still costs " + NaiveCosting.totalCost(catalog.wheel2()));
         System.out.println("The two wheels have silently drifted apart, and the bicycle now "
                 + "costs " + NaiveCosting.totalCost(bicycle)
-                + " instead of the $399.20 it should.");
+                + " instead of the " + costWithBothWheelsChanged() + " it should.");
+    }
+
+    /** The same bicycle with the change made to both wheels: what the bicycle should cost. */
+    private static Money costWithBothWheelsChanged() {
+        NaiveProductCatalog.Bicycle correct = NaiveProductCatalog.cityBicycle();
+        correct.wheel1().addPart(new Part(Catalog.SPOKE), 4);
+        correct.wheel2().addPart(new Part(Catalog.SPOKE), 4);
+        return NaiveCosting.totalCost(correct.bicycle());
     }
 }

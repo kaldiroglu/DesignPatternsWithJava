@@ -18,14 +18,16 @@ import java.util.List;
  * bearing and for a finished bicycle. Client code such as a quotation screen or
  * a shipping calculator therefore never branches on "part or assembly?".</p>
  *
- * <p><b>On the safety/transparency trade-off (GoF, p. 168):</b> unlike the
+ * <p><b>On the safety/transparency trade-off (GoF implementation issue 4,
+ * declaring the child management operations, p. 167):</b> unlike the
  * book's own examples, this one declares {@link #add(BomComponent, int)} on
  * {@link Assembly} only, <em>not</em> here. A bill of materials is edited by a
  * small amount of engineering-change code that legitimately knows it is holding
  * an assembly, while the many read-only clients — costing, shipping, reporting —
  * only ever call the query operations below. Restricting the child operations to
  * the composite buys compile-time safety and costs those read-only clients
- * nothing. See {@code Composite - Problem and Solution.md} for the full argument.</p>
+ * nothing. {@code StructureTest} checks that {@code add} is on {@link Assembly}
+ * and not here.</p>
  */
 public abstract class BomComponent {
 

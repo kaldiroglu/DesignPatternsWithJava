@@ -3,6 +3,10 @@ package dev.kaldiroglu.dp.structural.composite.hw.orgchart;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /** The roll-up is the easy half; the sharing trap is the half worth the exercise. */
@@ -59,5 +63,22 @@ class OrgChartTest {
         assertTrue(asComponent.render("").contains("Ayse"));
         assertEquals(3, asComponent.headcount());
         assertEquals(1, ((Employee) cem).headcount());
+    }
+
+    @Test
+    @DisplayName("Main prints the three lines the README quotes")
+    void mainPrintsTheReadmeLines() {
+        PrintStream original = System.out;
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(buffer, true, StandardCharsets.UTF_8));
+        try {
+            Main.main(new String[0]);
+        } finally {
+            System.setOut(original);
+        }
+        String printed = buffer.toString(StandardCharsets.UTF_8);
+        assertTrue(printed.contains("headcount now          7  <- Cem counted twice"));
+        assertTrue(printed.contains("distinct headcount     6  <- the true number"));
+        assertTrue(printed.contains("total cost now         750000  <- and his salary paid twice"));
     }
 }

@@ -88,9 +88,10 @@ class GraphicCompositeTest {
     @Test
     @DisplayName("child management is not on the Component, so a leaf cannot be given children")
     void theSafeVariant() {
-        // GoF implementation issue 1. This package chose safety: the method does not exist
-        // on Graphic, so adding a child to a Circle is a compile error rather than a
-        // run-time failure. The cost is the cast a tree-building client has to make.
+        // GoF implementation issue 4 (declaring the child management operations). This
+        // package chose safety: the method does not exist on Graphic, so adding a child to a
+        // Circle is a compile error rather than a run-time failure. The cost is that a
+        // tree-building client has to hold a CompositeGraphic.
         assertTrue(Arrays.stream(Graphic.class.getDeclaredMethods())
                 .noneMatch(m -> m.getName().equals("addGraphic")));
         assertTrue(Arrays.stream(CompositeGraphic.class.getDeclaredMethods())

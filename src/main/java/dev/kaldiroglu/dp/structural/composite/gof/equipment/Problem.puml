@@ -6,7 +6,7 @@ note as Caveat #FFE0B2
 
   GoF gives a "before" design in the graphics
   Motivation (p. 163) but NOT for the equipment
-  Sample Code (pp. 170–173).
+  Sample Code (pp. 170–172).
 
   This diagram is a reconstruction: what the
   same example looks like if the pattern is
@@ -133,8 +133,8 @@ note as Costs
   accepts anything, so "a Bus may only hold Cards"
   becomes a run-time check or no check at all —
   exactly GoF's fourth consequence (p. 166):
-  <i>"you cannot rely on the type system to enforce</i>
-  <i>those constraints for you."</i>
+  <i>"With Composite, you can't rely on the type system</i>
+  <i>to enforce those constraints for you."</i>
 
   See Composite-Equipment.png.
 end note

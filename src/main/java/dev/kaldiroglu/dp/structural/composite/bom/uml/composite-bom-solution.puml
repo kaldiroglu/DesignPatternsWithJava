@@ -2,7 +2,7 @@
 skinparam linetype polyline
 skinparam nodesep 70
 skinparam classAttributeIconSize 0
-title THE SOLUTION — bill of materials WITH Composite\n(package dev.kaldiroglu.composite.bom.solution)\nCost, weight and part counts answered identically for a part and a product
+title THE SOLUTION — bill of materials WITH Composite\n(package dev.kaldiroglu.dp.structural.composite.bom.solution)\nCost, weight and part counts answered identically for a part and a product
 
 abstract class BomComponent {
   - partNumber : String
@@ -20,8 +20,10 @@ note right of BomComponent
 
   Only QUERIES live here.
   add / remove are declared on
-  Assembly — the safe variant of
-  GoF p. 168, chosen because the
+  Assembly — the safe side of GoF
+  implementation issue 4 (declaring the
+  child management operations, p. 167),
+  chosen because the
   many read-only clients never
   edit the structure.
 end note
@@ -63,9 +65,11 @@ note bottom of Assembly
   totalCost() = assemblyCost
              + Σ line.extendedCost()
 
-  Caches the roll-up (GoF p. 169) and
-  therefore needs parent references
-  (GoF p. 167) to invalidate upwards.
+  Caches the roll-up (GoF issue 7, caching
+  to improve performance, p. 169) and
+  therefore needs parent references (GoF
+  issue 1, explicit parent references,
+  p. 166) to invalidate upwards.
 end note
 
 class Service {
@@ -96,7 +100,8 @@ class BomLine <<record>> {
 note left of BomLine
   The quantity lives on the EDGE,
   so one sub-assembly object can be
-  shared by many parents (GoF p. 167).
+  shared by many parents (GoF issue 2,
+  sharing components, p. 166).
 end note
 
 class Money <<record>> {

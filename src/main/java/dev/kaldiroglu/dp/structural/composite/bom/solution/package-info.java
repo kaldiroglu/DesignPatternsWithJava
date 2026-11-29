@@ -9,10 +9,10 @@
  * <table border="1">
  *   <caption>Pattern roles</caption>
  *   <tr><th>Role</th><th>Class</th></tr>
- *   <tr><td>Component</td><td>{@link dev.kaldiroglu.composite.bom.solution.BomComponent}</td></tr>
- *   <tr><td>Leaf</td><td>{@link dev.kaldiroglu.composite.bom.solution.Part},
- *       {@link dev.kaldiroglu.composite.bom.solution.Service}</td></tr>
- *   <tr><td>Composite</td><td>{@link dev.kaldiroglu.composite.bom.solution.Assembly}</td></tr>
+ *   <tr><td>Component</td><td>{@link dev.kaldiroglu.dp.structural.composite.bom.solution.BomComponent}</td></tr>
+ *   <tr><td>Leaf</td><td>{@link dev.kaldiroglu.dp.structural.composite.bom.solution.Part},
+ *       {@link dev.kaldiroglu.dp.structural.composite.bom.solution.Service}</td></tr>
+ *   <tr><td>Composite</td><td>{@link dev.kaldiroglu.dp.structural.composite.bom.solution.Assembly}</td></tr>
  *   <tr><td>Client</td><td>{@link dev.kaldiroglu.dp.structural.composite.bom.solution.RollUpsMain}</td></tr>
  * </table>
  *
@@ -24,16 +24,18 @@
  *   <tr><td>The recursion is written three times, in the clients</td>
  *       <td>The recursion is written once, in {@code Assembly}</td></tr>
  *   <tr><td>Two child collections</td>
- *       <td>One collection of {@link dev.kaldiroglu.composite.bom.solution.BomLine}</td></tr>
+ *       <td>One collection of {@link dev.kaldiroglu.dp.structural.composite.bom.solution.BomLine}</td></tr>
  *   <tr><td>32 spokes are 32 list entries; two wheels are two objects</td>
  *       <td>Quantity lives on the edge: 13 list entries, one wheel object</td></tr>
  *   <tr><td>A new kind of item breaks every client</td>
- *       <td>{@link dev.kaldiroglu.composite.bom.solution.Service} was added and nothing else changed</td></tr>
+ *       <td>{@link dev.kaldiroglu.dp.structural.composite.bom.solution.Service} was added and nothing else changed</td></tr>
  * </table>
  *
  * <p>The design decisions — quantity on the edge, cached roll-ups, parent
  * references, the run-time cycle check, and why the child operations are declared
- * on {@code Assembly} rather than on {@code BomComponent} — are argued in
- * {@code Composite - Problem and Solution.md}.</p>
+ * on {@code Assembly} rather than on {@code BomComponent} — are explained in the
+ * javadoc of {@link dev.kaldiroglu.dp.structural.composite.bom.solution.Assembly},
+ * {@link dev.kaldiroglu.dp.structural.composite.bom.solution.BomLine} and
+ * {@link dev.kaldiroglu.dp.structural.composite.bom.solution.BomComponent}.</p>
  */
 package dev.kaldiroglu.dp.structural.composite.bom.solution;

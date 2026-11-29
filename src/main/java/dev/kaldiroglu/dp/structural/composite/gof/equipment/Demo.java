@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.composite.gof.equipment;
 
 /**
- * Client of the equipment Composite — the assembly code of GoF p. 173.
+ * Client of the equipment Composite — the assembly code of GoF p. 172.
  *
  * <p>The book's client is reproduced almost line for line:</p>
  *

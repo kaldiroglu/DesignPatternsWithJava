@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Unit tests for the equipment example of GoF pp. 170–173.
+ * Unit tests for the equipment example of GoF pp. 170–172.
  *
  * <p>The fixture is the book's own assembly: a cabinet holding a chassis, which
  * holds a bus with one card plus a floppy disk.</p>

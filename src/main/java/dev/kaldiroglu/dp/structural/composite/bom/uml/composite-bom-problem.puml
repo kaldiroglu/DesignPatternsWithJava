@@ -1,6 +1,6 @@
 @startuml Composite-BOM-Problem
 skinparam classAttributeIconSize 0
-title THE PROBLEM — bill of materials WITHOUT Composite\n(package dev.kaldiroglu.composite.bom.problem)\nNo common type, so the clients carry the recursion
+title THE PROBLEM — bill of materials WITHOUT Composite\n(package dev.kaldiroglu.dp.structural.composite.bom.problem)\nNo common type, so the clients carry the recursion
 
 package "problem — the naive design" {
 

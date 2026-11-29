@@ -20,13 +20,16 @@ import java.util.function.Predicate;
  *
  * <p><b>The element operations</b> — {@link #rename}, {@link #save()}, {@link #delete()},
  * {@link #copy()} and {@link #move}. These act on one element and are on the Component
- * because every element needs them, not because they aggregate anything. Worth naming: a
- * Component interface grows, and GoF list "can make your design overly general" among this
- * solution's liabilities.</p>
+ * because every element needs them, not because they aggregate anything.</p>
+ *
+ * <p>A {@link Directory} accepts any {@code Storage}, so the types cannot restrict what a
+ * directory holds. GoF list this among the pattern's liabilities (p. 166): Composite "can
+ * make your design overly general", and "you can't rely on the type system to enforce those
+ * constraints for you."</p>
  *
  * <p>Child management lives on {@link StorageContainer}, not here — the <strong>safe</strong>
- * side of GoF's implementation issue 4 (Declaring the child management operations,
- * p. 168), the same choice {@code composite.graphic} makes.</p>
+ * side of GoF's implementation issue 4 (declaring the child management operations,
+ * p. 167), the same choice {@code composite.graphic} makes.</p>
  */
 public interface Storage {
 

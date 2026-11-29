@@ -84,8 +84,9 @@ end note
 
 note bottom of Storage
   <b>Roll-ups</b> aggregate; <b>element operations</b>
-  do not. A Component interface grows —
-  GoF list "overly general" as a liability.
+  do not. Directory accepts any Storage,
+  so the types cannot restrict what it holds:
+  GoF's "overly general" liability (p. 166).
 end note
 
 note right of Link
@@ -95,8 +96,9 @@ note right of Link
 end note
 
 note bottom of File
-  <b>cachedSize</b> + <b>invalidate()</b> are GoF
-  implementation issue 8. A change
+  Directory's <b>cachedSize</b> + <b>invalidate()</b>
+  are GoF implementation issue 7 (caching
+  to improve performance). A change
   invalidates its ancestors <b>upward</b> —
   which is what the parent reference is for.
 end note

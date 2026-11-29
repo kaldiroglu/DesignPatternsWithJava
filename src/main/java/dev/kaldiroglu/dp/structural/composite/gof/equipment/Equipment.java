@@ -17,7 +17,7 @@ import java.util.Iterator;
  * {@link #discountPrice()}, the child operations {@link #add(Equipment)} /
  * {@link #remove(Equipment)}, and {@code CreateIterator} — expressed in Java by
  * implementing {@link Iterable}, which is the language's own Iterator solution
- * (GoF, p. 257; see the "Related Patterns" note that Iterator is used to
+ * (GoF, p. 257; see the "Related Patterns" note on p. 173 that Iterator is used to
  * traverse composites).</p>
  */
 public abstract class Equipment implements Iterable<Equipment> {
@@ -42,7 +42,8 @@ public abstract class Equipment implements Iterable<Equipment> {
     /** The price actually charged, after the applicable discount. */
     public abstract Currency discountPrice();
 
-    // --- Child management, declared in the Component (GoF, p. 168) -----------
+    // --- Child management, declared in the Component: GoF implementation issue 4
+    //     (declaring the child management operations, p. 167) ---------------
 
     /**
      * Adds a piece of equipment to this assembly.
