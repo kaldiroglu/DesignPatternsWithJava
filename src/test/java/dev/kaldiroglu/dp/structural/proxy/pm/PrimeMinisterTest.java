@@ -18,9 +18,12 @@ class PrimeMinisterTest {
 
     private static final String REAL = "the bridge on the coast road is closed";
     private static final String FAVOR = "my cousin needs a job at the ministry";
+    // FAVOR names both a job and a cousin, so each rule is tested once on its own.
+    private static final String JOB_ONLY = "please find my son a job";
+    private static final String COUSIN_ONLY = "my cousin wants to meet you";
 
     @Test
-    @DisplayName("stage 1 — the PM screens his own calls, and hears every one of them")
+    @DisplayName("stage 1 — the PM screens her own calls, and hears every one of them")
     void stageOne() {
         var pm = new dev.kaldiroglu.dp.structural.proxy.pm.pm1.PM();
         var citizen = new dev.kaldiroglu.dp.structural.proxy.pm.pm1.Citizen("Ayse", pm);
@@ -28,8 +31,8 @@ class PrimeMinisterTest {
         citizen.tellProblem(REAL);
         citizen.tellProblem(FAVOR);
 
-        assertEquals(2, pm.problemsHeard(), "both calls reached him");
-        assertEquals(1, pm.problemsResolved(), "and he screened them himself");
+        assertEquals(2, pm.problemsHeard(), "both calls reached her");
+        assertEquals(1, pm.problemsResolved(), "and she screened them herself");
     }
 
     @Test
@@ -44,7 +47,7 @@ class PrimeMinisterTest {
 
         assertEquals(2, proxy.callsScreened());
         assertEquals(1, proxy.callsPassedOn());
-        assertEquals(1, pm.problemsHeard(), "one call never reached him");
+        assertEquals(1, pm.problemsHeard(), "one call never reached her");
 
         // The defect of this stage, in the type system: the two classes are unrelated, so
         // Citizen's field had to change from PM to Proxy.
@@ -79,6 +82,52 @@ class PrimeMinisterTest {
                         dev.kaldiroglu.dp.structural.proxy.pm.pm3.Citizen.class.getDeclaredFields())
                 .filter(f -> f.getName().equals("pm")).findFirst().orElseThrow();
         assertSame(dev.kaldiroglu.dp.structural.proxy.pm.pm3.PM.class, field.getType());
+    }
+
+    @Test
+    @DisplayName("pm3: a request about a job alone is refused")
+    void stageThreeRefusesAJob() {
+        var real = new dev.kaldiroglu.dp.structural.proxy.pm.pm3.RealPM();
+        var proxy = new dev.kaldiroglu.dp.structural.proxy.pm.pm3.ProxyPM(real);
+
+        proxy.listen(JOB_ONLY);
+
+        assertEquals(1, proxy.callsRefused());
+        assertEquals(0, real.problemsHeard(), "the request never reached her");
+    }
+
+    @Test
+    @DisplayName("pm3: a request about a cousin alone is refused")
+    void stageThreeRefusesACousin() {
+        var real = new dev.kaldiroglu.dp.structural.proxy.pm.pm3.RealPM();
+        var proxy = new dev.kaldiroglu.dp.structural.proxy.pm.pm3.ProxyPM(real);
+
+        proxy.listen(COUSIN_ONLY);
+
+        assertEquals(1, proxy.callsRefused());
+        assertEquals(0, real.problemsHeard(), "the request never reached her");
+    }
+
+    @Test
+    @DisplayName("pm4: a request about a job alone is refused, and the PM is not created")
+    void stageFourRefusesAJob() {
+        var proxy = new dev.kaldiroglu.dp.structural.proxy.pm.pm4.ProxyPM();
+
+        proxy.listen(JOB_ONLY);
+
+        assertEquals(1, proxy.callsRefused());
+        assertFalse(proxy.realPMCreated());
+    }
+
+    @Test
+    @DisplayName("pm4: a request about a cousin alone is refused, and the PM is not created")
+    void stageFourRefusesACousin() {
+        var proxy = new dev.kaldiroglu.dp.structural.proxy.pm.pm4.ProxyPM();
+
+        proxy.listen(COUSIN_ONLY);
+
+        assertEquals(1, proxy.callsRefused());
+        assertFalse(proxy.realPMCreated());
     }
 
     @Test

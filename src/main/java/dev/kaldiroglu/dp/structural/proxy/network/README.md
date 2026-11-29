@@ -32,6 +32,6 @@ the gateway directly with the forbidden request and it succeeds — which is the
 ## Run it with
 
 ```bash
-mvn -o test -Dtest=NetworkProxyTest       # 7 tests
+mvn -o test -Dtest=NetworkProxyTest       # 8 tests
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.network.Main
 ```

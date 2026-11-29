@@ -17,14 +17,17 @@ public class Main {
                 link.roundTrips(), link.elapsedMillis());
 
         // The code below is ordinary, sensible, and would be free against a local object.
+        // It gets a link of its own, so the counts below are the basket's alone.
+        Link basketLink = new Link(120);
+        InventoryService basketInventory = new RemoteInventoryProxy(warehouse, basketLink, 3);
         List<String> basket = List.of("SKU-100", "SKU-200", "SKU-300",
                                       "SKU-100", "SKU-200", "SKU-300");
         int total = 0;
         for (String sku : basket) {
-            total += inventory.stockOf(sku);
+            total += basketInventory.stockOf(sku);
         }
         System.out.printf("a six-line basket: %d round trips, %d ms total%n",
-                link.roundTrips(), link.elapsedMillis());
+                basketLink.roundTrips(), basketLink.elapsedMillis());
         System.out.println("""
 
                 Nothing in InventoryService warned that a loop costs a round trip

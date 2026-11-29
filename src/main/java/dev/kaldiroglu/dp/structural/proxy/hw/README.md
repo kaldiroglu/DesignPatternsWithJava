@@ -52,8 +52,8 @@ finished with it*.
 A university buys three seats of an expensive application. Five students want to work.
 A program has to find a free seat before it launches anything.
 
-**Why this one is worth doing last:** a single class ends up being **three of GoF's five
-kinds at once**, and naming all three is the exercise.
+**Why this one is worth doing last:** a single class ends up being **three of the four
+kinds GoF name, at once**, and naming all three is the exercise.
 
 | Kind | What it does here |
 |---|---|
@@ -76,10 +76,10 @@ student's code names `Application`, which mentions no licence anywhere.
 ## Run it with
 
 ```bash
-mvn -o test -Dtest='CachingProxyTest,RemoteProxyTest,SmartReferenceTest,LicenceProxyTest'    # 19 tests
+mvn -o test -Dtest='CachingProxyTest,RemoteProxyTest,SmartReferenceTest,LicenceProxyTest'    # 30 tests
 
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.pricing.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.remote.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.vault.Main
-mvn -q exec:java -Dexec.mainClass=dev.kaldiroglu.dp.structural.proxy.hw.licence.Main
+java -cp target/classes dev.kaldiroglu.dp.structural.proxy.hw.licence.Main
 ```

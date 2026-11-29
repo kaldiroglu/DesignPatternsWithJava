@@ -73,6 +73,24 @@ class RemoteProxyTest {
     }
 
     @Test
+    @DisplayName("Main counts the basket's round trips on their own, not added to the first call's")
+    void mainCountsEachScenarioOnItsOwn() {
+        var out = new java.io.ByteArrayOutputStream();
+        var original = System.out;
+        System.setOut(new java.io.PrintStream(out));
+        try {
+            Main.main(new String[0]);
+        } finally {
+            System.setOut(original);
+        }
+        String printed = out.toString();
+
+        assertTrue(printed.contains("one call: 1 round trip, 120 ms"), printed);
+        assertTrue(printed.contains("a six-line basket: 6 round trips, 720 ms total"), printed);
+        assertTrue(printed.contains("3 round trips to answer one question"), printed);
+    }
+
+    @Test
     @DisplayName("the interface admits none of this")
     void theInterfaceIsSilent() throws Exception {
         var method = InventoryService.class.getDeclaredMethod("stockOf", String.class);

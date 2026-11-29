@@ -3,8 +3,8 @@ package dev.kaldiroglu.dp.structural.proxy.hw.remote;
 import java.util.Objects;
 
 /**
- * A <em>remote proxy</em> — GoF's first named kind (p. 208): "a local representative for an
- * object in a different address space".
+ * A <em>remote proxy</em> — GoF's first named kind (Applicability, p. 208): "a local
+ * representative for an object in a different address space".
  * <p>
  * It implements {@link InventoryService}, so a caller cannot tell that the warehouse is on
  * another machine. That is the benefit, and it is also the trap this exercise is about.

@@ -7,7 +7,8 @@
 package dev.kaldiroglu.dp.structural.proxy.network;
 
 /**
- * The Proxy — a <em>protection proxy</em> (GoF, p. 208), which is to say a firewall.
+ * The Proxy — a <em>protection proxy</em> (GoF, Applicability, pp. 208–209), which is to say
+ * a firewall.
  * <p>
  * It implements {@link Network} and holds a {@link Network}, so it is substitutable for the
  * real gateway. Every request is logged, then checked, and only then forwarded. A refused

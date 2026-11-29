@@ -14,6 +14,7 @@ class LicenceProxy <<Proxy>> {
   - user : String
   - real : Application
   + launch()
+  + open(document)
   + close()
   + hasLicence() : boolean
 }
@@ -21,6 +22,7 @@ class LicenceProxy <<Proxy>> {
 class VlsiDesigner <<RealSubject>> {
   + launch()
   + open(document)
+  + close()
 }
 
 class LicenceServer {
@@ -31,7 +33,7 @@ class LicenceServer {
   + release(user) : String
 }
 
-class Student
+class Main <<Client>>
 
 Application <|.. LicenceProxy
 Application <|.. VlsiDesigner
@@ -45,17 +47,17 @@ note bottom of LicenceProxy
 end note
 
 note bottom of VlsiDesigner
-  Holds <b>no reference</b> to LicenceServer.
+  Holds no reference to LicenceServer.
   The university can buy more seats
   without recompiling it.
 end note
 
-note top of Student
-  Names <b>Application</b>, and nothing
-  on that interface mentions a licence.
+note top of Main
+  One LicenceProxy for each of five
+  students, sharing three seats.
 end note
 
-Student -[norank]-> Application
+Main -right-> "5" LicenceProxy : "sessions"
 LicenceProxy -[norank]-> "0..1" VlsiDesigner : "built only once a seat is granted"
 LicenceProxy -[norank]-> LicenceServer : "asks"
 Application -[hidden]- LicenceProxy

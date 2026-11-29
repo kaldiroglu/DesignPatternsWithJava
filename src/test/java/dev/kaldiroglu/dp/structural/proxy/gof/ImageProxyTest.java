@@ -3,6 +3,8 @@ package dev.kaldiroglu.dp.structural.proxy.gof;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Map;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -64,6 +66,27 @@ class ImageProxyTest {
         for (ImageProxy image : images) {
             assertFalse(image.isImageLoaded(), "twenty images, none of them read from disk");
         }
+    }
+
+    @Test
+    @DisplayName("every image is drawn at the size the page was laid out with")
+    void drawnExtentEqualsLaidOutExtent() {
+        // The files and stored extents Demo puts in its document.
+        Map<String, Extent> document = Map.of(
+                "diagram.png", new Extent(800, 600),
+                "photo.png", new Extent(1024, 768));
+
+        document.forEach((fileName, stored) -> {
+            ImageProxy proxy = new ImageProxy(fileName, stored);
+            Extent laidOut = proxy.getExtent();
+
+            proxy.draw(new Point(0, 0));
+
+            assertEquals(laidOut, new Image(fileName).getExtent(),
+                    fileName + ": the real image has the size the layout used");
+            assertEquals(laidOut, proxy.getExtent(),
+                    fileName + ": loading the image did not change the proxy's extent");
+        });
     }
 
     @Test

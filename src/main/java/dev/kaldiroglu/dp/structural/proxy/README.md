@@ -36,6 +36,10 @@ decorator does that.
 ## Run it with
 
 ```bash
-mvn -o test -Dtest='PrimeMinisterTest,NetworkProxyTest,ImageProxyTest,CachingProxyTest,RemoteProxyTest,SmartReferenceTest'
-python3 tools/make_package_diagrams.py
+mvn -o test -Dtest='dev.kaldiroglu.dp.structural.proxy.pm.PrimeMinisterTest,NetworkProxyTest,ImageProxyTest,CachingProxyTest,RemoteProxyTest,SmartReferenceTest,LicenceProxyTest'    # 60 tests
+
+# after editing a diagram: render it, then straighten any bent is-a lines
+plantuml -tsvg "src/main/java/dev/kaldiroglu/dp/structural/proxy/hw/licence/uml/Proxy - Licence (Homework) - Class Diagram.puml"
+plantuml -tpng "src/main/java/dev/kaldiroglu/dp/structural/proxy/hw/licence/uml/Proxy - Licence (Homework) - Class Diagram.puml"
+python3 scripts/redraw-diagrams.py
 ```

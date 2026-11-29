@@ -31,8 +31,8 @@ not know it does.
 
 ## Two proxy kinds in one object
 
-`ProxyPM` is a **protection proxy** (GoF, p. 208): it decides whether the real subject is
-called at all, and `findJob` is answered without ever forwarding. No decorator would do
+`ProxyPM` is a **protection proxy** (GoF, Applicability, pp. 208–209): it decides whether the
+real subject is called at all, and `findJob` is answered without ever forwarding. No decorator would do
 that — a decorator adds to what the subject does; this one may replace it entirely.
 
 In `pm3`, `PMSecretary` only delays creating the pair of objects, and it does that when a
@@ -43,7 +43,7 @@ forwards.
 ## Run it with
 
 ```bash
-mvn -o test -Dtest=PrimeMinisterTest      # 11 tests
+mvn -o test -Dtest=dev.kaldiroglu.dp.structural.proxy.pm.PrimeMinisterTest      # 16 tests
 
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.pm.pm1.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.proxy.pm.pm2.Main

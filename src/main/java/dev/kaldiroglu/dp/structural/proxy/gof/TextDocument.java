@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Client role of the Proxy solution (GoF, p. 207) — a small stand-in for the
- * book's document editor.
+ * Client of the Proxy solution — a small stand-in for the document editor in GoF's
+ * Motivation (p. 207). GoF's Sample Code names the class {@code TextDocument} (p. 215).
  *
  * <p>A document is a sequence of {@link Graphic}s. Laying out the page only
  * needs each graphic's {@link Extent}; drawing the page is what finally forces

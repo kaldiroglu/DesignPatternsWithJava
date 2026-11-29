@@ -1,8 +1,8 @@
 package dev.kaldiroglu.dp.structural.proxy.gof;
 
 /**
- * Runs the GoF page-207 scenario end to end so the laziness of the virtual
- * proxy is visible on the console.
+ * Runs the scenario of GoF's Motivation (p. 207) end to end so the laziness of the
+ * virtual proxy is visible on the console.
  */
 public final class Demo {
 

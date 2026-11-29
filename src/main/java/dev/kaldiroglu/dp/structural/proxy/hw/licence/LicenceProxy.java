@@ -5,9 +5,10 @@ package dev.kaldiroglu.dp.structural.proxy.hw.licence;
  * because each one is doing a different job here.
  *
  * <ul>
- *   <li><b>Protection.</b> {@link #launch()} refuses when every seat is taken. GoF, p. 208:
- *       "controls access to the original object... useful when objects should have
- *       different access rights."</li>
+ *   <li><b>Protection.</b> {@link #launch()} refuses when every seat is taken. GoF,
+ *       Applicability, p. 208: "A protection proxy controls access to the original object.
+ *       Protection proxies are useful when objects should have different access
+ *       rights."</li>
  *   <li><b>Virtual.</b> The real application is not built until a seat is granted, so a
  *       refused student costs nothing at all. Asserted: the launch counter does not move.</li>
  *   <li><b>Smart reference.</b> {@link #close()} does not close the application so much as

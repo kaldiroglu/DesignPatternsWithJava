@@ -6,7 +6,7 @@ import java.util.*;
  * The seats the university actually bought, and the queue for the next one.
  *
  * <p>Deliberately not a thread pool and deliberately not asleep anywhere: waiting is
- * modelled as a queue that a release drains, so the whole thing is testable without
+ * modeled as a queue that a release drains, so the whole thing is testable without
  * timing. A student who cannot get a seat is enqueued and promoted the moment somebody
  * closes theirs.</p>
  *

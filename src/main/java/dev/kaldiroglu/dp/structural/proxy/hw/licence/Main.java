@@ -1,5 +1,6 @@
 package dev.kaldiroglu.dp.structural.proxy.hw.licence;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -9,6 +10,9 @@ import java.util.List;
  * copies of the expensive application were actually created.</p>
  */
 public class Main {
+
+    private static final List<String> NUMBER_WORDS =
+            List.of("No", "One", "Two", "Three", "Four", "Five");
 
     public static void main(String[] args) {
         VlsiDesigner.resetLaunchCount();
@@ -28,6 +32,8 @@ public class Main {
             }
         }
 
+        long refused = Arrays.stream(sessions).filter(session -> !session.hasLicence()).count();
+
         System.out.println();
         System.out.println("Seats                    : " + server.seats());
         System.out.println("In use                   : " + server.inUse());
@@ -45,6 +51,7 @@ public class Main {
         System.out.println("  " + sessions[3].open("multiplier.vhd"));
         System.out.println();
         System.out.println("Applications created     : " + VlsiDesigner.launchCount());
-        System.out.println("Two students were refused, and neither cost a single object.");
+        System.out.println(NUMBER_WORDS.get((int) refused)
+                + " students were refused, and neither cost a single object.");
     }
 }

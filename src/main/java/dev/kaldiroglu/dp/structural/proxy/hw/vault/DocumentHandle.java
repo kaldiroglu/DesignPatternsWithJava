@@ -3,8 +3,8 @@ package dev.kaldiroglu.dp.structural.proxy.hw.vault;
 import java.util.Objects;
 
 /**
- * A <em>smart reference</em> — GoF's fourth kind (p. 208): "a replacement for a bare pointer
- * that performs additional actions when an object is accessed".
+ * A <em>smart reference</em> — GoF's fourth kind (Applicability, p. 209): "a replacement
+ * for a bare pointer that performs additional actions when an object is accessed".
  * <p>
  * GoF list three such actions and this class does all three:
  * <ul>

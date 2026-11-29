@@ -3,8 +3,8 @@ package dev.kaldiroglu.dp.structural.proxy.pm.pm3;
 import java.util.Objects;
 
 /**
- * The Proxy — a <em>protection proxy</em> in GoF's terms (p. 208): it controls access to the
- * real subject.
+ * The Proxy — a <em>protection proxy</em> in GoF's terms (Applicability, pp. 208–209): it
+ * controls access to the real subject.
  * <p>
  * It implements {@link PM}, which is what makes it substitutable, and holds a {@link PM},
  * which is what lets it forward. Being both is the solution, and it is the same shape as

@@ -1,7 +1,9 @@
 package dev.kaldiroglu.dp.structural.proxy.gof;
 
+import java.util.Map;
+
 /**
- * RealSubject role of the Proxy solution (GoF, p. 207).
+ * RealSubject role of the Proxy solution (GoF, Participants, p. 210).
  *
  * <p>The actual raster image. Constructing it is <em>expensive</em> because the
  * whole pixel buffer has to be read from disk, so we want to defer creating it
@@ -9,6 +11,16 @@ package dev.kaldiroglu.dp.structural.proxy.gof;
  * {@link ImageProxy} provides.</p>
  */
 public class Image implements Graphic {
+
+    /**
+     * Stands in for the image files on disk: the width and height in each file's header.
+     * The document stores the same extent in its {@link ImageProxy}, so the page is drawn at
+     * the size it was laid out with.
+     */
+    private static final Map<String, Extent> FILES_ON_DISK = Map.of(
+            "diagram.png", new Extent(800, 600),
+            "photo.png", new Extent(1024, 768),
+            "map.png", new Extent(210, 297));
 
     private final String fileName;
     private Extent extent;
@@ -27,7 +39,11 @@ public class Image implements Graphic {
     }
 
     private Extent readExtentFromFile() {
-        return new Extent(800, 600);
+        Extent header = FILES_ON_DISK.get(fileName);
+        if (header == null) {
+            throw new IllegalArgumentException("no such image file: " + fileName);
+        }
+        return header;
     }
 
     @Override

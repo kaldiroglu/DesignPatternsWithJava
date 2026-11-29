@@ -4,6 +4,15 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -84,9 +93,38 @@ class NetworkProxyTest {
 
     @Test
     @DisplayName("nothing in this package is named in Turkish any more")
-    void identifiersAreEnglish() {
-        // It was YasakKardesimException, and its messages were Turkish too.
-        assertEquals("ForbiddenAccessException", ForbiddenAccessException.class.getSimpleName());
+    void identifiersAreEnglish() throws Exception {
+        // It was YasakKardesimException, and its messages were Turkish too. Every class,
+        // field and method name the package declares is read from the compiled classes.
+        List<String> names = new ArrayList<>();
+        for (Class<?> type : classesInThisPackage()) {
+            names.add(type.getSimpleName());
+            Arrays.stream(type.getDeclaredFields()).map(Field::getName).forEach(names::add);
+            Arrays.stream(type.getDeclaredMethods()).map(Method::getName).forEach(names::add);
+        }
+
+        assertTrue(names.contains("ForbiddenAccessException"), names.toString());
+        for (String name : names) {
+            assertTrue(name.chars().allMatch(c -> c < 128), "not ASCII: " + name);
+            for (String turkish : List.of("yasak", "kardes")) {
+                assertFalse(name.toLowerCase().contains(turkish), "a Turkish word: " + name);
+            }
+        }
+    }
+
+    /** The classes compiled from this package, found on the class path. */
+    private static List<Class<?>> classesInThisPackage() throws Exception {
+        String pkg = NetworkProxyTest.class.getPackageName();
+        Path main = Path.of(Network.class.getProtectionDomain().getCodeSource().getLocation().toURI())
+                .resolve(pkg.replace('.', '/'));
+        List<Class<?>> classes = new ArrayList<>();
+        try (Stream<Path> files = Files.list(main)) {
+            for (Path file : files.filter(f -> f.toString().endsWith(".class")).toList()) {
+                String simple = file.getFileName().toString().replace(".class", "");
+                classes.add(Class.forName(pkg + "." + simple));
+            }
+        }
+        return classes;
     }
 
     @Test

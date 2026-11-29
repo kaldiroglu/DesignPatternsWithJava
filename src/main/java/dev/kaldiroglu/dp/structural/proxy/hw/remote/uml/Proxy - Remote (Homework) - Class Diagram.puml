@@ -36,19 +36,19 @@ InventoryService <|.. RemoteInventoryProxy
 
 note right of InventoryService
   Says nothing about latency, failure
-  or timeouts. <b>That silence is the
-  exercise.</b>
+  or timeouts. That silence is the
+  exercise.
 end note
 
 note bottom of Link
-  Failures are <b>scripted</b>, latency is
+  Failures are scripted, latency is
   counted rather than slept — so every
   run and every test agrees.
 end note
 
 note as N1
-  A six-line basket becomes <b>6 round trips
-  and 720 ms</b>. The proxy did its job
+  A six-line basket becomes 6 round trips
+  and 720 ms. The proxy did its job
   perfectly — it made a remote object look
   local — and that is exactly how the
   mistake gets made.

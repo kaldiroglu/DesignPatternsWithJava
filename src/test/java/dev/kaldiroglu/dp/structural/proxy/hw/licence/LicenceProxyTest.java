@@ -144,6 +144,25 @@ class LicenceProxyTest {
         assertEquals(2, server.available());
     }
 
+    @Test
+    @DisplayName("Main counts the refused students from the sessions it holds")
+    void mainCountsTheRefusals() {
+        var out = new java.io.ByteArrayOutputStream();
+        var original = System.out;
+        System.setOut(new java.io.PrintStream(out));
+        try {
+            Main.main(new String[0]);
+        } finally {
+            System.setOut(original);
+        }
+        String printed = out.toString();
+
+        long refusals = printed.lines().filter(line -> line.contains(": refused — ")).count();
+        assertEquals(2, refusals, printed);
+        assertTrue(printed.contains("Two students were refused, and neither cost a single object."),
+                printed);
+    }
+
     // ------------------------------------------------------------------ the solution
 
     @Test
