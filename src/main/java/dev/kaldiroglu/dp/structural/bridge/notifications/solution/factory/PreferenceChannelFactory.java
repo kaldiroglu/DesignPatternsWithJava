@@ -19,7 +19,8 @@ import java.util.Map;
  * design where the channel is a base class, this method cannot exist: you cannot choose a
  * superclass at run time.
  * <p>
- * The channels are built once and shared, which is GoF's implementation issue 3 in its
+ * The channels are built once and shared, which is GoF implementation issue 3 (sharing
+ * implementors) in its
  * simplest form — see {@code solution.shared} for what that costs when a channel holds
  * state.
  */

@@ -10,8 +10,8 @@ import dev.kaldiroglu.dp.structural.bridge.notifications.domain.Recipient;
  * the abstraction's business, and if they appeared here the two hierarchies would have
  * grown back together.
  * <p>
- * GoF, p. 153: "The Implementor interface provides only primitive operations, and
- * Abstraction defines higher-level operations based on these primitives."
+ * GoF, p. 154: "Typically the Implementor interface provides only primitive operations,
+ * and Abstraction defines higher-level operations based on these primitives."
  */
 public interface NotificationChannel {
 

@@ -8,8 +8,9 @@ import java.util.List;
 /**
  * Runs the first variation: a factory decides which implementor a recipient gets.
  * <p>
- * GoF's implementation issue 2 (p. 155): "How, where, and when do you decide which
- * Implementor class to instantiate?"
+ * GoF implementation issue 2 (creating the right Implementor object), p. 155: "How, when,
+ * and where do you decide which Implementor class to instantiate when there's more than
+ * one?"
  */
 public final class PreferenceMain {
 

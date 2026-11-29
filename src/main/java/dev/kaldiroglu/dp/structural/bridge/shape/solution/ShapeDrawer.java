@@ -10,10 +10,10 @@ package dev.kaldiroglu.dp.structural.bridge.shape.solution;
  * grow a {@code drawTriangle}, and the two hierarchies would no longer be independent — which
  * is the only thing Bridge exists to buy.
  * <p>
- * GoF put it in one sentence on p. 154: the Implementor interface "doesn't have to correspond
- * exactly to Abstraction's interface; in fact the two interfaces can be quite different.
- * Typically the Implementor interface provides only primitive operations, and Abstraction
- * defines higher-level operations based on these primitives."
+ * GoF put it this way on p. 154, in the Participants entry for Implementor: "This interface
+ * doesn't have to correspond exactly to Abstraction's interface; in fact the two interfaces
+ * can be quite different. Typically the Implementor interface provides only primitive
+ * operations, and Abstraction defines higher-level operations based on these primitives."
  */
 public interface ShapeDrawer {
 

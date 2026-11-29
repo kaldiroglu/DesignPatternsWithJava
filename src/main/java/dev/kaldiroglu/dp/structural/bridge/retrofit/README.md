@@ -44,8 +44,10 @@ At two by two the counts are equal, four either way, and that is the last moment
 
 `RetrofitTest` asserts all of it, and counts the classes from the package rather than doing
 arithmetic on literals. It also asserts the thing that keeps this honest: `VendorClient` has
-exactly `name`, `open`, `pull`, `release` and **no `submit`** — an implementor that grows to
-mirror its abstraction is the failure GoF warn about on p. 154.
+exactly `name`, `open`, `pull`, `release` and **no `submit`**. An implementor that grows to
+mirror its abstraction loses what GoF's Participants entry for Implementor describes (p. 154):
+"Typically the Implementor interface provides only primitive operations, and Abstraction
+defines higher-level operations based on these primitives."
 
 ## The diagram
 

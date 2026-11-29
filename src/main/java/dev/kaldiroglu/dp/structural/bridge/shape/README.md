@@ -17,9 +17,9 @@ An earlier version of `ShapeDrawer` declared `drawCircle`, `eraseCircle`, `drawR
 `Triangle` then forces *every* drawer to grow a `drawTriangle`, and the two hierarchies are
 no longer independent, which is the only thing Bridge exists to buy.
 
-GoF settle it on p. 154:
+GoF settle it on p. 154, in the Participants entry for Implementor:
 
-> "The Implementor interface doesn't have to correspond exactly to Abstraction's interface;
+> "This interface doesn't have to correspond exactly to Abstraction's interface;
 > in fact the two interfaces can be quite different. Typically the Implementor interface
 > provides only primitive operations, and Abstraction defines higher-level operations based
 > on these primitives."
@@ -38,7 +38,7 @@ has a test that fails the day a shape name appears in the implementor interface 
 ## The detail worth stopping on
 
 MacOS draws arcs natively. XWindows has no arc call, so `XWindowsDrawer.drawArc` builds one
-out of **sixteen** line segments — GoF's Presentation Manager detail (p. 157) in a second
+out of **sixteen** line segments — GoF's Presentation Manager detail (p. 159) in a second
 domain. The same `Circle` object produces:
 
 ```
@@ -62,6 +62,6 @@ The circle never learns why, and must not have to.
 ```bash
 mvn -o test -Dtest=ShapeBridgeTest
 
-java -cp target/classes dev.kaldiroglu.dp.structural.bridge.shape.solutionn.Main
+java -cp target/classes dev.kaldiroglu.dp.structural.bridge.shape.solution.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.bridge.shape.problem.Main
 ```

@@ -22,7 +22,7 @@ public final class PMWindowImp implements WindowImp {
 
     @Override
     public void deviceRect(Canvas canvas, int x, int y, int width, int height) {
-        // PM draws a rectangle as a polyline of four points — GoF, p. 157.
+        // PM draws a rectangle as a polyline of four points — GoF, p. 159.
         journal.add("GpiBeginPath()");
         journal.add("GpiPolyLine(4 points)");
         journal.add("GpiEndPath()");

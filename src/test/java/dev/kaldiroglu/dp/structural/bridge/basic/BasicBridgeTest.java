@@ -69,4 +69,25 @@ class BasicBridgeTest {
         assertFalse(dev.kaldiroglu.dp.structural.bridge.basic.pattern.AnAbstractionImplementation.class
                 .getSimpleName().contains("Abstration"));
     }
+
+    @Test
+    @DisplayName("the problem run names the package that holds the pattern")
+    void theProblemRunNamesThePatternPackage() {
+        var lines = printedLines(() -> dev.kaldiroglu.dp.structural.bridge.basic.problem.Main.main(new String[0]));
+        assertTrue(lines.contains("A third implementation costs 2 more. basic.pattern would cost 1."));
+        assertEquals("dev.kaldiroglu.dp.structural.bridge.basic.pattern",
+                dev.kaldiroglu.dp.structural.bridge.basic.pattern.AnAbstraction.class.getPackageName());
+    }
+
+    private static java.util.List<String> printedLines(Runnable run) {
+        java.io.PrintStream original = System.out;
+        java.io.ByteArrayOutputStream captured = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(captured, true, java.nio.charset.StandardCharsets.UTF_8));
+        try {
+            run.run();
+        } finally {
+            System.setOut(original);
+        }
+        return captured.toString(java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+    }
 }

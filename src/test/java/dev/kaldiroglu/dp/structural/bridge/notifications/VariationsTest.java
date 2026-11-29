@@ -155,4 +155,24 @@ class VariationsTest {
             throw new AssertionError(e);
         }
     }
+
+    @Test
+    @DisplayName("shared: the run names the consequence the sharing illustrates")
+    void sharedRunNamesTheConsequence() {
+        var lines = printedLines(() -> dev.kaldiroglu.dp.structural.bridge.notifications.solution.shared.Main.main(new String[0]));
+        assertTrue(lines.contains("own. The sharing is invisible to whoever holds the notification, which"));
+        assertTrue(lines.contains("is GoF consequence 3 (hiding implementation details from clients)."));
+    }
+
+    private static java.util.List<String> printedLines(Runnable run) {
+        java.io.PrintStream original = System.out;
+        java.io.ByteArrayOutputStream captured = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(captured, true, java.nio.charset.StandardCharsets.UTF_8));
+        try {
+            run.run();
+        } finally {
+            System.setOut(original);
+        }
+        return captured.toString(java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+    }
 }

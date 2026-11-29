@@ -30,7 +30,7 @@ public final class Main {
 
         Display.section("what that cost");
         System.out.println("""
-                  Two window kinds, two platforms, and a leaf class for every pair.
+                  Three window kinds, two platforms, and a leaf class for every pair.
                   The X drawing code is written three times: in XWindow, XIconWindow
                   and XTransientWindow. Change how X draws a rectangle and you must
                   find all three - the compiler will not tell you which one you missed.

@@ -18,8 +18,10 @@ import dev.kaldiroglu.dp.structural.bridge.notifications.domain.Transports;
  *       an email class, and the SMS version will have to copy it;</li>
  *   <li>and a second channel is not a new class here, it is a new class <em>per kind</em>.</li>
  * </ul>
- * GoF put it plainly (p. 151): "it makes client code platform-dependent" and "makes it
- * hard to extend the abstraction and its implementation independently".
+ * GoF name it as the second drawback of inheritance (p. 152): "It makes client code
+ * platform-dependent." And on p. 151: "Inheritance binds an implementation to the
+ * abstraction permanently, which makes it difficult to modify, extend, and reuse
+ * abstractions and implementations independently."
  */
 public final class EmailBoundUrgentNotification extends EmailSender {
 

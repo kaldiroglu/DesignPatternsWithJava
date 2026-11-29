@@ -74,7 +74,7 @@ class PaymentDeskTest {
     }
 
     @Test
-    @DisplayName("four payment kinds and three providers are seven classes, not twelve")
+    @DisplayName("three payment kinds and three providers are six classes, not nine")
     void mPlusNNotMTimesN() {
         List<Class<?>> kinds = List.of(OneOffPayment.class, InstallmentPlan.class, Refund.class);
         List<Class<?>> impls = List.of(BankGateway.class, Wallet.class, CashDrawer.class);

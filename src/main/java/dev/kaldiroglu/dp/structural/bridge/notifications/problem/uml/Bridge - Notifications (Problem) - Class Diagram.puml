@@ -13,7 +13,8 @@ package "1 - one class, a switch on each axis" {
   note bottom of SwitchingNotifier
     3 kinds x 3 channels = <b>9 branches</b>, by hand.
     No edit touches one axis alone.
-    The 160-character SMS rule appears in 4 places —
+    The 160-character SMS rule is written in 2 of
+    the 3 SMS branches —
     and <b>sendDigest forgot it</b>, so SMS digests throw.
   end note
 }

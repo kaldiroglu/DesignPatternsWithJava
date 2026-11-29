@@ -59,15 +59,18 @@ The same `IconWindow` class, over two implementors:
 ## The detail worth stopping on
 
 `PMWindowImp.deviceRect` does not draw a rectangle — Presentation Manager has no such call,
-so it builds one from a polyline, exactly as GoF describe on p. 157. The implementor records
+so it builds one from a polyline, exactly as GoF describe on p. 159. The implementor records
 what it was asked to do, and `abstractionUsesPrimitivesOnly` asserts that an `IconWindow`
 produces **seven** PM calls and **three** X calls for the same drawing. The window never
 learns why.
 
-## What the tests establish — 14 tests
+## What the tests establish — 15 tests
 
 | Test | Count | Point |
 |---|---|---|
+| `WindowProblemTest` | 6 | Each platform draws its own way; a window kind is written once per platform; the platform is the class and cannot change; the X drawing code exists three times; kinds multiply platforms (6, then 9 or 8); the run prints "Three window kinds" and `3 window kinds x 2 platforms = 6 classes` |
+| `WindowSolutionTest` | 6 | One window kind on every platform and one platform under every kind; the implementor is swapped on a live window; the abstraction uses only primitives (seven PM calls, three X calls); a new platform is one class; a window needs an implementation |
+| `DesignComparisonTest` | 3 | Both designs draw the same icon window on X and on PM; nine types become six, and a third platform costs three classes against one |
 
 ## Run it with
 

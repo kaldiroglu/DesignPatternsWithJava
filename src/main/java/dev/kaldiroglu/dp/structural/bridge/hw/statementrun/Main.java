@@ -29,7 +29,7 @@ public class Main {
         System.out.println(new DunningLetter(new SpokenMedium(),
                 "Bora Yilmaz", "4417", "25,450.00", 34).render());
 
-        System.out.println("\n3 documents x 3 media = 6 classes, not 9.");
+        System.out.println("\n3 documents + 3 media = 6 classes, not 3 x 3 = 9.");
         System.out.println("A fourth medium is one class, and no document is touched.");
     }
 

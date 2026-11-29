@@ -13,7 +13,7 @@ them.** Each package has a runnable `Main` and a test class.
 | Package | Problem | What the code settles |
 |---|---|---|
 | `statementrun` | Three documents, three media, one of them a screen reader | Five primitives, every one of which a voice can answer |
-| `paymentdesk` | Four payment kinds over bank, wallet and cash | Cash collapses the two phases, and no caller branches |
+| `paymentdesk` | Three payment kinds (one-off, installment, refund) over bank, wallet and cash | Cash collapses the two phases, and no caller branches |
 | `routeplanner` | Three route kinds, then the vendor changes | A test that fails if a vendor type reaches the abstraction |
 
 ## 1 · `statementrun`
@@ -65,7 +65,7 @@ so `StepFreeRoute` picks a different journey — different answer, identical rou
 ## Run it with
 
 ```bash
-mvn -o test -Dtest='StatementRunTest,PaymentDeskTest,RoutePlannerTest'    # 16 tests
+mvn -o test -Dtest='StatementRunTest,PaymentDeskTest,RoutePlannerTest'    # 17 tests
 
 java -cp target/classes dev.kaldiroglu.dp.structural.bridge.hw.statementrun.Main
 java -cp target/classes dev.kaldiroglu.dp.structural.bridge.hw.paymentdesk.Main

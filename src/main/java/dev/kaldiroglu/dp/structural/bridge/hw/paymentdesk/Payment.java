@@ -7,7 +7,7 @@ import java.util.Objects;
 /**
  * The Abstraction: a kind of payment, over whatever provider it was handed.
  * <p>
- * Four payment kinds and three providers are seven classes, not twelve. Nothing below this
+ * Three payment kinds and three providers are six classes, not nine. Nothing below this
  * line mentions a bank, a wallet or a drawer.
  */
 public abstract class Payment {

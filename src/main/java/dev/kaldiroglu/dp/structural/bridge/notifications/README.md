@@ -74,13 +74,17 @@ email, 160 over SMS, 120 over push.**
 
 | Variation | GoF issue | What it answers |
 |---|---|---|
-| `solution/factory` | Implementation issue 2 (p. 155) | *Who* chooses the implementor — here, the recipient's stored preference, at run time |
-| `solution/shared` | Implementation issue 3 (p. 156) | One channel object serving many notifications, and what that costs in shared state |
+| `solution/factory` | GoF implementation issue 2 (creating the right Implementor object), p. 155 | *Who* chooses the implementor — here, the recipient's stored preference, at run time |
+| `solution/shared` | GoF implementation issue 3 (sharing implementors), p. 155 | One channel object serving many notifications, and what that costs in shared state |
 
-## What the tests establish — 27 tests
+## What the tests establish — 31 tests
 
 | Test | Count | Point |
 |---|---|---|
+| `ProblemTest` | 10 | The three naive designs work; the switch has nine branches and states the SMS rule in two of its three SMS branches, so the digest forgot it; a class per pair is the product of the axes; inheriting the channel makes twelve classes against nine and cannot follow the user's preference; all three put the same messages on the wire |
+| `ClassicBridgeTest` | 11 | Every kind over every channel from 3 + 3 classes; the retry lives in one place; the channel's limit is asked for; a channel without a subject gets one in the body; the channel is swapped on a live notification; a refined abstraction holds state and still knows nothing about channels; a digest keeps its messages after a failed send; a new channel or a new kind is one class; the class arithmetic is counted from the package; a notification needs a channel |
+| `VariationsTest` | 8 | The factory reaches each recipient on the channel they chose, chooses kind and channel independently, and takes a fourth channel without touching a kind; one shared channel serves many notifications over one connection, against three without sharing; the abstractions hold the same object; a pooled channel behaves like the one it wraps; the shared run prints `is GoF consequence 3 (hiding implementation details from clients).` |
+| `DesignComparisonTest` | 2 | All three designs send the same urgent email; a fourth channel is one class in the bridge, and every kind can use it |
 
 ## Run it with
 

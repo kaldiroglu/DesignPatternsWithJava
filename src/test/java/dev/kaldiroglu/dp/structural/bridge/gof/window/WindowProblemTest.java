@@ -73,4 +73,24 @@ class WindowProblemTest {
         // A fourth window kind is not one class either.
         assertEquals(8, (windowKinds + 1) * platforms);
     }
+
+    @Test
+    @DisplayName("the run counts three window kinds, and the class arithmetic that follows")
+    void theRunCountsThreeKinds() {
+        var lines = printedLines(() -> dev.kaldiroglu.dp.structural.bridge.gof.problem.Main.main(new String[0]));
+        assertTrue(lines.contains("Three window kinds, two platforms, and a leaf class for every pair."));
+        assertTrue(lines.contains("3 window kinds x 2 platforms = 6 classes"));
+    }
+
+    private static java.util.List<String> printedLines(Runnable run) {
+        java.io.PrintStream original = System.out;
+        java.io.ByteArrayOutputStream captured = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(captured, true, java.nio.charset.StandardCharsets.UTF_8));
+        try {
+            run.run();
+        } finally {
+            System.setOut(original);
+        }
+        return captured.toString(java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+    }
 }

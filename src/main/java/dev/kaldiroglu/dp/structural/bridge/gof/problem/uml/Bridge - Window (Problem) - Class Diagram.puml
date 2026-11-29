@@ -78,7 +78,7 @@ note as N1
      3 window kinds  x  2 platforms  =  6 classes
      a 3rd platform  ->  9        a 4th kind -> 8
 
-  And GoF's second objection (p. 151): the client
+  And GoF's second objection (p. 152): the client
   writes `new XIconWindow(..)`, so <b>client code
   becomes platform-dependent</b> — the platform is
   chosen when the code is compiled, not when the

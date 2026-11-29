@@ -74,4 +74,24 @@ class StatementRunTest {
                         .filter(f -> f.getName().equals("medium"))
                         .findFirst().orElseThrow().getType());
     }
+
+    @Test
+    @DisplayName("the run prints the sum of the axes, and the product it avoids")
+    void theRunPrintsTheArithmetic() {
+        var lines = printedLines(() -> Main.main(new String[0]));
+        assertTrue(lines.contains("3 documents + 3 media = 6 classes, not 3 x 3 = 9."));
+        assertTrue(lines.contains("A fourth medium is one class, and no document is touched."));
+    }
+
+    private static java.util.List<String> printedLines(Runnable run) {
+        java.io.PrintStream original = System.out;
+        java.io.ByteArrayOutputStream captured = new java.io.ByteArrayOutputStream();
+        System.setOut(new java.io.PrintStream(captured, true, java.nio.charset.StandardCharsets.UTF_8));
+        try {
+            run.run();
+        } finally {
+            System.setOut(original);
+        }
+        return captured.toString(java.nio.charset.StandardCharsets.UTF_8).lines().toList();
+    }
 }

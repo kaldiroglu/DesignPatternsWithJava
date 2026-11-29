@@ -8,8 +8,8 @@ import java.util.List;
 /**
  * Runs the second variation: one implementor object serving several abstractions.
  * <p>
- * GoF's implementation issue 3 (p. 156), which they answer in C++ with reference counting
- * inside a Handle/Body pair.
+ * GoF implementation issue 3 (sharing implementors), p. 155, which they answer in C++ with
+ * reference counting inside a Handle/Body pair.
  */
 public final class Main {
 
@@ -40,7 +40,7 @@ public final class Main {
                   A channel is expensive - an SMTP connection, an HTTP client, a vendor
                   session - and nothing in the pattern says each abstraction needs its
                   own. The sharing is invisible to whoever holds the notification, which
-                  is GoF's third consequence.
+                  is GoF consequence 3 (hiding implementation details from clients).
 
                   What it costs: the implementor now holds shared state. It has to be
                   thread-safe, its failures belong to everybody using it at once, and it
