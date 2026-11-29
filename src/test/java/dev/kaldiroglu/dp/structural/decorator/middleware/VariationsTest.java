@@ -151,4 +151,21 @@ class VariationsTest {
         assertEquals("1.00", first.quoteFor("SKU-1").amount().toString());
         assertEquals("2.00", second.quoteFor("SKU-1").amount().toString());
     }
+
+    @Test
+    @DisplayName("functional: the caching middleware uses an entry until just before the time limit, and not at the limit")
+    void cachingTimeLimitBoundary() {
+        ManualClock clock = Clock.manual();
+        SimulatedRemotePriceFeed supplier = SimulatedRemotePriceFeed.withDefaults(clock);
+        PriceFeed feed = PriceFeedMiddleware.caching(clock, TTL).apply(supplier);
+
+        feed.quoteFor(SKU);                     // a miss; the entry is stored now
+        clock.advance(TTL.minusNanos(1));
+        feed.quoteFor(SKU);                     // one nanosecond before the limit: a hit
+        assertEquals(1, supplier.callCount());
+
+        clock.advance(Duration.ofNanos(1));
+        feed.quoteFor(SKU);                     // exactly at the limit: a miss
+        assertEquals(2, supplier.callCount());
+    }
 }

@@ -11,7 +11,7 @@ import java.util.Objects;
  * <p>
  * Both patterns are present, doing different jobs — which is the point of GoF
  * implementation issue 4, <i>changing the skin of an object versus changing its guts</i>
- * (p. 180):
+ * (pp. 179–180):
  * <ul>
  *   <li><b>Decorator, the skin.</b> This class wraps a {@link VisualComponent}. The
  *       component is unaware of it, was not designed for it, and does not need to be.</li>

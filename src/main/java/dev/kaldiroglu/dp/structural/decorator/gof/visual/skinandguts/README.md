@@ -7,7 +7,7 @@ Created: 2026-08-10
 
 *For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev*
 
-*Design Patterns* asks, under Implementation issue 4 (p. 180), whether you are **changing
+*Design Patterns* asks, under Implementation issue 4 (pp. 179–180), whether you are **changing
 the skin of an object or changing its guts**. Decorator is the skin; Strategy is the guts.
 The question is usually presented as a choice between two patterns. This package shows the
 more useful case: both at once, on GoF's own border example, each solving the problem it is

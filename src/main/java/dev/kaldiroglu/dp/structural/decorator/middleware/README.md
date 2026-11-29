@@ -54,8 +54,11 @@ Nothing here is asserted where it can be measured:
 
 ## The Decorator designs (`solution`)
 
-**`classic`** — six classes, every concern, every order. Note how often each forwards —
-GoF's "*may optionally* perform additional operations" (p. 178) is doing real work:
+**`classic`** — six classes, every concern, every order. Note how often each forwards.
+GoF's Collaborations (p. 178) say a decorator forwards the request and "may optionally
+perform additional operations before and after forwarding the request". The word
+"optionally" is about the extra operations, not about forwarding. Two of these decorators
+go further than the book and change how often the request is forwarded:
 
 | Decorator | Forwards |
 |---|---|
@@ -79,10 +82,15 @@ listed = outermost, so the code reads in the direction a request travels.
 | `RateLimit(Cache(f))` against `Cache(RateLimit(f))` | 1 and 1 | **3 quota against 1** — the first burns a real quota three times faster |
 | `Caching(Retrying(f))` against `Retrying(Caching(f))` | 2 and 2 | **no difference** — failures are not cached, so reason per pair |
 
-## What the tests establish — 31 tests
+## What the tests establish — 40 tests
 
 | Test | Count | Point |
 |---|---|---|
+| `ProblemTest` | 12 | The copied call sites work and have drifted; the reorder cache never hits; the flags work, change what the metrics mean, and let one quota slot buy three supplier calls; five boolean parameters, counted by reflection, give the 32 configurations `FlagsMain` prints; thirteen constructor parameters; the subclass chain works, its order is fixed, and `SubclassChainMain` prints 325 classes for the five concerns; a final vendor class cannot be subclassed, while copy-paste and flags still work on it |
+| `ClassicDecoratorTest` | 16 | Each decorator alone: logging, timing, retry (three cases), cache (hit and expiry, the time limit exactly, failures not cached), rate limit; decorators nest; a final class can be decorated; any supplier can be wrapped; logging inside and outside the cache; `VendorFeedMain` prints its figures; the decorated feed is a different object (GoF consequence 3, a decorator and its component aren't identical); a decorator needs a feed |
+| `OrderingTest` | 4 | Logging and retry, timing and cache, rate limit and cache in both orders, and cache and retry, where the order changes nothing |
+| `VariationsTest` | 6 | Classic, functional and fluent give the same calls, log lines and samples; the first middleware is the outermost; a lambda can be a decorator; the builder gives the hand-written chain; one caching middleware keeps one cache per feed, and uses an entry until just before the time limit |
+| `DesignComparisonTest` | 2 | All three designs give the same quote from the same supplier calls; a sixth concern doubles the flag configurations, and in the decorator design it is one new class, because no decorator refers to another |
 
 ## Run it with
 

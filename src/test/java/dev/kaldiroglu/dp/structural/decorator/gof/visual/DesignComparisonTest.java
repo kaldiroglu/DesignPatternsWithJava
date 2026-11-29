@@ -1,13 +1,17 @@
 package dev.kaldiroglu.dp.structural.decorator.gof.visual;
 
+import dev.kaldiroglu.dp.structural.decorator.DecoratorFacts;
 import dev.kaldiroglu.dp.structural.decorator.gof.visual.problem.BorderedScrolledTextView;
 import dev.kaldiroglu.dp.structural.decorator.gof.visual.problem.ScrolledBorderedTextView;
 import dev.kaldiroglu.dp.structural.decorator.gof.visual.solution.BorderDecorator;
+import dev.kaldiroglu.dp.structural.decorator.gof.visual.solution.Decorator;
 import dev.kaldiroglu.dp.structural.decorator.gof.visual.solution.ScrollDecorator;
 import dev.kaldiroglu.dp.structural.decorator.gof.visual.solution.TextView;
 import dev.kaldiroglu.dp.structural.decorator.gof.visual.solution.VisualComponent;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -44,18 +48,32 @@ class DesignComparisonTest {
     @Test
     @DisplayName("the difference is in what a third embellishment would cost")
     void costOfTheNextEmbellishment() {
-        // problem package: TextView, BorderedTextView, ScrolledTextView,
-        //                  BorderedScrolledTextView, ScrolledBorderedTextView = 5 classes
-        //                  for 2 embellishments. Adding a shadow needs 11 more.
-        // solution package: TextView, Decorator, BorderDecorator, ScrollDecorator
-        //                  = 4 classes. Adding a shadow needs exactly 1 more, and every
-        //                  combination and order of the three comes free.
-        int problemClassesForTwo = 5;
-        int solutionClassesForTwo = 4;
-        int problemClassesForThree = 16; // 1 + sum over k of 3!/(3-k)! = 1 + 3 + 6 + 6
-        int solutionClassesForThree = 5;
+        // problem package: the plain view and one subclass for each embellishment in each
+        // order. solution package: the plain view, the abstract Decorator and one decorator
+        // for each embellishment, whatever the order.
+        List<Class<?>> problemClasses = classesIn("problem");
+        List<Class<?>> solutionClasses = classesIn("solution");
+        long decorators = solutionClasses.stream()
+                .filter(type -> type.getSuperclass() == Decorator.class)
+                .count();
 
-        assertEquals(11, problemClassesForThree - problemClassesForTwo);
-        assertEquals(1, solutionClassesForThree - solutionClassesForTwo);
+        assertEquals(5, problemClasses.size());
+        assertEquals(4, solutionClasses.size());
+        assertEquals(2, decorators);
+
+        // A third embellishment: every order of every selection of three, against one new
+        // decorator class.
+        int problemClassesForThree = 1 + 3 + 3 * 2 + 3 * 2 * 1;
+        assertEquals(11, problemClassesForThree - problemClasses.size());
+        assertEquals(2 + decorators, solutionClasses.size());
+    }
+
+    /** The classes of a package, without interfaces and without the runnable Main. */
+    private static List<Class<?>> classesIn(String subpackage) {
+        return DecoratorFacts.typesIn("dev.kaldiroglu.dp.structural.decorator.gof.visual." + subpackage)
+                .stream()
+                .filter(type -> !type.isInterface())
+                .filter(type -> !type.getSimpleName().endsWith("Main"))
+                .toList();
     }
 }

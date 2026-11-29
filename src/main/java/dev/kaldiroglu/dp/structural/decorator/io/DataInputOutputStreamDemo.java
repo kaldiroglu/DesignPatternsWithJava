@@ -9,8 +9,9 @@ import java.util.zip.GZIPOutputStream;
 /**
  * The Decorator solution as the Java library itself uses it.
  * <p>
- * The GoF name {@code java.io} as a known use, and it is the clearest one a Java developer
- * already has on disk. The four roles map onto classes everyone has used:
+ * GoF do not name {@code java.io}; the book is older than Java. The {@code java.io} streams
+ * have the same structure as GoF's own stream example (Known Uses, pp. 183–184), and they are
+ * the clearest known use a Java developer already has on disk. The four roles map onto classes everyone has used:
  * <table border="1">
  *   <caption>The solution's roles in java.io</caption>
  *   <tr><th>GoF role</th><th>java.io</th></tr>

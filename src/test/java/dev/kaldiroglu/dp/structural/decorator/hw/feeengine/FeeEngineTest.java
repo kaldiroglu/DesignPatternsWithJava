@@ -54,6 +54,19 @@ class FeeEngineTest {
     }
 
     @Test
+    @DisplayName("with a percentage discount, rounding at each step can still move the total by one kuruş")
+    void roundingCanSeparateTheTwoOrders() {
+        Charge basket = new BasketTotal("0.05");
+        BigDecimal outside = new ValueAddedTax(new PromotionalDiscount(basket, "10"), "20").amount();
+        BigDecimal inside = new PromotionalDiscount(new ValueAddedTax(basket, "20"), "10").amount();
+
+        // 0.05 x 0.90 = 0.045, rounded half up to 0.05, then x 1.20 = 0.06.
+        // 0.05 x 1.20 = 0.06, then x 0.90 = 0.054, rounded to 0.05.
+        assertEquals(new BigDecimal("0.06"), outside);
+        assertEquals(new BigDecimal("0.05"), inside);
+    }
+
+    @Test
     @DisplayName("money is kept to two places, half up, at every step")
     void everyStepIsRounded() {
         assertEquals(2, new PlatformFee(new BasketTotal("0.01"), "8").amount().scale());

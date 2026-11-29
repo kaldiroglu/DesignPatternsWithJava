@@ -14,8 +14,9 @@ import java.util.Objects;
  * between a hierarchy that has to anticipate every combination and a chain that is built
  * when the program runs.
  * <p>
- * GoF's implementation issue 2 (p. 179) notes that the abstract decorator can be omitted
- * when there is only one responsibility to add. There are five here, so it earns its keep.
+ * GoF implementation issue 2 (omitting the abstract Decorator class, p. 179) says the
+ * abstract decorator is not needed when there is only one responsibility to add. There are
+ * five here, so it earns its keep.
  */
 public abstract class PriceFeedDecorator implements PriceFeed {
 

@@ -16,9 +16,10 @@ import java.util.List;
  * changes. Granting, revoking and expiry are list operations; the chain is derived, cheap, and
  * thrown away. It is also, deliberately, a {@link Combatant} itself, so callers cannot tell.
  * <p>
- * This is GoF's Consequence 1 read carefully. The book says responsibilities can be "added and
- * removed at run-time simply by attaching and detaching them" — and attaching really is
- * simple. Detaching costs you this class.
+ * This is GoF consequence 1 (more flexibility than static inheritance, p. 178), read
+ * carefully. The book says responsibilities can be "added and removed at run-time simply by
+ * attaching and detaching them" — and attaching really is simple. Detaching costs you this
+ * class.
  */
 public final class EffectStack implements Combatant {
 
@@ -55,8 +56,9 @@ public final class EffectStack implements Combatant {
      * Builds the chain from the parts, outermost last.
      * <p>
      * A fresh set of objects every call. That is the price of being able to revoke, and it is
-     * only affordable because decorators are small and stateless — which is exactly the shape
-     * GoF's implementation notes recommend keeping them.
+     * only affordable because these decorators are small and hold no state of their own. GoF
+     * implementation issue 3 (keeping Component classes lightweight, p. 179) is about the
+     * same cost from the other side: whatever the Component carries, every decorator carries.
      */
     public Combatant chain() {
         Combatant combatant = base;

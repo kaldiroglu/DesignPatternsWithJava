@@ -6,7 +6,7 @@ import dev.kaldiroglu.dp.structural.decorator.gof.visual.TextLayout;
 import java.util.List;
 
 /**
- * A view that displays text — the starting point of GoF's Motivation (p. 175).
+ * A view that displays text — the starting point of GoF's Motivation (p. 176).
  * <p>
  * In this package embellishments are added the obvious way: <em>by subclassing</em>.
  * Every subclass in this package inherits from this one, which is exactly what makes

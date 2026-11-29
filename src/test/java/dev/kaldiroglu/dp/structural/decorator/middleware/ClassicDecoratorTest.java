@@ -97,6 +97,25 @@ class ClassicDecoratorTest {
     }
 
     @Test
+    @DisplayName("cache: an entry is used until just before the time limit, and not at the limit")
+    void cacheTimeLimitBoundary() {
+        CachingPriceFeed feed = new CachingPriceFeed(supplier, clock, TTL);
+
+        feed.quoteFor(SKU);                     // a miss; the entry is stored now
+        clock.advance(TTL.minusNanos(1));
+        feed.quoteFor(SKU);                     // one nanosecond before the limit: a hit
+        assertEquals(1, supplier.callCount());
+        assertEquals(1, feed.hits());
+        assertEquals(1, feed.misses());
+
+        clock.advance(Duration.ofNanos(1));
+        feed.quoteFor(SKU);                     // exactly at the limit: a miss
+        assertEquals(2, supplier.callCount());
+        assertEquals(1, feed.hits());
+        assertEquals(2, feed.misses());
+    }
+
+    @Test
     @DisplayName("cache: a failure is not cached, so the next caller gets a fresh attempt")
     void failuresAreNotCached() {
         supplier.failNext(1);
@@ -215,7 +234,7 @@ class ClassicDecoratorTest {
     }
 
     @Test
-    @DisplayName("GoF Consequence 3: the decorated feed is not the same object as the feed")
+    @DisplayName("GoF consequence 3 (a decorator and its component aren't identical): the decorated feed is a different object")
     void identityIsNotPreserved() {
         PriceFeed decorated = new RetryingPriceFeed(supplier, 3);
 

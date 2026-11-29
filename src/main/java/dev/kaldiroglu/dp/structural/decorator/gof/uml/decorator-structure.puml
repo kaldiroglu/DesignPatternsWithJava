@@ -11,7 +11,7 @@ note right of Component
   Declares the interface for objects
   that can have responsibilities
   added to them dynamically.
-  Keep it LIGHTWEIGHT (p. 180):
+  Keep it LIGHTWEIGHT (p. 179):
   every decorator pays for whatever
   a Component carries.
 end note

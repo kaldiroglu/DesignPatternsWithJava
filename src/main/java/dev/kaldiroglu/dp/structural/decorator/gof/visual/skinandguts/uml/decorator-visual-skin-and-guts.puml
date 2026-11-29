@@ -92,7 +92,7 @@ note as N1
   Decorator adds a responsibility to an object that was never designed
   for it. Strategy varies one decision inside an object that was.
 
-  GoF, p. 180: Strategy is the better answer "where the Component class
+  GoF, p. 179: Strategy is the better answer "where the Component class
   is intrinsically heavyweight", because a decorator pays for the whole
   Component interface and a strategy pays only for the hook.
 end note

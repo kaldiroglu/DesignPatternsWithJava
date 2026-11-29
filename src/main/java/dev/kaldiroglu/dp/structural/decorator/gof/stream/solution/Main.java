@@ -3,7 +3,7 @@ package dev.kaldiroglu.dp.structural.decorator.gof.stream.solution;
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.Payload;
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.Stream;
 
-/** The Sample Code example of GoF pp. 182–184, by decorating. */
+/** The stream example of GoF Known Uses, pp. 183–184, by decorating. */
 public final class Main {
 
     private Main() {

@@ -1,6 +1,7 @@
 package dev.kaldiroglu.dp.structural.decorator.gof.stream;
 
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.problem.CompressingASCII7FileStream;
+import dev.kaldiroglu.dp.structural.decorator.gof.stream.problem.CompressingFileStream;
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.problem.CompressingSocketStream;
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.solution.ASCII7Stream;
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.solution.CompressingStream;
@@ -9,6 +10,15 @@ import dev.kaldiroglu.dp.structural.decorator.gof.stream.solution.SocketStream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Modifier;
+import java.util.Arrays;
+
+import static dev.kaldiroglu.dp.structural.decorator.DecoratorFacts.bodyOf;
+import static dev.kaldiroglu.dp.structural.decorator.DecoratorFacts.capitalized;
+import static dev.kaldiroglu.dp.structural.decorator.DecoratorFacts.concreteSubtypesIn;
+import static dev.kaldiroglu.dp.structural.decorator.DecoratorFacts.printedBy;
+import static dev.kaldiroglu.dp.structural.decorator.DecoratorFacts.typesIn;
+import static dev.kaldiroglu.dp.structural.decorator.DecoratorFacts.word;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -27,7 +37,7 @@ class StreamTest {
     }
 
     @Test
-    @DisplayName("problem: a subclass per destination, with identical bodies")
+    @DisplayName("problem: each combination is a subclass of its destination")
     void problemSubclasses() {
         CompressingSocketStream socket = new CompressingSocketStream();
         socket.putString(PAYLOAD);
@@ -159,5 +169,70 @@ class StreamTest {
         byDecorating.close();
 
         assertEquals(bySubclassing.contents(), sink.contents());
+    }
+
+    private static final String PROBLEM = "dev.kaldiroglu.dp.structural.decorator.gof.stream.problem";
+    private static final String SOLUTION = "dev.kaldiroglu.dp.structural.decorator.gof.stream.solution";
+
+    @Test
+    @DisplayName("the run of both designs names the section the stream example is in")
+    void headingNamesKnownUses() {
+        String printed = printedBy(() -> Main.main(new String[0]));
+
+        assertTrue(printed.contains("GoF Known Uses (pp. 183–184) — compressing and encoding a stream"),
+                printed);
+    }
+
+    @Test
+    @DisplayName("problem.Main: the class counts it prints are counted from the package")
+    void problemMainCountsWhatItPrints() {
+        int classes = concreteSubtypesIn(PROBLEM, Stream.class).size();
+        long destinations = typesIn(PROBLEM).stream()
+                .filter(type -> type.getSuperclass() == Stream.class)
+                .count();
+        long transformations = Arrays.stream(Codecs.class.getDeclaredMethods())
+                .filter(method -> Modifier.isPublic(method.getModifiers()))
+                .filter(method -> method.getReturnType() == String.class)
+                .count();
+
+        assertEquals(6, classes);
+        assertEquals(2, destinations);
+        assertEquals(2, transformations);
+
+        String printed = printedBy(() ->
+                dev.kaldiroglu.dp.structural.decorator.gof.stream.problem.Main.main(new String[0]));
+        assertTrue(printed.contains(capitalized(classes) + " classes exist to cover "
+                + word((int) destinations) + " destinations and "
+                + word((int) transformations) + " transformations."), printed);
+        assertTrue(printed.contains("would be " + word((int) destinations)
+                + " classes more, one for each destination."), printed);
+    }
+
+    @Test
+    @DisplayName("problem.Main: the socket stream repeats the file stream's body, and the printed pair differs")
+    void theRepeatedBodyIsTheOneNamed() {
+        assertEquals(bodyOf(CompressingFileStream.class, "handleBufferFull"),
+                bodyOf(CompressingSocketStream.class, "handleBufferFull"));
+        assertNotEquals(bodyOf(CompressingASCII7FileStream.class, "handleBufferFull"),
+                bodyOf(CompressingSocketStream.class, "handleBufferFull"));
+        assertNotEquals(CompressingFileStream.class.getSuperclass(),
+                CompressingSocketStream.class.getSuperclass());
+
+        String printed = printedBy(() ->
+                dev.kaldiroglu.dp.structural.decorator.gof.stream.problem.Main.main(new String[0]));
+        assertTrue(printed.contains(
+                "CompressingSocketStream repeats the body of CompressingFileStream; only\n"
+                        + "the superclass differs."), printed);
+    }
+
+    @Test
+    @DisplayName("solution.Main: the four classes it prints are the concrete streams of the package")
+    void solutionMainCountsWhatItPrints() {
+        int classes = concreteSubtypesIn(SOLUTION, Stream.class).size();
+
+        assertEquals(4, classes);
+        String printed = printedBy(() ->
+                dev.kaldiroglu.dp.structural.decorator.gof.stream.solution.Main.main(new String[0]));
+        assertTrue(printed.contains(capitalized(classes) + " classes cover every destination"), printed);
     }
 }

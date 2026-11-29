@@ -1,5 +1,6 @@
 package dev.kaldiroglu.dp.structural.decorator.toast.solution;
 
+import dev.kaldiroglu.dp.structural.decorator.DecoratorFacts;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -136,11 +137,9 @@ class ToastSolutionTest {
     @Test
     @DisplayName("five topping classes replace thirty-one combination classes")
     void fiveClassesInsteadOfThirtyOne() {
-        List<Class<?>> toppings = List.of(
-                Cheese.class, Sausage.class, Tomato.class, Ketchup.class, Salad.class);
+        List<Class<?>> toppings = DecoratorFacts.concreteSubtypesIn(Topping.class.getPackageName(), Topping.class);
 
-        assertEquals(5, toppings.size());
+        assertEquals(List.of(Cheese.class, Ketchup.class, Salad.class, Sausage.class, Tomato.class), toppings);
         assertEquals(31, (1 << toppings.size()) - 1);
-        assertTrue(toppings.stream().allMatch(Topping.class::isAssignableFrom));
     }
 }

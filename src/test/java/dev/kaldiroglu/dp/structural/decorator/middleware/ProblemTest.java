@@ -1,13 +1,16 @@
 package dev.kaldiroglu.dp.structural.decorator.middleware;
 
+import dev.kaldiroglu.dp.structural.decorator.DecoratorFacts;
 import dev.kaldiroglu.dp.structural.decorator.middleware.domain.*;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.BasicPriceFeed;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.CachingRetryingLoggingPriceFeed;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.CopyPasteOrderService;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.FlaggedPriceFeed;
+import dev.kaldiroglu.dp.structural.decorator.middleware.problem.FlagsMain;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.LoggingPriceFeed;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.RetryingLoggingPriceFeed;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.RetryingPriceFeed;
+import dev.kaldiroglu.dp.structural.decorator.middleware.problem.SubclassChainMain;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -129,7 +132,20 @@ class ProblemTest {
     @Test
     @DisplayName("flags: five booleans are thirty-two behaviors, and nobody tests thirty-two")
     void flagsAreCombinatorial() {
-        assertEquals(32, 1 << 5);
+        int switches = switchCount();
+        int configurations = 1 << switches;
+
+        assertEquals(32, configurations);
+        String printed = DecoratorFacts.printedBy(() -> FlagsMain.main(new String[0]));
+        assertTrue(printed.contains(switches + " booleans = " + configurations + " configurations"),
+                printed);
+    }
+
+    /** The boolean parameters of FlaggedPriceFeed's constructor: one switch per concern. */
+    static int switchCount() {
+        return (int) java.util.Arrays.stream(FlaggedPriceFeed.class.getConstructors()[0].getParameterTypes())
+                .filter(type -> type == boolean.class)
+                .count();
     }
 
     @Test
@@ -224,10 +240,13 @@ class ProblemTest {
         assertEquals(64, permutationsUpTo(4));
         assertEquals(325, permutationsUpTo(5));
 
-        // And the term-by-term breakdown of the figure that gets quoted: 5 + 20 + 60 +
-        // 120 + 120. If order did NOT matter it would be 2^5 - 1 = 31 instead.
-        assertEquals(325, 5 + 20 + 60 + 120 + 120);
-        assertEquals(31, (1 << 5) - 1);
+        // The concerns are counted from the code: one boolean switch each in FlaggedPriceFeed.
+        // The run quotes the figure for that many concerns.
+        int concerns = switchCount();
+        assertEquals(5, concerns);
+        String printed = DecoratorFacts.printedBy(() -> SubclassChainMain.main(new String[0]));
+        assertTrue(printed.contains("covering " + concerns + " concerns in every order would take "
+                + permutationsUpTo(concerns) + " classes"), printed);
     }
 
     @Test

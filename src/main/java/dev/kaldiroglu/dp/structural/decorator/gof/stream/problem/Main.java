@@ -2,7 +2,7 @@ package dev.kaldiroglu.dp.structural.decorator.gof.stream.problem;
 
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.Payload;
 
-/** The Sample Code example of GoF pp. 182–184, by subclassing. */
+/** The stream example of GoF Known Uses, pp. 183–184, by subclassing. */
 public final class Main {
 
     private Main() {
@@ -20,8 +20,9 @@ public final class Main {
         socket.close();
         System.out.println("CompressingSocketStream     -> " + socket.contents());
         System.out.println("""
-                Six classes exist to cover two destinations and two transformations, and
-                the two bodies above are identical apart from their superclass. The pair
-                in the other order would be two classes more.""");
+                Six classes exist to cover two destinations and two transformations.
+                CompressingSocketStream repeats the body of CompressingFileStream; only
+                the superclass differs. The other order of the two transformations
+                would be two classes more, one for each destination.""");
     }
 }

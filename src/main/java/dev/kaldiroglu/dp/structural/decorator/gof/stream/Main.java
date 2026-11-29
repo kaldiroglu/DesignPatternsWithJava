@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.decorator.gof.stream;
 
 /**
- * The Sample Code example of GoF pp. 182–184, run both ways.
+ * The stream example of GoF Known Uses, pp. 183–184, run both ways.
  * <p>
  * {@code problem.Main} and {@code solution.Main} each run one design on its own. This class
  * runs them in order.
@@ -13,7 +13,7 @@ public final class Main {
 
     public static void run() {
         System.out.println("=".repeat(72));
-        System.out.println("GoF Sample Code (pp. 182–184) — compressing and encoding a stream");
+        System.out.println("GoF Known Uses (pp. 183–184) — compressing and encoding a stream");
         System.out.println("=".repeat(72));
         System.out.println("\npayload: " + Payload.TEXT);
 

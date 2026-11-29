@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * GoF implementation issue 4, "changing the skin of an object versus changing its guts"
- * (p. 180), on the book's own border example.
+ * (pp. 179–180), on the book's own border example.
  * <p>
  * Both designs draw the same borders. What differs is what a fourth style costs.
  */

@@ -45,6 +45,8 @@ thirty-one, and three things become expressible that the problem package cannot 
 
 | Test | Count | Point |
 |---|---|---|
+| `ToastProblemTest` | 5 | Every menu price is correct; the tomato price is written in two classes; `CheeseSausageToast` extends neither parent; the five toppings of the solution package give 31 combination classes, the figure `CombinationsMain` prints; a toast cannot get a topping after it is built |
+| `ToastSolutionTest` | 11 | A topping is a `Toastable`; the price is summed by forwarding; toppings come back innermost first, in a fresh list; a topping keeps no collection; the same topping twice; a promotion multiplies, and its position changes the bill; a promotion is not a topping; a topping needs something to go on; each bread keeps its own name; five topping classes, counted from the package, replace 31 |
 
 Two of those are **regression tests** with a history, and say so in their comments: the
 `name` field on `ToastBread` was once `static`, and `Topping` once kept a dead `List` field

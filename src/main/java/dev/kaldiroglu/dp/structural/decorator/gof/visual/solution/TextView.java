@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * The <b>ConcreteComponent</b>: the object to which responsibilities can be attached
- * (GoF p. 178).
+ * (GoF Participants, p. 177).
  * <p>
  * Compare it with {@code problem.TextView}: this class knows nothing about borders or
  * scrollbars, and — this is the point — it will never need to be changed when a new

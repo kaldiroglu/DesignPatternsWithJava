@@ -2,7 +2,10 @@ package dev.kaldiroglu.dp.structural.decorator.gof.stream.solution;
 
 import dev.kaldiroglu.dp.structural.decorator.gof.stream.Stream;
 
-/** The client code of GoF p. 184: one chain over a file, one decorator over a socket. */
+/**
+ * GoF's client code for the stream example (Known Uses, p. 184): one chain over a file, one
+ * decorator over a socket.
+ */
 public final class SampleCodeMain {
 
     private SampleCodeMain() {

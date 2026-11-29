@@ -48,14 +48,15 @@ Border(Scroll(text))    Scroll(Border(text))    Border(Border(text))
                                                 +-------+
 ```
 
-The third is GoF's Consequence 1 — "decorators make it easy to add a property twice"
-(p. 178) — and it costs nothing.
+The third is GoF consequence 1 (more flexibility than static inheritance): "Decorators
+also make it easy to add a property twice" (p. 178). It costs nothing.
 
-## Example 2 — Stream (Sample Code, pp. 182–184)
+## Example 2 — Stream (Known Uses, pp. 183–184)
 
 GoF's `HandleBufferFull` mechanic is kept rather than simplified away: it is what makes
 these decorators interesting, because they transform the **buffer** on its way out rather
-than merely observing the call. GoF's own client line works verbatim:
+than merely observing the call. GoF's chain on p. 184 is written the same way here; only
+the text written to the stream is different:
 
 ```java
 Stream aStream = new CompressingStream(new ASCII7Stream(new FileStream()));
@@ -73,10 +74,15 @@ folding:
 | `Compressing(ASCII7(file))` | compress first — two different characters | `aa` |
 | `ASCII7(Compressing(file))` | fold first — compression finds a run | `2a` |
 
-## What the tests establish — 22 tests
+## What the tests establish — 34 tests
 
 | Test | Count | Point |
 |---|---|---|
+| `VisualProblemTest` | 5 | Each subclass draws what its name says; the two orders are two classes and two pictures; a view cannot get a border after it is built; three classes declare `drawScrollbar`, and the run prints "three times"; the run's "Four subclasses" and "eleven more classes" are counted from the package |
+| `VisualSolutionTest` | 7 | One decorator adds one responsibility; two decorators in two orders give two pictures; a border twice (GoF consequence 1, more flexibility than static inheritance); decoration at run time; the decorated component is a different object (GoF consequence 3, a decorator and its component aren't identical); a decorator needs a component; `solution.Main` prints the three pictures |
+| `DesignComparisonTest` | 3 | Both designs draw the same picture in both orders; five classes against four, counted from the packages, and a third embellishment costs eleven classes against one |
+| `SkinAndGutsTest` | 5 | The switching and the styled border draw the same pictures for every style; the three styles differ; a fourth style is a new class; `StyledBorderDecorator` names no concrete style; the component is still unaware of the border |
+| `StreamTest` | 14 | The codecs; each subclass and each decorator writes the bytes it should; GoF's chain from p. 184; `SampleCodeMain` prints `12 3a cafe`; the two orders give different bytes; buffers flush on `close()` and when full; both designs write the same bytes; the heading names Known Uses; the counts that `problem.Main` and `solution.Main` print are counted from the packages; `CompressingSocketStream` repeats the body of `CompressingFileStream` |
 
 ## Run it with
 

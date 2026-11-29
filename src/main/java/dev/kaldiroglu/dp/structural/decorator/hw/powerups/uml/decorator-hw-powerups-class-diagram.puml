@@ -53,8 +53,9 @@ note right of EffectStack
 end note
 
 note bottom of Berserk
-  Forwards <b>zero</b> times, which GoF allow —
-  and silently discards every effect below it.
+  Forwards <b>zero</b> times. GoF's decorator
+  forwards to its component (p. 178); this one
+  silently discards every effect below it.
 end note
 
 Combatant -[hidden]- PowerUp

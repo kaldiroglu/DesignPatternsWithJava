@@ -7,8 +7,9 @@ Created: 2026-07-28
 
 *For further enquiry please contact Akin Kaldiroglu at akin@kaldiroglu.dev*
 
-The GoF name `java.io` as a known use, and it is the clearest one a Java developer already
-has on disk.
+GoF do not name `java.io`; the book is older than Java. The `java.io` streams have the same
+structure as GoF's own stream example (Known Uses, pp. 183–184), and they are the clearest
+known use a Java developer already has on disk.
 
 | GoF role | `java.io` |
 |---|---|

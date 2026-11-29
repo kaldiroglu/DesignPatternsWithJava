@@ -1,7 +1,7 @@
 package dev.kaldiroglu.dp.structural.decorator.gof.stream;
 
 /**
- * The Component of GoF's second Decorator example (Sample Code, pp. 182–184).
+ * The Component of GoF's second Decorator example (Known Uses, pp. 183–184).
  * <p>
  * A stream accepts values, accumulates them in a buffer, and calls
  * {@link #handleBufferFull()} when the buffer fills. That one overridable moment is

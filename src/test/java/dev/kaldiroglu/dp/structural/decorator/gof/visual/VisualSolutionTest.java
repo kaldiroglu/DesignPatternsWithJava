@@ -48,7 +48,7 @@ class VisualSolutionTest {
     }
 
     @Test
-    @DisplayName("GoF Consequence 1: a responsibility can be added twice")
+    @DisplayName("GoF consequence 1 (more flexibility than static inheritance): a responsibility can be added twice")
     void aPropertyTwice() {
         assertEquals("""
                 +-------+
@@ -74,7 +74,7 @@ class VisualSolutionTest {
     }
 
     @Test
-    @DisplayName("GoF Consequence 3: a decorated component is not identical to the component")
+    @DisplayName("GoF consequence 3 (a decorator and its component aren't identical): the decorated component is a different object")
     void identityIsNotPreserved() {
         VisualComponent component = text();
         VisualComponent decorated = new BorderDecorator(component);

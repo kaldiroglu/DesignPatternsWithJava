@@ -19,13 +19,13 @@ abstract class AbstractToast {
 class CheeseToast {
   +calculatePrice(): int
   --
-  return 5
+  return 8
 }
 
 class SausageToast {
   +calculatePrice(): int
   --
-  return 6
+  return 8
 }
 
 class CheeseTomatoToast {
@@ -43,7 +43,7 @@ class SausageTomatoToast {
 class CheeseSausageToast {
   +calculatePrice(): int
   --
-  return 5 + 6 - 3
+  return 8 + 8 - 5
 }
 
 Toast <|.. AbstractToast

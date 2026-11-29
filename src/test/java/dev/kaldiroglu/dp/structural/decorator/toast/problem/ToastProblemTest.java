@@ -1,5 +1,7 @@
 package dev.kaldiroglu.dp.structural.decorator.toast.problem;
 
+import dev.kaldiroglu.dp.structural.decorator.DecoratorFacts;
+import dev.kaldiroglu.dp.structural.decorator.toast.solution.Topping;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -50,13 +52,21 @@ class ToastProblemTest {
     @Test
     @DisplayName("a class per combination of five toppings is thirty-one classes")
     void theCombinatorialCount() {
-        // Each topping is independently on or off, so the subsets of five toppings number
-        // 2^5 = 32, of which the empty one is the bare bread.
-        assertEquals(32, 1 << 5);
-        assertEquals(31, (1 << 5) - 1);
+        // The toppings are counted from the solution package: one class each. Each is
+        // independently on or off, so the non-empty selections number 2^n - 1.
+        int toppings = DecoratorFacts.concreteSubtypesIn(Topping.class.getPackageName(), Topping.class).size();
+        int combinations = (1 << toppings) - 1;
+        int itemsOnTheMenu = DecoratorFacts.concreteSubtypesIn(Toast.class.getPackageName(), Toast.class).size();
 
-        // Written out: five singles, ten pairs, ten triples, five quadruples, one full house.
-        assertEquals(31, 5 + 10 + 10 + 5 + 1);
+        assertEquals(5, toppings);
+        assertEquals(31, combinations);
+        assertEquals(Menu.items().size(), itemsOnTheMenu);
+
+        String printed = DecoratorFacts.printedBy(() -> CombinationsMain.main(new String[0]));
+        assertTrue(printed.contains("With " + toppings + " toppings, a class per combination is 2^"
+                + toppings + " - 1 = " + combinations + " classes."), printed);
+        assertTrue(printed.contains("This package has " + itemsOnTheMenu + ","), printed);
+        assertTrue(printed.contains("self-check: prices as expected"), printed);
     }
 
     @Test

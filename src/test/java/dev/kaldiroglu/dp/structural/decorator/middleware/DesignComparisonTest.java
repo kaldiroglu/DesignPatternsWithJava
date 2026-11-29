@@ -1,17 +1,22 @@
 package dev.kaldiroglu.dp.structural.decorator.middleware;
 
+import dev.kaldiroglu.dp.structural.decorator.DecoratorFacts;
 import dev.kaldiroglu.dp.structural.decorator.middleware.domain.*;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.CachingRetryingLoggingPriceFeed;
 import dev.kaldiroglu.dp.structural.decorator.middleware.problem.FlaggedPriceFeed;
 import dev.kaldiroglu.dp.structural.decorator.middleware.solution.classic.CachingPriceFeed;
 import dev.kaldiroglu.dp.structural.decorator.middleware.solution.classic.LoggingPriceFeed;
+import dev.kaldiroglu.dp.structural.decorator.middleware.solution.classic.PriceFeedDecorator;
 import dev.kaldiroglu.dp.structural.decorator.middleware.solution.classic.RetryingPriceFeed;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.lang.reflect.Field;
 import java.time.Duration;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
  * The naive designs and the solution are only worth comparing if they do the same job.
@@ -84,7 +89,26 @@ class DesignComparisonTest {
         //
         // Only the last one is a pure addition. That is the open-closed principle stated
         // as an invoice rather than as a slogan.
-        assertEquals(64, 1 << 6);
-        assertEquals(1, 1); // one new class, no edits to existing ones
+        int switches = ProblemTest.switchCount();
+        assertEquals(64, 1 << (switches + 1));
+
+        // One decorator class per concern, and no decorator refers to another: each holds
+        // only a PriceFeed, so a new decorator is added without editing any of these.
+        List<Class<?>> decorators = DecoratorFacts.concreteSubtypesIn(
+                PriceFeedDecorator.class.getPackageName(), PriceFeedDecorator.class);
+        assertEquals(switches, decorators.size());
+        for (Class<?> decorator : decorators) {
+            for (Field field : decorator.getDeclaredFields()) {
+                assertFalse(PriceFeed.class.isAssignableFrom(field.getType())
+                                && field.getType() != PriceFeed.class,
+                        decorator.getSimpleName() + "." + field.getName());
+            }
+            for (var constructor : decorator.getConstructors()) {
+                for (Class<?> parameter : constructor.getParameterTypes()) {
+                    assertFalse(PriceFeed.class.isAssignableFrom(parameter) && parameter != PriceFeed.class,
+                            decorator.getSimpleName() + " takes a " + parameter.getSimpleName());
+                }
+            }
+        }
     }
 }

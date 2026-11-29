@@ -5,8 +5,8 @@ package dev.kaldiroglu.dp.structural.decorator.hw.feeengine;
  * <p>
  * Four adjustments, one amount, and an ordering question whose answer comes from tax law.
  * The second half of the demonstration is the honest one: with a <em>percentage</em>
- * discount the order makes no difference at all, and knowing which case you are in is the
- * skill being taught.
+ * discount the order makes no difference to this subtotal (rounding can still move a very
+ * small amount by one kuruş), and knowing which case you are in is the skill being taught.
  */
 public class Main {
 

@@ -8,7 +8,7 @@ skinparam class {
 hide <<spacer>> stereotype
 hide <<spacer>> circle
 skinparam classAttributeIconSize 0
-title AFTER — extending a Stream by decorating (Design Patterns, pp. 182–184)
+title AFTER — extending a Stream by decorating (Design Patterns, Known Uses, pp. 183–184)
 
 abstract class Stream {
   + putInt(value : int) : void

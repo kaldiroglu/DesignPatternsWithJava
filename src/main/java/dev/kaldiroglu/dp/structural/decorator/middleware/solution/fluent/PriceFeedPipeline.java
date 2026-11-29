@@ -35,7 +35,7 @@ import java.util.function.UnaryOperator;
  * Nothing here is new solution machinery. The builder collects the decorators and applies
  * them in reverse; it is convenience, not design. That is the point worth making to
  * students: this variation changes how the code <em>reads</em>, not how it <em>works</em>,
- * and {@code FluentTest} proves the two produce identical chains.
+ * and {@code VariationsTest} checks that the two produce chains with the same behavior.
  */
 public final class PriceFeedPipeline {
 

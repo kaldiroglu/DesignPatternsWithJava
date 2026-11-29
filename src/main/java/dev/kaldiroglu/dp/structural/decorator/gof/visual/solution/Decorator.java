@@ -6,7 +6,7 @@ import java.util.Objects;
 
 /**
  * The <b>Decorator</b>: it maintains a reference to a Component object and defines an
- * interface that conforms to Component's interface (GoF p. 178).
+ * interface that conforms to Component's interface (GoF Participants, p. 177).
  * <p>
  * Two properties make the whole solution work, and both are visible in this small class:
  * <ol>
