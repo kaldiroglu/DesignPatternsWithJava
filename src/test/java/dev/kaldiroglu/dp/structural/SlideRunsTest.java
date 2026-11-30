@@ -137,7 +137,7 @@ class SlideRunsTest {
                         "would take 325 classes"),
                 run("decorator.gof.visual.solution.Main",
                         "|hello^|", "|therev|", "|there|#", "||hello||"),
-                run("decorator.gof.stream.solution.SampleCodeMain",
+                run("decorator.gof.stream.solution.KnownUsesMain",
                         "file now holds   : 12 3a cafe"),
                 run("decorator.middleware.solution.classic.ClassicChainMain",
                         "supplier calls : 2",

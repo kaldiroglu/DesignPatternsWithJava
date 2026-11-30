@@ -80,13 +80,13 @@ class StreamTest {
     }
 
     @Test
-    @DisplayName("SampleCodeMain prints the bytes on the slide")
-    void sampleCodeMainPrintsTheSlideFigure() {
+    @DisplayName("KnownUsesMain prints the bytes on the slide")
+    void knownUsesMainPrintsTheSlideFigure() {
         var out = new java.io.ByteArrayOutputStream();
         var original = System.out;
         System.setOut(new java.io.PrintStream(out));
         try {
-            dev.kaldiroglu.dp.structural.decorator.gof.stream.solution.SampleCodeMain.main(new String[0]);
+            dev.kaldiroglu.dp.structural.decorator.gof.stream.solution.KnownUsesMain.main(new String[0]);
         } finally {
             System.setOut(original);
         }

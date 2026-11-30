@@ -6,9 +6,9 @@ import dev.kaldiroglu.dp.structural.decorator.gof.stream.Stream;
  * GoF's client code for the stream example (Known Uses, p. 184): one chain over a file, one
  * decorator over a socket.
  */
-public final class SampleCodeMain {
+public final class KnownUsesMain {
 
-    private SampleCodeMain() {
+    private KnownUsesMain() {
     }
 
     public static void main(String[] args) {
